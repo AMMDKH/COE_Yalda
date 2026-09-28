@@ -1,0 +1,52 @@
+# Production stack for nabard-community (venedikgames.com backend).
+#
+# Runs on the external docker network of the sms-verification stack
+# (sms-verification_sms-verify), where Caddy reverse-proxies
+# api.venedikgames.com and venedikgames.com/admin to nabard-api:8086.
+# No host ports are published: the API is reachable only through Caddy on
+# that network.
+#
+# Secrets live in .env next to this file (gitignored — never commit it).
+# See .env.example for the required variables. `docker compose up` fails
+# loudly if .env is missing.
+
+services:
+  nabard-api:
+    build: .
+    image: nabard-community:latest
+    container_name: nabard-api
+    env_file: .env
+    restart: unless-stopped
+    depends_on:
+      nabard-db:
+        condition: service_healthy
+    expose:
+      - "8086"
+    networks:
+      - sms-verify
+
+  nabard-db:
+    image: postgres:15-alpine
+    container_name: nabard-db
+    # POSTGRES_DB / POSTGRES_USER / POSTGRES_PASSWORD come from the same .env
+    # so the credentials exist in exactly one place (DATABASE_URL must match).
+    env_file: .env
+    restart: unless-stopped
+    volumes:
+      - nabard-db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+      start_period: 10s
+    networks:
+      - sms-verify
+
+volumes:
+  nabard-db-data:
+
+networks:
+  sms-verify:
+    external: true
+    name: sms-verification_sms-verify
