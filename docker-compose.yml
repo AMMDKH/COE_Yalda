@@ -17,6 +17,8 @@ services:
       - "traefik.docker.network=__TRAEFIK_DOCKER_NETWORK__"
       - "traefik.http.routers.__WEBSITE_TRAEFIK_ROUTER__.rule=Host(`__WEBSITE_TRAEFIK_HOST__`)"
       - "traefik.http.routers.__WEBSITE_TRAEFIK_ROUTER__.entrypoints=websecure"
+      - "traefik.http.routers.__WEBSITE_TRAEFIK_ROUTER__.tls=true"
+      - "traefik.http.routers.__WEBSITE_TRAEFIK_ROUTER__.tls.certresolver=letsencrypt-http"
       - "traefik.http.services.__WEBSITE_TRAEFIK_ROUTER__.loadbalancer.server.port=80"
       - "traefik.http.routers.__WEBSITE_TRAEFIK_ROUTER__.service=__WEBSITE_TRAEFIK_ROUTER__"
 
@@ -40,10 +42,14 @@ services:
       - "traefik.docker.network=__TRAEFIK_DOCKER_NETWORK__"
       - "traefik.http.routers.__COMMUNITY_TRAEFIK_ROUTER__.rule=Host(`__COMMUNITY_TRAEFIK_HOST__`)"
       - "traefik.http.routers.__COMMUNITY_TRAEFIK_ROUTER__.entrypoints=websecure"
+      - "traefik.http.routers.__COMMUNITY_TRAEFIK_ROUTER__.tls=true"
+      - "traefik.http.routers.__COMMUNITY_TRAEFIK_ROUTER__.tls.certresolver=letsencrypt-http"
       - "traefik.http.services.__COMMUNITY_TRAEFIK_ROUTER__.loadbalancer.server.port=8086"
       - "traefik.http.routers.__COMMUNITY_TRAEFIK_ROUTER__.service=__COMMUNITY_TRAEFIK_ROUTER__"
       - "traefik.http.routers.__API_TRAEFIK_ROUTER__.rule=Host(`__API_TRAEFIK_HOST__`)"
       - "traefik.http.routers.__API_TRAEFIK_ROUTER__.entrypoints=websecure"
+      - "traefik.http.routers.__API_TRAEFIK_ROUTER__.tls=true"
+      - "traefik.http.routers.__API_TRAEFIK_ROUTER__.tls.certresolver=letsencrypt-http"
       - "traefik.http.routers.__API_TRAEFIK_ROUTER__.service=__COMMUNITY_TRAEFIK_ROUTER__"
 
   community-db:
