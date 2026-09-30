@@ -1,52 +1,48 @@
-# Production stack for nabard-community (venedikgames.com backend).
-#
-# Runs on the external docker network of the sms-verification stack
-# (sms-verification_sms-verify), where Caddy reverse-proxies
-# api.venedikgames.com and venedikgames.com/admin to nabard-api:8086.
-# No host ports are published: the API is reachable only through Caddy on
-# that network.
-#
-# Secrets live in .env next to this file (gitignored — never commit it).
-# See .env.example for the required variables. `docker compose up` fails
-# loudly if .env is missing.
+# Placeholders are substituted in GitLab CI (.configure_compose).
+# Local: copy from a rendered deploy dir or substitute manually.
+
+name: __COMMUNITY_COMPOSE_PROJECT_NAME__
 
 services:
-  nabard-api:
+  community:
     build: .
-    image: nabard-community:latest
-    container_name: nabard-api
+    image: COMMUNITY_IMAGE:TAG
+    container_name: __COMMUNITY_CONTAINER_NAME__
     env_file: .env
     restart: unless-stopped
     depends_on:
-      nabard-db:
+      community-db:
         condition: service_healthy
     expose:
       - "8086"
+    cpus: 2
+    mem_limit: 2g
     networks:
-      - sms-verify
+      - venedik-app
 
-  nabard-db:
-    image: postgres:15-alpine
-    container_name: nabard-db
-    # POSTGRES_DB / POSTGRES_USER / POSTGRES_PASSWORD come from the same .env
-    # so the credentials exist in exactly one place (DATABASE_URL must match).
+  community-db:
+    image: reg.production.tpsl.ir/docker.io/postgres:18-alpine
+    container_name: __DB_CONTAINER_NAME__
     env_file: .env
     restart: unless-stopped
     volumes:
-      - nabard-db-data:/var/lib/postgresql/data
+      - venedik-community-db-data:/var/lib/postgresql/data
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
       interval: 5s
       timeout: 3s
       retries: 12
       start_period: 10s
+    cpus: 2
+    mem_limit: 2g
     networks:
-      - sms-verify
+      - venedik-app
 
 volumes:
-  nabard-db-data:
+  venedik-community-db-data:
+    name: __APP_VOLUME_NAME__
 
 networks:
-  sms-verify:
-    external: true
-    name: sms-verification_sms-verify
+  venedik-app:
+    name: __APP_NETWORK_NAME__
+    driver: bridge

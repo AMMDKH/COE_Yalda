@@ -24,19 +24,46 @@ variables:
         exit 1
       fi
 
+.set_names_by_ref:
+  before_script:
+    - |
+      case "$CI_COMMIT_REF_NAME" in
+        stage)
+          export COMPOSE_PROJECT_NAME="venedikgames-stage"
+          export COMMUNITY_COMPOSE_PROJECT_NAME="venedikgames-community-stage"
+          export WEBSITE_CONTAINER_NAME="venedik-website-stage"
+          export COMMUNITY_CONTAINER_NAME="venedik-community-stage"
+          export DB_CONTAINER_NAME="venedik-db-stage"
+          export APP_VOLUME_NAME="venedikgames-stage-community-db-data"
+          export APP_NETWORK_NAME="venedikgames-stage-app"
+          export TRAEFIK_WEBSITE_HOST="stage.venedikgames.com"
+          export TRAEFIK_COMMUNITY_HOST="stage-rest.venedikgames.com"
+          export API_TRAEFIK_HOST="stage-api.venedikgames.com"
+          export TRAEFIK_WEBSITE_ROUTER="venedik-website-stage"
+          export TRAEFIK_COMMUNITY_ROUTER="venedik-community-stage"
+          export API_TRAEFIK_ROUTER="venedik-api-stage"
+          ;;
+        *)
+          export COMPOSE_PROJECT_NAME="venedikgames"
+          export COMMUNITY_COMPOSE_PROJECT_NAME="venedikgames-community"
+          export WEBSITE_CONTAINER_NAME="venedik-website-main"
+          export COMMUNITY_CONTAINER_NAME="venedik-community-main"
+          export DB_CONTAINER_NAME="venedik-db-main"
+          export APP_VOLUME_NAME="venedikgames-community-db-data"
+          export APP_NETWORK_NAME="venedikgames-app"
+          export TRAEFIK_WEBSITE_HOST="venedikgames.com"
+          export TRAEFIK_COMMUNITY_HOST="rest.venedikgames.com"
+          export API_TRAEFIK_HOST="api.venedikgames.com"
+          export TRAEFIK_WEBSITE_ROUTER="venedik-website"
+          export TRAEFIK_COMMUNITY_ROUTER="venedik-community"
+          export API_TRAEFIK_ROUTER="venedik-rest"
+          ;;
+      esac
+    - export TRAEFIK_DOCKER_NETWORK="traefik-net"
+
 .set_deploy_vars:
   before_script:
-    - export TRAEFIK_WEBSITE_HOST="venedikgames.com"
-    - export TRAEFIK_COMMUNITY_HOST="rest.venedikgames.com"
-    - export API_TRAEFIK_HOST="rest.venedikgames.com"
-    - export TRAEFIK_WEBSITE_ROUTER="venedik-website"
-    - export TRAEFIK_COMMUNITY_ROUTER="venedik-community"
-    - export API_TRAEFIK_ROUTER="venedik-rest"
-    - export WEBSITE_CONTAINER_NAME="venedik-website-main"
-    - export COMMUNITY_CONTAINER_NAME="venedik-community-main"
-    - export DB_CONTAINER_NAME="venedik-db-main"
-    - export TRAEFIK_DOCKER_NETWORK="traefik-net"
-    - export COMPOSE_PROJECT_NAME="venedikgames"
+    - !reference [ .set_names_by_ref, before_script ]
     - !reference [ .load_dotenv, before_script ]
 
 .configure_compose:
@@ -53,6 +80,15 @@ variables:
     - sed -i "s|__COMMUNITY_TRAEFIK_ROUTER__|${TRAEFIK_COMMUNITY_ROUTER}|g" docker-compose.yml
     - sed -i "s|__API_TRAEFIK_ROUTER__|${API_TRAEFIK_ROUTER}|g" docker-compose.yml
     - sed -i "s|__TRAEFIK_DOCKER_NETWORK__|${TRAEFIK_DOCKER_NETWORK}|g" docker-compose.yml
+    - sed -i "s|__COMPOSE_PROJECT_NAME__|${COMPOSE_PROJECT_NAME}|g" docker-compose.yml
+    - sed -i "s|__APP_VOLUME_NAME__|${APP_VOLUME_NAME}|g" docker-compose.yml
+    - sed -i "s|__APP_NETWORK_NAME__|${APP_NETWORK_NAME}|g" docker-compose.yml
+    - sed -i "s|COMMUNITY_IMAGE:TAG|${DOCKER_IMAGE_COMMUNITY}:${IMAGE_TAG}|g" community/docker-compose.yml
+    - sed -i "s|__COMMUNITY_COMPOSE_PROJECT_NAME__|${COMMUNITY_COMPOSE_PROJECT_NAME}|g" community/docker-compose.yml
+    - sed -i "s|__COMMUNITY_CONTAINER_NAME__|${COMMUNITY_CONTAINER_NAME}|g" community/docker-compose.yml
+    - sed -i "s|__DB_CONTAINER_NAME__|${DB_CONTAINER_NAME}|g" community/docker-compose.yml
+    - sed -i "s|__APP_VOLUME_NAME__|${APP_VOLUME_NAME}|g" community/docker-compose.yml
+    - sed -i "s|__APP_NETWORK_NAME__|${APP_NETWORK_NAME}|g" community/docker-compose.yml
 
 build:
   extends:
@@ -87,17 +123,7 @@ deploy:
   needs: [ "build" ]
 
   before_script:
-    - export TRAEFIK_WEBSITE_HOST="venedikgames.com"
-    - export TRAEFIK_COMMUNITY_HOST="rest.venedikgames.com"
-    - export API_TRAEFIK_HOST="rest.venedikgames.com"
-    - export TRAEFIK_WEBSITE_ROUTER="venedik-website"
-    - export TRAEFIK_COMMUNITY_ROUTER="venedik-community"
-    - export API_TRAEFIK_ROUTER="venedik-rest"
-    - export WEBSITE_CONTAINER_NAME="venedik-website-main"
-    - export COMMUNITY_CONTAINER_NAME="venedik-community-main"
-    - export DB_CONTAINER_NAME="venedik-db-main"
-    - export TRAEFIK_DOCKER_NETWORK="traefik-net"
-    - export COMPOSE_PROJECT_NAME="venedikgames"
+    - !reference [ .set_names_by_ref, before_script ]
     - eval $(ssh-agent -s)
     - echo "$FUNNI_PRIVATE_KEY" | tr -d '\r' | ssh-add -
     - mkdir -p ~/.ssh
