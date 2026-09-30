@@ -17,15 +17,8 @@ services:
       - "traefik.docker.network=__TRAEFIK_DOCKER_NETWORK__"
       - "traefik.http.routers.__WEBSITE_TRAEFIK_ROUTER__.rule=Host(`__WEBSITE_TRAEFIK_HOST__`)"
       - "traefik.http.routers.__WEBSITE_TRAEFIK_ROUTER__.entrypoints=websecure"
-      - "traefik.http.routers.__WEBSITE_TRAEFIK_ROUTER__.tls=true"
-      - "traefik.http.routers.__WEBSITE_TRAEFIK_ROUTER__.tls.certresolver=letsencrypt"
-      - "traefik.http.routers.__WEBSITE_TRAEFIK_ROUTER__.service=__WEBSITE_TRAEFIK_ROUTER__"
       - "traefik.http.services.__WEBSITE_TRAEFIK_ROUTER__.loadbalancer.server.port=80"
-      - "traefik.http.routers.__WEBSITE_TRAEFIK_ROUTER__-http.rule=Host(`__WEBSITE_TRAEFIK_HOST__`)"
-      - "traefik.http.routers.__WEBSITE_TRAEFIK_ROUTER__-http.entrypoints=web"
-      - "traefik.http.routers.__WEBSITE_TRAEFIK_ROUTER__-http.middlewares=__WEBSITE_TRAEFIK_ROUTER__-https-redirect"
-      - "traefik.http.middlewares.__WEBSITE_TRAEFIK_ROUTER__-https-redirect.redirectscheme.scheme=https"
-      - "traefik.http.middlewares.__WEBSITE_TRAEFIK_ROUTER__-https-redirect.redirectscheme.permanent=true"
+      - "traefik.http.routers.__WEBSITE_TRAEFIK_ROUTER__.service=__WEBSITE_TRAEFIK_ROUTER__"
 
   community:
     image: COMMUNITY_IMAGE:TAG
@@ -45,17 +38,13 @@ services:
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=__TRAEFIK_DOCKER_NETWORK__"
-      - "traefik.http.routers.__COMMUNITY_TRAEFIK_ROUTER__.rule=Host(`__COMMUNITY_TRAEFIK_HOST__`) || Host(`__API_TRAEFIK_HOST__`)"
+      - "traefik.http.routers.__COMMUNITY_TRAEFIK_ROUTER__.rule=Host(`__COMMUNITY_TRAEFIK_HOST__`)"
       - "traefik.http.routers.__COMMUNITY_TRAEFIK_ROUTER__.entrypoints=websecure"
-      - "traefik.http.routers.__COMMUNITY_TRAEFIK_ROUTER__.tls=true"
-      - "traefik.http.routers.__COMMUNITY_TRAEFIK_ROUTER__.tls.certresolver=letsencrypt"
-      - "traefik.http.routers.__COMMUNITY_TRAEFIK_ROUTER__.service=__COMMUNITY_TRAEFIK_ROUTER__"
       - "traefik.http.services.__COMMUNITY_TRAEFIK_ROUTER__.loadbalancer.server.port=8086"
-      - "traefik.http.routers.__COMMUNITY_TRAEFIK_ROUTER__-http.rule=Host(`__COMMUNITY_TRAEFIK_HOST__`) || Host(`__API_TRAEFIK_HOST__`)"
-      - "traefik.http.routers.__COMMUNITY_TRAEFIK_ROUTER__-http.entrypoints=web"
-      - "traefik.http.routers.__COMMUNITY_TRAEFIK_ROUTER__-http.middlewares=__COMMUNITY_TRAEFIK_ROUTER__-https-redirect"
-      - "traefik.http.middlewares.__COMMUNITY_TRAEFIK_ROUTER__-https-redirect.redirectscheme.scheme=https"
-      - "traefik.http.middlewares.__COMMUNITY_TRAEFIK_ROUTER__-https-redirect.redirectscheme.permanent=true"
+      - "traefik.http.routers.__COMMUNITY_TRAEFIK_ROUTER__.service=__COMMUNITY_TRAEFIK_ROUTER__"
+      - "traefik.http.routers.__API_TRAEFIK_ROUTER__.rule=Host(`__API_TRAEFIK_HOST__`)"
+      - "traefik.http.routers.__API_TRAEFIK_ROUTER__.entrypoints=websecure"
+      - "traefik.http.routers.__API_TRAEFIK_ROUTER__.service=__COMMUNITY_TRAEFIK_ROUTER__"
 
   community-db:
     image: postgres:18-alpine
