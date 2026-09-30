@@ -54,7 +54,7 @@ services:
     cpus: 2
     mem_limit: 2g
     volumes:
-      - venedik-community-db-data:/var/lib/postgresql/data
+      - venedik-community-db-data:/var/lib/postgresql
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
       interval: 5s
