@@ -99,7 +99,7 @@ deploy:
     - export TRAEFIK_DOCKER_NETWORK="traefik-net"
     - export COMPOSE_PROJECT_NAME="venedikgames"
     - eval $(ssh-agent -s)
-    - echo "$VENEDIK_PRIVATE_KEY" | tr -d '\r' | ssh-add -
+    - echo "$FUNNI_PRIVATE_KEY" | tr -d '\r' | ssh-add -
     - mkdir -p ~/.ssh
     - chmod 700 ~/.ssh
     - ssh-keyscan -p "$BARE_METAL_SSH_PORT" -H "$BARE_METAL_HOST" >> ~/.ssh/known_hosts
