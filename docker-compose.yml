@@ -1,0 +1,71 @@
+# Placeholders are substituted in GitLab CI before deploy.
+# WEBSITE_IMAGE:TAG and COMMUNITY_IMAGE:TAG — built application images.
+
+name: venedikgames
+
+services:
+  website:
+    image: WEBSITE_IMAGE:TAG
+    container_name: __WEBSITE_CONTAINER_NAME__
+    restart: unless-stopped
+    networks:
+      - venedik-traefik
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=__TRAEFIK_DOCKER_NETWORK__"
+      - "traefik.http.routers.__WEBSITE_TRAEFIK_ROUTER__.rule=Host(`__WEBSITE_TRAEFIK_HOST__`)"
+      - "traefik.http.routers.__WEBSITE_TRAEFIK_ROUTER__.entrypoints=websecure"
+      - "traefik.http.routers.__WEBSITE_TRAEFIK_ROUTER__.service=__WEBSITE_TRAEFIK_ROUTER__"
+      - "traefik.http.services.__WEBSITE_TRAEFIK_ROUTER__.loadbalancer.server.port=80"
+
+  community:
+    image: COMMUNITY_IMAGE:TAG
+    container_name: __COMMUNITY_CONTAINER_NAME__
+    env_file: .env
+    restart: unless-stopped
+    depends_on:
+      community-db:
+        condition: service_healthy
+    expose:
+      - "8086"
+    networks:
+      - venedik-traefik
+      - venedik-app
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=__TRAEFIK_DOCKER_NETWORK__"
+      - "traefik.http.routers.__COMMUNITY_TRAEFIK_ROUTER__.rule=Host(`__COMMUNITY_TRAEFIK_HOST__`)"
+      - "traefik.http.routers.__COMMUNITY_TRAEFIK_ROUTER__.entrypoints=websecure"
+      - "traefik.http.routers.__COMMUNITY_TRAEFIK_ROUTER__.service=__COMMUNITY_TRAEFIK_ROUTER__"
+      - "traefik.http.services.__COMMUNITY_TRAEFIK_ROUTER__.loadbalancer.server.port=8086"
+      - "traefik.http.routers.__API_TRAEFIK_ROUTER__.rule=Host(`__API_TRAEFIK_HOST__`)"
+      - "traefik.http.routers.__API_TRAEFIK_ROUTER__.entrypoints=websecure"
+      - "traefik.http.routers.__API_TRAEFIK_ROUTER__.service=__COMMUNITY_TRAEFIK_ROUTER__"
+
+  community-db:
+    image: reg.production.tpsl.ir/docker.io/postgres:18-alpine
+    container_name: __DB_CONTAINER_NAME__
+    env_file: .env
+    restart: unless-stopped
+    volumes:
+      - venedik-community-db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+      start_period: 10s
+    networks:
+      - venedik-app
+
+volumes:
+  venedik-community-db-data:
+    name: venedikgames-community-db-data
+
+networks:
+  venedik-traefik:
+    external: true
+    name: __TRAEFIK_DOCKER_NETWORK__
+  venedik-app:
+    name: venedikgames-app
+    driver: bridge

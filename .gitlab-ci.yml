@@ -1,0 +1,123 @@
+stages:
+  - build
+  - deploy
+
+variables:
+  DOCKER_TLS_CERTDIR: ""
+  DOCKER_IMAGE_WEBSITE: "venedik-website"
+  DOCKER_IMAGE_COMMUNITY: "venedik-community"
+  SERVER_PATH: "/opt/coe/venedik-$CI_COMMIT_REF_NAME"
+  IMAGE_TAG: "${CI_COMMIT_REF_NAME}"
+  ARTIFACT_IMAGE_TAR: "venedik-images.tar"
+  GOPROXY: "https://reg.production.tpsl.ir/artifactory/api/go/golang,direct"
+
+.branch_rules:
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main"'
+
+.load_dotenv:
+  before_script:
+    - echo "${DOTENV}" | tr -d '\r' > .env
+    - |
+      if [ ! -s .env ]; then
+        echo "ERROR: .env is empty. Set DOTENV in GitLab CI/CD variables."
+        exit 1
+      fi
+
+.set_deploy_vars:
+  before_script:
+    - export TRAEFIK_WEBSITE_HOST="venedikgames.com"
+    - export TRAEFIK_COMMUNITY_HOST="rest.venedikgames.com"
+    - export API_TRAEFIK_HOST="rest.venedikgames.com"
+    - export TRAEFIK_WEBSITE_ROUTER="venedik-website"
+    - export TRAEFIK_COMMUNITY_ROUTER="venedik-community"
+    - export API_TRAEFIK_ROUTER="venedik-rest"
+    - export WEBSITE_CONTAINER_NAME="venedik-website-main"
+    - export COMMUNITY_CONTAINER_NAME="venedik-community-main"
+    - export DB_CONTAINER_NAME="venedik-db-main"
+    - export TRAEFIK_DOCKER_NETWORK="traefik-net"
+    - export COMPOSE_PROJECT_NAME="venedikgames"
+    - !reference [ .load_dotenv, before_script ]
+
+.configure_compose:
+  script:
+    - sed -i "s|WEBSITE_IMAGE:TAG|${DOCKER_IMAGE_WEBSITE}:${IMAGE_TAG}|g" docker-compose.yml
+    - sed -i "s|COMMUNITY_IMAGE:TAG|${DOCKER_IMAGE_COMMUNITY}:${IMAGE_TAG}|g" docker-compose.yml
+    - sed -i "s|__WEBSITE_CONTAINER_NAME__|${WEBSITE_CONTAINER_NAME}|g" docker-compose.yml
+    - sed -i "s|__COMMUNITY_CONTAINER_NAME__|${COMMUNITY_CONTAINER_NAME}|g" docker-compose.yml
+    - sed -i "s|__DB_CONTAINER_NAME__|${DB_CONTAINER_NAME}|g" docker-compose.yml
+    - sed -i "s|__WEBSITE_TRAEFIK_HOST__|${TRAEFIK_WEBSITE_HOST}|g" docker-compose.yml
+    - sed -i "s|__COMMUNITY_TRAEFIK_HOST__|${TRAEFIK_COMMUNITY_HOST}|g" docker-compose.yml
+    - sed -i "s|__API_TRAEFIK_HOST__|${API_TRAEFIK_HOST}|g" docker-compose.yml
+    - sed -i "s|__WEBSITE_TRAEFIK_ROUTER__|${TRAEFIK_WEBSITE_ROUTER}|g" docker-compose.yml
+    - sed -i "s|__COMMUNITY_TRAEFIK_ROUTER__|${TRAEFIK_COMMUNITY_ROUTER}|g" docker-compose.yml
+    - sed -i "s|__API_TRAEFIK_ROUTER__|${API_TRAEFIK_ROUTER}|g" docker-compose.yml
+    - sed -i "s|__TRAEFIK_DOCKER_NETWORK__|${TRAEFIK_DOCKER_NETWORK}|g" docker-compose.yml
+
+build:
+  extends:
+    - .branch_rules
+    - .set_deploy_vars
+  stage: build
+  image: reg.production.tpsl.ir/docker.io/docker:24.0.5
+  services:
+    - name: reg.production.tpsl.ir/docker.io/docker:24.0.5-dind
+
+  script:
+    - !reference [ .configure_compose, script ]
+    - echo "Building website image..."
+    - docker build -t "${DOCKER_IMAGE_WEBSITE}:${IMAGE_TAG}" -f website/Dockerfile website/
+    - echo "Building community image..."
+    - docker build -t "${DOCKER_IMAGE_COMMUNITY}:${IMAGE_TAG}" -f community/Dockerfile community/
+    - echo "Saving Docker images..."
+    - docker save -o "${ARTIFACT_IMAGE_TAR}" "${DOCKER_IMAGE_WEBSITE}:${IMAGE_TAG}" "${DOCKER_IMAGE_COMMUNITY}:${IMAGE_TAG}"
+
+  artifacts:
+    paths:
+      - venedik-images.tar
+      - docker-compose.yml
+      - .env
+    expire_in: 1 hour
+
+deploy:
+  extends:
+    - .branch_rules
+  stage: deploy
+  image: kroniak/ssh-client:latest
+  needs: [ "build" ]
+
+  before_script:
+    - export TRAEFIK_WEBSITE_HOST="venedikgames.com"
+    - export TRAEFIK_COMMUNITY_HOST="rest.venedikgames.com"
+    - export API_TRAEFIK_HOST="rest.venedikgames.com"
+    - export TRAEFIK_WEBSITE_ROUTER="venedik-website"
+    - export TRAEFIK_COMMUNITY_ROUTER="venedik-community"
+    - export API_TRAEFIK_ROUTER="venedik-rest"
+    - export WEBSITE_CONTAINER_NAME="venedik-website-main"
+    - export COMMUNITY_CONTAINER_NAME="venedik-community-main"
+    - export DB_CONTAINER_NAME="venedik-db-main"
+    - export TRAEFIK_DOCKER_NETWORK="traefik-net"
+    - export COMPOSE_PROJECT_NAME="venedikgames"
+    - eval $(ssh-agent -s)
+    - echo "$VENEDIK_PRIVATE_KEY" | tr -d '\r' | ssh-add -
+    - mkdir -p ~/.ssh
+    - chmod 700 ~/.ssh
+    - ssh-keyscan -p "$BARE_METAL_SSH_PORT" -H "$BARE_METAL_HOST" >> ~/.ssh/known_hosts
+    - chmod 644 ~/.ssh/known_hosts
+
+  script:
+    - echo "Creating directory on server..."
+    - ssh -p "$BARE_METAL_SSH_PORT" "$BARE_METAL_USER@$BARE_METAL_HOST" "mkdir -p ${SERVER_PATH}"
+    - echo "Transferring images, docker-compose.yml and .env..."
+    - scp -P "$BARE_METAL_SSH_PORT" "${ARTIFACT_IMAGE_TAR}" "$BARE_METAL_USER@$BARE_METAL_HOST:${SERVER_PATH}/"
+    - scp -P "$BARE_METAL_SSH_PORT" docker-compose.yml .env "$BARE_METAL_USER@$BARE_METAL_HOST:${SERVER_PATH}/"
+    - echo "==> Loading Docker images from tar file..."
+    - ssh -p "$BARE_METAL_SSH_PORT" "$BARE_METAL_USER@$BARE_METAL_HOST" "docker load -i ${SERVER_PATH}/${ARTIFACT_IMAGE_TAR}"
+    - echo "==> Deploying with Docker Compose..."
+    - ssh -p "$BARE_METAL_SSH_PORT" "$BARE_METAL_USER@$BARE_METAL_HOST" "cd ${SERVER_PATH} && docker compose -p ${COMPOSE_PROJECT_NAME} down || true"
+    - ssh -p "$BARE_METAL_SSH_PORT" "$BARE_METAL_USER@$BARE_METAL_HOST" "cd ${SERVER_PATH} && docker compose -p ${COMPOSE_PROJECT_NAME} up -d"
+    - echo "==> Cleaning up image tar on server..."
+    - ssh -p "$BARE_METAL_SSH_PORT" "$BARE_METAL_USER@$BARE_METAL_HOST" "rm -f ${SERVER_PATH}/${ARTIFACT_IMAGE_TAR}"
+
+  environment:
+    name: production
