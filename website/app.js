@@ -347,15 +347,19 @@ mobileMenu.querySelectorAll('a').forEach(function(l) {
     gs.mount();
 })();
 
-// === TROOPS — Interactive Army Codex ===
+// === TROOPS — Category tabs ===
 (function() {
-    var cats = document.querySelectorAll('.troop-cat');
-    if (!cats.length) return;
-    cats.forEach(function(c) {
-        c.addEventListener('click', function() {
-            var wasActive = c.classList.contains('active');
-            cats.forEach(function(x) { x.classList.remove('active'); });
-            if (!wasActive) c.classList.add('active');
+    var tabs = document.querySelectorAll('.troop-tab');
+    var panels = document.querySelectorAll('.troop-panel');
+    if (!tabs.length) return;
+    tabs.forEach(function(t) {
+        t.addEventListener('click', function() {
+            var cat = t.getAttribute('data-cat');
+            tabs.forEach(function(x) { x.classList.remove('active'); });
+            t.classList.add('active');
+            panels.forEach(function(p) {
+                p.classList.toggle('active', p.getAttribute('data-panel') === cat);
+            });
         });
     });
 })();
