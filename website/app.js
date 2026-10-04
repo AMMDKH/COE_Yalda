@@ -347,31 +347,16 @@ mobileMenu.querySelectorAll('a').forEach(function(l) {
     gs.mount();
 })();
 
-// === TROOPS GRID ===
+// === TROOPS — Interactive Army Codex ===
 (function() {
-    var grid = document.getElementById('troopsGrid');
-    if (!grid) return;
-    var troops = [
-        { file: 'jinzhan01.png', name: 'شمشیرزن' }, { file: 'dunbing01.png', name: 'سپردار' },
-        { file: 'changqiang01.png', name: 'نیزه دار' }, { file: 'gongjian01.png', name: 'کماندار' },
-        { file: 'gongqi01.png', name: 'سواره کماندار' }, { file: 'nubing01.png', name: 'کمان زنبورکی' },
-        { file: 'zhanche01.png', name: 'ارابه جنگی' }, { file: 'huopao01.png', name: 'توپچی' },
-        { file: 'toushiche01.png', name: 'منجنیق' }, { file: 'paoshiche01.png', name: 'دژکوب' },
-        { file: 'shouchengnu01.png', name: 'کمان قلعه ای' }, { file: 'JS_LingZhu01.png', name: 'سواره نظام' }
-    ];
-    troops.forEach(function(t) {
-        var item = document.createElement('div');
-        item.className = 'troop-item';
-        var img = document.createElement('img');
-        img.src = 'Soldiers/兵种/' + t.file;
-        img.alt = t.name;
-        img.loading = 'lazy';
-        img.onerror = function() { this.style.display = 'none'; };
-        var span = document.createElement('span');
-        span.textContent = t.name;
-        item.appendChild(img);
-        item.appendChild(span);
-        grid.appendChild(item);
+    var cats = document.querySelectorAll('.troop-cat');
+    if (!cats.length) return;
+    cats.forEach(function(c) {
+        c.addEventListener('click', function() {
+            var wasActive = c.classList.contains('active');
+            cats.forEach(function(x) { x.classList.remove('active'); });
+            if (!wasActive) c.classList.add('active');
+        });
     });
 })();
 
