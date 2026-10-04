@@ -10,7 +10,10 @@ const API_BASE = 'https://api.venedikgames.com';
     // Goal: any download button clicked
     document.addEventListener('click', function(e) {
         var el = e.target.closest('.btn-primary, .btn-outline, .nav-cta');
-        if (el) ym(M, 'reachGoal', 'download_click');
+        if (!el) return;
+        var pos = el.getAttribute('data-dl') || 'nav';
+        ym(M, 'reachGoal', 'download_click', { position: pos });
+        ym(M, 'reachGoal', 'apk_download', { position: pos });
     });
     // Goal: scrolled 75% of page
     var fired = false;
