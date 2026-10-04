@@ -240,7 +240,7 @@
         .tier-card{flex:0 1 180px;min-width:140px;display:flex;flex-direction:column;align-items:center;gap:.5rem;background:var(--glass-bg);border:1px solid var(--glass-border);border-radius:14px;padding:1rem .6rem .8rem;transition:all .3s var(--ease-out-back)}
         .tier-card:hover{transform:translateY(-6px);border-color:rgba(201,162,39,.5);box-shadow:0 12px 32px rgba(0,0,0,.45),var(--glow-gold)}
         .tier-card img{width:100%;max-width:112px;height:auto;object-fit:contain;filter:drop-shadow(0 8px 16px rgba(0,0,0,.5)) drop-shadow(0 0 10px rgba(201,162,39,.1))}
-        .tier-card .tier-label{font-size:.72rem;padding:.08rem .7rem;border-radius:10px;background:rgba(232,93,4,.12);color:var(--ember);border:1px solid rgba(232,93,4,.25)}
+        .tier-card .tier-label{font-size:.85rem;color:var(--text-primary);text-align:center;line-height:1.6;padding:0 .2rem}
         @media(max-width:480px){.tier-card{min-width:88px}.tier-card img{max-width:76px}.troop-tab{font-size:.9rem;padding:.45rem 1rem}}
 
         /* Gallery 3D Coverflow — vertical phone screenshots */
@@ -470,120 +470,29 @@
             <button class="troop-tab" data-cat="defence">ادوات دفاعی</button>
         </div>
         <div class="troop-panel active" data-panel="archer">
-            <div class="troop-group">
-                <div class="group-head"><h4>زوبیندار</h4><p>برای دفاع از شهر</p></div>
-                <div class="tier-row">
-                    <div class="tier-card"><img src="Arts/Archer/Tier_1.png" alt="زوبیندار سطح ۱" loading="lazy"><span class="tier-label">سطح ۱</span></div>
-                    <div class="tier-card"><img src="Arts/Archer/Tier_3.png" alt="زوبیندار سطح ۲" loading="lazy"><span class="tier-label">سطح ۲</span></div>
-                    <div class="tier-card"><img src="Arts/Archer/Tier_5.png" alt="زوبیندار سطح ۳" loading="lazy"><span class="tier-label">سطح ۳</span></div>
-                    <div class="tier-card"><img src="Arts/Archer/Tier_7.png" alt="زوبیندار سطح ۴" loading="lazy"><span class="tier-label">سطح ۴</span></div>
-                    <div class="tier-card"><img src="Arts/Archer/Tier_9.png" alt="زوبیندار سطح ۵" loading="lazy"><span class="tier-label">سطح ۵</span></div>
-                </div>
-            </div>
-            <div class="troop-group">
-                <div class="group-head"><h4>کماندار</h4><p>نیروی ضد پیاده‌نظام دشمن</p></div>
-                <div class="tier-row">
-                    <div class="tier-card"><img src="Arts/Archer/Tier_2.png" alt="کماندار سطح ۱" loading="lazy"><span class="tier-label">سطح ۱</span></div>
-                    <div class="tier-card"><img src="Arts/Archer/Tier_4.png" alt="کماندار سطح ۲" loading="lazy"><span class="tier-label">سطح ۲</span></div>
-                    <div class="tier-card"><img src="Arts/Archer/Tier_6.png" alt="کماندار سطح ۳" loading="lazy"><span class="tier-label">سطح ۳</span></div>
-                    <div class="tier-card"><img src="Arts/Archer/Tier_8.png" alt="کماندار سطح ۴" loading="lazy"><span class="tier-label">سطح ۴</span></div>
-                    <div class="tier-card"><img src="Arts/Archer/Tier_10.png" alt="کماندار سطح ۵" loading="lazy"><span class="tier-label">سطح ۵</span></div>
-                </div>
-            </div>
+            <div class="tier-row"><div class="tier-card"><img src="Arts/Archer/Tier_1.png" alt="کماندار سبک" loading="lazy"><span class="tier-label">کماندار سبک</span></div><div class="tier-card"><img src="Arts/Archer/Tier_2.png" alt="زوبین دار سبک" loading="lazy"><span class="tier-label">زوبین دار سبک</span></div><div class="tier-card"><img src="Arts/Archer/Tier_3.png" alt="زوبین دار سنگین" loading="lazy"><span class="tier-label">زوبین دار سنگین</span></div><div class="tier-card"><img src="Arts/Archer/Tier_4.png" alt="کماندار دوربرد" loading="lazy"><span class="tier-label">کماندار دوربرد</span></div><div class="tier-card"><img src="Arts/Archer/Tier_5.png" alt="کماندار زرهی" loading="lazy"><span class="tier-label">کماندار زرهی</span></div><div class="tier-card"><img src="Arts/Archer/Tier_6.png" alt="زوبین دار دوبل" loading="lazy"><span class="tier-label">زوبین دار دوبل</span></div><div class="tier-card"><img src="Arts/Archer/Tier_7.png" alt="کماندار زره پوش" loading="lazy"><span class="tier-label">کماندار زره پوش</span></div><div class="tier-card"><img src="Arts/Archer/Tier_8.png" alt="تیرانداز ماهر" loading="lazy"><span class="tier-label">تیرانداز ماهر</span></div><div class="tier-card"><img src="Arts/Archer/Tier_9.png" alt="زوبین دار ویژه" loading="lazy"><span class="tier-label">زوبین دار ویژه</span></div><div class="tier-card"><img src="Arts/Archer/Tier_10.png" alt="کماندار ویژه" loading="lazy"><span class="tier-label">کماندار ویژه</span></div></div>
         </div>
         <div class="troop-panel" data-panel="infantry">
-            <div class="troop-group">
-                <div class="group-head"><h4>نیزه‌دار</h4><p>برای حمله — ضد سواره‌نظام دشمن</p></div>
-                <div class="tier-row">
-                    <div class="tier-card"><img src="Arts/Infantry/Tier_1.png" alt="نیزه‌دار سطح ۱" loading="lazy"><span class="tier-label">سطح ۱</span></div>
-                    <div class="tier-card"><img src="Arts/Infantry/Tier_3.png" alt="نیزه‌دار سطح ۲" loading="lazy"><span class="tier-label">سطح ۲</span></div>
-                    <div class="tier-card"><img src="Arts/Infantry/Tier_5.png" alt="نیزه‌دار سطح ۳" loading="lazy"><span class="tier-label">سطح ۳</span></div>
-                    <div class="tier-card"><img src="Arts/Infantry/Tier_7.png" alt="نیزه‌دار سطح ۴" loading="lazy"><span class="tier-label">سطح ۴</span></div>
-                    <div class="tier-card"><img src="Arts/Infantry/Tier_9.png" alt="نیزه‌دار سطح ۵" loading="lazy"><span class="tier-label">سطح ۵</span></div>
-                </div>
-            </div>
-            <div class="troop-group">
-                <div class="group-head"><h4>نگهبان</h4><p>برای دفاع از شهر</p></div>
-                <div class="tier-row">
-                    <div class="tier-card"><img src="Arts/Infantry/Tier_2.png" alt="نگهبان سطح ۱" loading="lazy"><span class="tier-label">سطح ۱</span></div>
-                    <div class="tier-card"><img src="Arts/Infantry/Tier_4.png" alt="نگهبان سطح ۲" loading="lazy"><span class="tier-label">سطح ۲</span></div>
-                    <div class="tier-card"><img src="Arts/Infantry/Tier_6.png" alt="نگهبان سطح ۳" loading="lazy"><span class="tier-label">سطح ۳</span></div>
-                    <div class="tier-card"><img src="Arts/Infantry/Tier_8.png" alt="نگهبان سطح ۴" loading="lazy"><span class="tier-label">سطح ۴</span></div>
-                    <div class="tier-card"><img src="Arts/Infantry/Tier_10.png" alt="نگهبان سطح ۵" loading="lazy"><span class="tier-label">سطح ۵</span></div>
-                </div>
-            </div>
+            <div class="tier-row"><div class="tier-card"><img src="Arts/Infantry/Tier_1.png" alt="زره نقره ای" loading="lazy"><span class="tier-label">زره نقره ای</span></div><div class="tier-card"><img src="Arts/Infantry/Tier_2.png" alt="شبح نگهبان" loading="lazy"><span class="tier-label">شبح نگهبان</span></div><div class="tier-card"><img src="Arts/Infantry/Tier_3.png" alt="تبرزن" loading="lazy"><span class="tier-label">تبرزن</span></div><div class="tier-card"><img src="Arts/Infantry/Tier_4.png" alt="جنگجوی اورک" loading="lazy"><span class="tier-label">جنگجوی اورک</span></div><div class="tier-card"><img src="Arts/Infantry/Tier_5.png" alt="نیزه دار سنگین" loading="lazy"><span class="tier-label">نیزه دار سنگین</span></div><div class="tier-card"><img src="Arts/Infantry/Tier_6.png" alt="رهبر اشباح" loading="lazy"><span class="tier-label">رهبر اشباح</span></div><div class="tier-card"><img src="Arts/Infantry/Tier_7.png" alt="تبرزن ویژه" loading="lazy"><span class="tier-label">تبرزن ویژه</span></div><div class="tier-card"><img src="Arts/Infantry/Tier_8.png" alt="فاتح" loading="lazy"><span class="tier-label">فاتح</span></div><div class="tier-card"><img src="Arts/Infantry/Tier_9.png" alt="نیزه دار نامیرا" loading="lazy"><span class="tier-label">نیزه دار نامیرا</span></div><div class="tier-card"><img src="Arts/Infantry/Tier_10.png" alt="نابودگران" loading="lazy"><span class="tier-label">نابودگران</span></div></div>
         </div>
         <div class="troop-panel" data-panel="cavalary">
-            <div class="troop-group">
-                <div class="group-head"><h4>سواره کماندار</h4><p>ضد ادوات جنگی دشمن</p></div>
-                <div class="tier-row">
-                    <div class="tier-card"><img src="Arts/Cavalary/Tier_1.png" alt="سواره کماندار سطح ۱" loading="lazy"><span class="tier-label">سطح ۱</span></div>
-                    <div class="tier-card"><img src="Arts/Cavalary/Tier_3.png" alt="سواره کماندار سطح ۲" loading="lazy"><span class="tier-label">سطح ۲</span></div>
-                    <div class="tier-card"><img src="Arts/Cavalary/Tier_5.png" alt="سواره کماندار سطح ۳" loading="lazy"><span class="tier-label">سطح ۳</span></div>
-                    <div class="tier-card"><img src="Arts/Cavalary/Tier_7.png" alt="سواره کماندار سطح ۴" loading="lazy"><span class="tier-label">سطح ۴</span></div>
-                    <div class="tier-card"><img src="Arts/Cavalary/Tier_9.png" alt="سواره کماندار سطح ۵" loading="lazy"><span class="tier-label">سطح ۵</span></div>
-                </div>
-            </div>
-            <div class="troop-group">
-                <div class="group-head"><h4>سواره زرهی</h4><p>ضد نگهبانان و پیاده‌نظام دشمن</p></div>
-                <div class="tier-row">
-                    <div class="tier-card"><img src="Arts/Cavalary/Tier_2.png" alt="سواره زرهی سطح ۱" loading="lazy"><span class="tier-label">سطح ۱</span></div>
-                    <div class="tier-card"><img src="Arts/Cavalary/Tier_4.png" alt="سواره زرهی سطح ۲" loading="lazy"><span class="tier-label">سطح ۲</span></div>
-                    <div class="tier-card"><img src="Arts/Cavalary/Tier_6.png" alt="سواره زرهی سطح ۳" loading="lazy"><span class="tier-label">سطح ۳</span></div>
-                    <div class="tier-card"><img src="Arts/Cavalary/Tier_8.png" alt="سواره زرهی سطح ۴" loading="lazy"><span class="tier-label">سطح ۴</span></div>
-                    <div class="tier-card"><img src="Arts/Cavalary/Tier_10.png" alt="سواره زرهی سطح ۵" loading="lazy"><span class="tier-label">سطح ۵</span></div>
-                </div>
-            </div>
+            <div class="tier-row"><div class="tier-card"><img src="Arts/Cavalary/Tier_1.png" alt="سوار کماندار" loading="lazy"><span class="tier-label">سوار کماندار</span></div><div class="tier-card"><img src="Arts/Cavalary/Tier_2.png" alt="شوالیه" loading="lazy"><span class="tier-label">شوالیه</span></div><div class="tier-card"><img src="Arts/Cavalary/Tier_3.png" alt="سواره نظام سنگین کماندار" loading="lazy"><span class="tier-label">سواره نظام سنگین کماندار</span></div><div class="tier-card"><img src="Arts/Cavalary/Tier_4.png" alt="سوار زره پوش" loading="lazy"><span class="tier-label">سوار زره پوش</span></div><div class="tier-card"><img src="Arts/Cavalary/Tier_5.png" alt="سواره نظام نگهبان" loading="lazy"><span class="tier-label">سواره نظام نگهبان</span></div><div class="tier-card"><img src="Arts/Cavalary/Tier_6.png" alt="شوالیه آهنی" loading="lazy"><span class="tier-label">شوالیه آهنی</span></div><div class="tier-card"><img src="Arts/Cavalary/Tier_7.png" alt="شوالیه سلطنتی" loading="lazy"><span class="tier-label">شوالیه سلطنتی</span></div><div class="tier-card"><img src="Arts/Cavalary/Tier_8.png" alt="شوالیه رومی" loading="lazy"><span class="tier-label">شوالیه رومی</span></div><div class="tier-card"><img src="Arts/Cavalary/Tier_9.png" alt="سواره نظام طوفانی" loading="lazy"><span class="tier-label">سواره نظام طوفانی</span></div><div class="tier-card"><img src="Arts/Cavalary/Tier_10.png" alt="شوالیه های جاویدان" loading="lazy"><span class="tier-label">شوالیه های جاویدان</span></div></div>
         </div>
         <div class="troop-panel" data-panel="seige">
-            <div class="troop-group">
-                <div class="group-head"><h4>دژکوب</h4><p>مقاومت بالا در برابر نگهبانان و خسارت بالا به پیاده‌نظام دشمن</p></div>
-                <div class="tier-row">
-                    <div class="tier-card"><img src="Arts/Seige/Tier_1.png" alt="دژکوب سطح ۱" loading="lazy"><span class="tier-label">سطح ۱</span></div>
-                    <div class="tier-card"><img src="Arts/Seige/Tier_3.png" alt="دژکوب سطح ۲" loading="lazy"><span class="tier-label">سطح ۲</span></div>
-                    <div class="tier-card"><img src="Arts/Seige/Tier_5.png" alt="دژکوب سطح ۳" loading="lazy"><span class="tier-label">سطح ۳</span></div>
-                    <div class="tier-card"><img src="Arts/Seige/Tier_7.png" alt="دژکوب سطح ۴" loading="lazy"><span class="tier-label">سطح ۴</span></div>
-                    <div class="tier-card"><img src="Arts/Seige/Tier_9.png" alt="دژکوب سطح ۵" loading="lazy"><span class="tier-label">سطح ۵</span></div>
-                </div>
-            </div>
-            <div class="troop-group">
-                <div class="group-head"><h4>منجنیق</h4><p>برای نابود کردن دیوار شهر دشمن</p></div>
-                <div class="tier-row">
-                    <div class="tier-card"><img src="Arts/Seige/Tier_2.png" alt="منجنیق سطح ۱" loading="lazy"><span class="tier-label">سطح ۱</span></div>
-                    <div class="tier-card"><img src="Arts/Seige/Tier_4.png" alt="منجنیق سطح ۲" loading="lazy"><span class="tier-label">سطح ۲</span></div>
-                    <div class="tier-card"><img src="Arts/Seige/Tier_6.png" alt="منجنیق سطح ۳" loading="lazy"><span class="tier-label">سطح ۳</span></div>
-                    <div class="tier-card"><img src="Arts/Seige/Tier_8.png" alt="منجنیق سطح ۴" loading="lazy"><span class="tier-label">سطح ۴</span></div>
-                    <div class="tier-card"><img src="Arts/Seige/Tier_10.png" alt="منجنیق سطح ۵" loading="lazy"><span class="tier-label">سطح ۵</span></div>
-                </div>
-            </div>
+            <div class="tier-row"><div class="tier-card"><img src="Arts/Seige/Tier_1.png" alt="جنگ افزار متحرک" loading="lazy"><span class="tier-label">جنگ افزار متحرک</span></div><div class="tier-card"><img src="Arts/Seige/Tier_2.png" alt="منجنیق دوربرد" loading="lazy"><span class="tier-label">منجنیق دوربرد</span></div><div class="tier-card"><img src="Arts/Seige/Tier_3.png" alt="توپ سنگین" loading="lazy"><span class="tier-label">توپ سنگین</span></div><div class="tier-card"><img src="Arts/Seige/Tier_4.png" alt="منجنیق سنگین" loading="lazy"><span class="tier-label">منجنیق سنگین</span></div><div class="tier-card"><img src="Arts/Seige/Tier_5.png" alt="ارابه جنگی" loading="lazy"><span class="tier-label">ارابه جنگی</span></div><div class="tier-card"><img src="Arts/Seige/Tier_6.png" alt="منجنیق انفجاری" loading="lazy"><span class="tier-label">منجنیق انفجاری</span></div><div class="tier-card"><img src="Arts/Seige/Tier_7.png" alt="ارابه جنگی فولادی" loading="lazy"><span class="tier-label">ارابه جنگی فولادی</span></div><div class="tier-card"><img src="Arts/Seige/Tier_8.png" alt="منجنیق جهنمی" loading="lazy"><span class="tier-label">منجنیق جهنمی</span></div><div class="tier-card"><img src="Arts/Seige/Tier_9.png" alt="نابودگر قلعه" loading="lazy"><span class="tier-label">نابودگر قلعه</span></div><div class="tier-card"><img src="Arts/Seige/Tier_10.png" alt="تخریب گر" loading="lazy"><span class="tier-label">تخریب گر</span></div></div>
         </div>
         <div class="troop-panel" data-panel="defence">
             <div class="troop-group">
-                <div class="group-head"><h4>توپ</h4><p>دفاع از شهر — هدف قرار دادن سواره‌نظام مهاجم</p></div>
-                <div class="tier-row">
-                    <div class="tier-card"><img src="Arts/Defence/Tier_1_top.png" alt="توپ سطح ۱" loading="lazy"><span class="tier-label">سطح ۱</span></div>
-                    <div class="tier-card"><img src="Arts/Defence/Tier_2_top.png" alt="توپ سطح ۲" loading="lazy"><span class="tier-label">سطح ۲</span></div>
-                    <div class="tier-card"><img src="Arts/Defence/Tier_3_top.png" alt="توپ سطح ۳" loading="lazy"><span class="tier-label">سطح ۳</span></div>
-                    <div class="tier-card"><img src="Arts/Defence/Tier_4_top.png" alt="توپ سطح ۴" loading="lazy"><span class="tier-label">سطح ۴</span></div>
-                </div>
+                <div class="group-head"><h4>توپ</h4><p>دفاع از شهر — هدف قرار دادن سواره نظام مهاجم</p></div>
+                <div class="tier-row"><div class="tier-card"><img src="Arts/Defence/Tier_1_top.png" alt="توپ 1" loading="lazy"><span class="tier-label">توپ 1</span></div><div class="tier-card"><img src="Arts/Defence/Tier_2_top.png" alt="توپ 2" loading="lazy"><span class="tier-label">توپ 2</span></div><div class="tier-card"><img src="Arts/Defence/Tier_3_top.png" alt="توپ 3" loading="lazy"><span class="tier-label">توپ 3</span></div><div class="tier-card"><img src="Arts/Defence/Tier_4_top.png" alt="توپ 4" loading="lazy"><span class="tier-label">توپ 4</span></div></div>
             </div>
             <div class="troop-group">
-                <div class="group-head"><h4>بالیستا</h4><p>هدف قرار دادن کمانداران دشمن</p></div>
-                <div class="tier-row">
-                    <div class="tier-card"><img src="Arts/Defence/Tier_1_zobin.png" alt="بالیستا سطح ۱" loading="lazy"><span class="tier-label">سطح ۱</span></div>
-                    <div class="tier-card"><img src="Arts/Defence/Tier_2_zobin.png" alt="بالیستا سطح ۲" loading="lazy"><span class="tier-label">سطح ۲</span></div>
-                    <div class="tier-card"><img src="Arts/Defence/Tier_3_zobin.png" alt="بالیستا سطح ۳" loading="lazy"><span class="tier-label">سطح ۳</span></div>
-                    <div class="tier-card"><img src="Arts/Defence/Tier_4_zobin.png" alt="بالیستا سطح ۴" loading="lazy"><span class="tier-label">سطح ۴</span></div>
-                </div>
+                <div class="group-head"><h4>خر کمان</h4><p>هدف قرار دادن کمانداران دشمن</p></div>
+                <div class="tier-row"><div class="tier-card"><img src="Arts/Defence/Tier_1_zobin.png" alt="خر کمان 1" loading="lazy"><span class="tier-label">خر کمان 1</span></div><div class="tier-card"><img src="Arts/Defence/Tier_2_zobin.png" alt="خر کمان 2" loading="lazy"><span class="tier-label">خر کمان 2</span></div><div class="tier-card"><img src="Arts/Defence/Tier_3_zobin.png" alt="خر کمان 3" loading="lazy"><span class="tier-label">خر کمان 3</span></div><div class="tier-card"><img src="Arts/Defence/Tier_4_zobin.png" alt="خر کمان 4" loading="lazy"><span class="tier-label">خر کمان 4</span></div></div>
             </div>
             <div class="troop-group">
-                <div class="group-head"><h4>منجنیق دفاعی</h4><p>هدف قرار دادن پیاده‌نظام دشمن</p></div>
-                <div class="tier-row">
-                    <div class="tier-card"><img src="Arts/Defence/Tier_1_man.png" alt="منجنیق دفاعی سطح ۱" loading="lazy"><span class="tier-label">سطح ۱</span></div>
-                    <div class="tier-card"><img src="Arts/Defence/Tier_2_man.png" alt="منجنیق دفاعی سطح ۲" loading="lazy"><span class="tier-label">سطح ۲</span></div>
-                    <div class="tier-card"><img src="Arts/Defence/Tier_3_man.png" alt="منجنیق دفاعی سطح ۳" loading="lazy"><span class="tier-label">سطح ۳</span></div>
-                    <div class="tier-card"><img src="Arts/Defence/Tier_4_man.png" alt="منجنیق دفاعی سطح ۴" loading="lazy"><span class="tier-label">سطح ۴</span></div>
-                </div>
+                <div class="group-head"><h4>منجنیق</h4><p>هدف قرار دادن پیاده نظام دشمن</p></div>
+                <div class="tier-row"><div class="tier-card"><img src="Arts/Defence/Tier_1_man.png" alt="منجنیق 1" loading="lazy"><span class="tier-label">منجنیق 1</span></div><div class="tier-card"><img src="Arts/Defence/Tier_2_man.png" alt="منجنیق 2" loading="lazy"><span class="tier-label">منجنیق 2</span></div><div class="tier-card"><img src="Arts/Defence/Tier_3_man.png" alt="منجنیق 3" loading="lazy"><span class="tier-label">منجنیق 3</span></div><div class="tier-card"><img src="Arts/Defence/Tier_4_man.png" alt="منجنیق 4" loading="lazy"><span class="tier-label">منجنیق 4</span></div></div>
             </div>
         </div>
     </section>
