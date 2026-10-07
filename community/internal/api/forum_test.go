@@ -11,6 +11,8 @@ import (
 	"time"
 
 	"github.com/jackc/pgx/v5/pgxpool"
+
+	"nabard-community/internal/auth"
 )
 
 // seedForumThread inserts a thread in the default category with the given
@@ -174,12 +176,12 @@ func TestForumDetailMissing404(t *testing.T) {
 	}
 }
 
-// TestForumPostPlaceholders501: both write endpoints answer 501 with the
-// Persian "game-account login coming soon" body. No DB is needed (nil pool),
-// and the placeholders must not panic on missing or malformed bodies.
-func TestForumPostPlaceholders501(t *testing.T) {
+// TestForumPostRequiresSession: the write endpoints answer 401 with the
+// Persian "login required" body when the request carries no user session.
+// No DB is needed (nil pool) — the session check runs first.
+func TestForumPostRequiresSession(t *testing.T) {
 	h := NewHandler(nil)
-	const want = `{"error":"ورود با حساب بازی بهزودی فعال میشود"}`
+	const want = `{"error":"برای این بخش باید وارد شوید"}`
 
 	for _, path := range []string{
 		"/api/forum/threads",
@@ -187,12 +189,86 @@ func TestForumPostPlaceholders501(t *testing.T) {
 		"/api/forum/threads/not-a-number/comments",
 	} {
 		rec := doWithBody(t, h, http.MethodPost, path, `{"title":"x","content":"y"}`)
-		if rec.Code != http.StatusNotImplemented {
-			t.Errorf("POST %s status = %d, want 501 (body %s)", path, rec.Code, rec.Body.String())
+		if rec.Code != http.StatusUnauthorized {
+			t.Errorf("POST %s status = %d, want 401 (body %s)", path, rec.Code, rec.Body.String())
 		}
 		if got := strings.TrimSpace(rec.Body.String()); got != want {
 			t.Errorf("POST %s body = %q, want %q", path, got, want)
 		}
+	}
+}
+
+// doWithToken performs a POST with a JSON body carrying a Bearer session
+// token.
+func doWithToken(t *testing.T, h http.Handler, path, body, token string) *httptest.ResponseRecorder {
+	t.Helper()
+	req := httptest.NewRequest(http.MethodPost, path, strings.NewReader(body))
+	req.Header.Set("Content-Type", "application/json")
+	req.Header.Set("Authorization", "Bearer "+token)
+	rec := httptest.NewRecorder()
+	h.ServeHTTP(rec, req)
+	return rec
+}
+
+// TestForumWritesWithSession: a signed-in user can create a thread and
+// comment on it; the author name is the user's game name; commenting on a
+// missing thread answers 404.
+func TestForumWritesWithSession(t *testing.T) {
+	pool := testPool(t)
+	t.Setenv("ADMIN_JWT_SECRET", "test-secret")
+	email := fmt.Sprintf("forumuser-%d@example.com", time.Now().UnixNano())
+	t.Cleanup(func() {
+		_, _ = pool.Exec(context.Background(), `DELETE FROM users WHERE email = $1`, email)
+	})
+	if _, err := pool.Exec(context.Background(), `
+		INSERT INTO users (email, game_uid, game_name, castle_level, power, server_id)
+		VALUES ($1, '42', 'شوالیه تست', 10, 9999, 7)`, email); err != nil {
+		t.Fatalf("seed user: %v", err)
+	}
+	token, err := auth.SignUserToken(email)
+	if err != nil {
+		t.Fatalf("SignUserToken: %v", err)
+	}
+	h := NewHandler(pool)
+
+	// Create a thread.
+	rec := doWithToken(t, h, "/api/forum/threads",
+		`{"title":"تست تاپیک","content":"متن تست","category":"general"}`, token)
+	if rec.Code != http.StatusCreated {
+		t.Fatalf("create thread status = %d, want 201 (body %s)", rec.Code, rec.Body.String())
+	}
+	var created struct {
+		ID int64 `json:"id"`
+	}
+	if err := json.Unmarshal(rec.Body.Bytes(), &created); err != nil {
+		t.Fatalf("decode create thread body: %v", err)
+	}
+	t.Cleanup(func() {
+		_, _ = pool.Exec(context.Background(), `DELETE FROM forum_threads WHERE id = $1`, created.ID)
+	})
+
+	// The author name must be the game name.
+	rec2 := do(t, h, http.MethodGet, fmt.Sprintf("/api/forum/threads/%d", created.ID))
+	var detail forumThreadDetailDTO
+	if err := json.Unmarshal(rec2.Body.Bytes(), &detail); err != nil {
+		t.Fatalf("decode detail: %v", err)
+	}
+	if detail.AuthorName != "شوالیه تست" {
+		t.Errorf("thread author = %q, want %q", detail.AuthorName, "شوالیه تست")
+	}
+
+	// Create a comment on it.
+	rec = doWithToken(t, h, fmt.Sprintf("/api/forum/threads/%d/comments", created.ID),
+		`{"content":"نظر تست"}`, token)
+	if rec.Code != http.StatusCreated {
+		t.Fatalf("create comment status = %d, want 201 (body %s)", rec.Code, rec.Body.String())
+	}
+
+	// Commenting on a missing thread answers 404.
+	rec = doWithToken(t, h, "/api/forum/threads/9223372036854775807/comments",
+		`{"content":"نظر تست"}`, token)
+	if rec.Code != http.StatusNotFound {
+		t.Errorf("missing-thread comment status = %d, want 404 (body %s)", rec.Code, rec.Body.String())
 	}
 }
 

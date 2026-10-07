@@ -57,9 +57,15 @@ func CheckPassword(hash, pw string) bool {
 	return bcrypt.CompareHashAndPassword([]byte(hash), []byte(pw)) == nil
 }
 
-// claims is the signed payload of a token.
+// claims is the signed payload of a token. Admin tokens carry Username and
+// kind "admin" (or no kind — tokens signed before the kind field was added);
+// user session tokens carry Email and kind "user". The kind keeps the two
+// token spaces disjoint: an admin token never verifies as a user session and
+// vice versa, even though both sign with the same secret.
 type claims struct {
-	Username string `json:"username"`
+	Kind     string `json:"kind,omitempty"`
+	Username string `json:"username,omitempty"`
+	Email    string `json:"email,omitempty"`
 	Exp      int64  `json:"exp"` // unix seconds
 }
 
@@ -67,17 +73,38 @@ type claims struct {
 // hours. The token is base64url(payload) + "." + base64url(mac), where the
 // mac signs the JSON claims with the ADMIN_JWT_SECRET env secret.
 func SignToken(username string) (string, error) {
-	return signTokenAt(username, time.Now())
+	return signClaimsAt(claims{Kind: "admin", Username: username}, time.Now(), tokenTTL)
 }
 
 // signTokenAt is SignToken with an explicit issue time; tests forge expired
 // tokens through it.
 func signTokenAt(username string, at time.Time) (string, error) {
+	return signClaimsAt(claims{Kind: "admin", Username: username}, at, tokenTTL)
+}
+
+// userTokenTTL is how long a user session token stays valid: one week.
+const userTokenTTL = 7 * 24 * time.Hour
+
+// SignUserToken returns an HMAC-signed session token for the user with the
+// given email, valid for userTokenTTL.
+func SignUserToken(email string) (string, error) {
+	return signClaimsAt(claims{Kind: "user", Email: email}, time.Now(), userTokenTTL)
+}
+
+// signUserTokenAt is SignUserToken with an explicit issue time; tests forge
+// expired user tokens through it.
+func signUserTokenAt(email string, at time.Time) (string, error) {
+	return signClaimsAt(claims{Kind: "user", Email: email}, at, userTokenTTL)
+}
+
+// signClaimsAt marshals and signs c with an expiry of ttl from at.
+func signClaimsAt(c claims, at time.Time, ttl time.Duration) (string, error) {
 	secret := os.Getenv("ADMIN_JWT_SECRET")
 	if secret == "" {
 		return "", ErrNoSecret
 	}
-	payload, err := json.Marshal(claims{Username: username, Exp: at.Add(tokenTTL).Unix()})
+	c.Exp = at.Add(tokenTTL).Unix()
+	payload, err := json.Marshal(c)
 	if err != nil {
 		return "", fmt.Errorf("encode claims: %w", err)
 	}
@@ -89,35 +116,75 @@ func signTokenAt(username string, at time.Time) (string, error) {
 // VerifyToken checks the signature and expiry of token and returns the
 // username it carries. ErrMalformed covers unparseable tokens, ErrSignature
 // a bad mac (including tokens signed under a different secret), ErrExpired
-// an expired token.
+// an expired token. User session tokens (kind "user") carry no username and
+// therefore never verify here.
 func VerifyToken(token string) (string, error) {
+	c, err := verifyClaims(token)
+	if err != nil {
+		return "", err
+	}
+	if c.Username == "" {
+		return "", ErrMalformed
+	}
+	return c.Username, nil
+}
+
+// VerifyUserToken checks the signature and expiry of a user session token
+// and returns the email it carries. Admin tokens (kind "admin" or legacy
+// tokens with a username) never verify here.
+func VerifyUserToken(token string) (string, error) {
+	c, err := verifyClaims(token)
+	if err != nil {
+		return "", err
+	}
+	if c.Kind != "user" || c.Email == "" {
+		return "", ErrMalformed
+	}
+	return c.Email, nil
+}
+
+// verifyClaims splits token, checks the mac and expiry, and returns the
+// claims. It is shared by VerifyToken and VerifyUserToken.
+func verifyClaims(token string) (claims, error) {
+	secret := os.Getenv("ADMIN_JWT_SECRET")
+	if secret == "" {
+		return claims{}, ErrNoSecret
+	}
+	parts := strings.Split(token, ".")
+	if len(parts) != 2 {
+		return claims{}, ErrMalformed
+	}
+	payload, err := base64.RawURLEncoding.DecodeString(parts[0])
+	if err != nil {
+		return claims{}, ErrMalformed
+	}
+	mac, err := base64.RawURLEncoding.DecodeString(parts[1])
+	if err != nil {
+		return claims{}, ErrMalformed
+	}
+	if !hmac.Equal(mac, sign(payload, []byte(secret))) {
+		return claims{}, ErrSignature
+	}
+	var c claims
+	if err := json.Unmarshal(payload, &c); err != nil || c.Exp == 0 {
+		return claims{}, ErrMalformed
+	}
+	if time.Now().Unix() > c.Exp {
+		return claims{}, ErrExpired
+	}
+	return c, nil
+}
+
+// HashOTP returns the HMAC-SHA256 of the email+code pair keyed with the
+// ADMIN_JWT_SECRET env secret, base64url-encoded. OTP codes are stored as
+// this hash so a database leak does not reveal live codes.
+func HashOTP(email, code string) (string, error) {
 	secret := os.Getenv("ADMIN_JWT_SECRET")
 	if secret == "" {
 		return "", ErrNoSecret
 	}
-	parts := strings.Split(token, ".")
-	if len(parts) != 2 {
-		return "", ErrMalformed
-	}
-	payload, err := base64.RawURLEncoding.DecodeString(parts[0])
-	if err != nil {
-		return "", ErrMalformed
-	}
-	mac, err := base64.RawURLEncoding.DecodeString(parts[1])
-	if err != nil {
-		return "", ErrMalformed
-	}
-	if !hmac.Equal(mac, sign(payload, []byte(secret))) {
-		return "", ErrSignature
-	}
-	var c claims
-	if err := json.Unmarshal(payload, &c); err != nil || c.Username == "" || c.Exp == 0 {
-		return "", ErrMalformed
-	}
-	if time.Now().Unix() > c.Exp {
-		return "", ErrExpired
-	}
-	return c.Username, nil
+	mac := sign([]byte("otp:"+email+":"+code), []byte(secret))
+	return base64.RawURLEncoding.EncodeToString(mac), nil
 }
 
 // sign returns the HMAC-SHA256 of payload keyed with secret.

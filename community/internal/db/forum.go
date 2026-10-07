@@ -1,6 +1,6 @@
-// Forum queries for nabard-community: read-only access to forum_threads and
-// forum_comments. There are no write functions yet — thread and comment
-// creation waits for game-account auth (the API layer answers 501).
+// Forum queries for nabard-community: read access to forum_threads and
+// forum_comments plus the authenticated write paths (thread and comment
+// creation), which the API layer gates behind the user session.
 package db
 
 import (
@@ -10,6 +10,7 @@ import (
 	"time"
 
 	"github.com/jackc/pgx/v5"
+	"github.com/jackc/pgx/v5/pgconn"
 	"github.com/jackc/pgx/v5/pgxpool"
 )
 
@@ -121,4 +122,38 @@ func ListForumComments(ctx context.Context, pool *pgxpool.Pool, threadID int64) 
 		return nil, fmt.Errorf("iterate forum comments: %w", err)
 	}
 	return out, nil
+}
+
+// CreateForumThread inserts a new thread authored by authorName and returns
+// its id.
+func CreateForumThread(ctx context.Context, pool *pgxpool.Pool, authorName, title, content, category string) (int64, error) {
+	var id int64
+	err := pool.QueryRow(ctx, `
+		INSERT INTO forum_threads (author_name, title, content, category)
+		VALUES ($1, $2, $3, $4)
+		RETURNING id`, authorName, title, content, category).Scan(&id)
+	if err != nil {
+		return 0, fmt.Errorf("create forum thread: %w", err)
+	}
+	return id, nil
+}
+
+// CreateForumComment inserts a comment authored by authorName on the given
+// thread and returns its id. A missing thread surfaces as the thread-not-
+// found sentinel: the foreign key violation (23503) is mapped to
+// pgx.ErrNoRows so the API layer can answer 404 uniformly.
+func CreateForumComment(ctx context.Context, pool *pgxpool.Pool, threadID int64, authorName, content string) (int64, error) {
+	var id int64
+	err := pool.QueryRow(ctx, `
+		INSERT INTO forum_comments (thread_id, author_name, content)
+		VALUES ($1, $2, $3)
+		RETURNING id`, threadID, authorName, content).Scan(&id)
+	if err != nil {
+		var pgErr *pgconn.PgError
+		if errors.As(err, &pgErr) && pgErr.Code == "23503" {
+			return 0, pgx.ErrNoRows
+		}
+		return 0, fmt.Errorf("create forum comment: %w", err)
+	}
+	return id, nil
 }

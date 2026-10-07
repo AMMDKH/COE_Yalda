@@ -553,3 +553,296 @@ mobileMenu.querySelectorAll('a').forEach(function(l) {
         }
     }
 })();
+
+// === AUTH: EMAIL OTP LOGIN + PROFILE ===
+(function() {
+    var loginBtn = document.getElementById('navLogin');
+    var mLogin = document.getElementById('mLogin');
+    if (!loginBtn && !mLogin && !document.getElementById('profileBody')) return;
+
+    var user = null;
+    var overlay = null;
+    var step = 1; // 1 = email, 2 = code
+    var countdown = 0;
+    var countdownTimer = null;
+
+    // ---- shared styles (injected once, used by every page) ----
+    var style = document.createElement('style');
+    style.textContent =
+        '.nav-login{color:var(--gold)!important;border:1px solid rgba(201,162,39,.45)!important;padding:.4rem 1.1rem!important;border-radius:8px!important;font-weight:700!important;transition:all .3s}' +
+        '.nav-login:hover{border-color:var(--gold-light)!important;box-shadow:var(--glow-gold)!important}' +
+        '.nav-login.logged-in{background:var(--gradient-gold)!important;color:var(--dark-bg)!important;border-color:transparent!important}' +
+        '.auth-overlay{position:fixed;inset:0;background:rgba(13,10,7,.82);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);z-index:1000;display:none;align-items:center;justify-content:center;padding:1rem}' +
+        '.auth-overlay.open{display:flex}' +
+        '.auth-card{position:relative;width:100%;max-width:400px;background:linear-gradient(160deg,#1c150e,#14100a);border:1px solid rgba(201,162,39,.3);border-radius:18px;padding:2.2rem 1.8rem;text-align:center;box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 40px rgba(201,162,39,.12);animation:authIn .35s ease}' +
+        '@keyframes authIn{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:none}}' +
+        '.auth-close{position:absolute;top:.8rem;left:.8rem;background:none;border:none;color:var(--text-muted);font-size:1.6rem;cursor:pointer;line-height:1;padding:.2rem .5rem}' +
+        '.auth-close:hover{color:var(--gold)}' +
+        '.auth-card h3{font-family:var(--font-display);font-size:1.6rem;color:var(--gold);margin-bottom:.4rem}' +
+        '.auth-sub{color:var(--text-muted);font-size:.85rem;margin-bottom:1.6rem;line-height:1.8}' +
+        '.auth-card input{width:100%;padding:.9rem 1rem;border-radius:10px;border:1px solid rgba(245,230,200,.2);background:rgba(0,0,0,.35);color:var(--text-primary);font-family:var(--font-body);font-size:1rem;text-align:center;margin-bottom:1rem;outline:none;transition:border-color .3s,box-shadow .3s}' +
+        '.auth-card input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,162,39,.15)}' +
+        '.auth-card .btn{width:100%;justify-content:center}' +
+        '.auth-resend{display:block;width:100%;margin-top:.8rem;background:none;border:none;color:var(--gold-light);font-family:var(--font-body);font-size:.85rem;cursor:pointer;text-decoration:underline;padding:.3rem}' +
+        '.auth-resend:disabled{color:var(--text-muted);text-decoration:none;cursor:default}' +
+        '.auth-error{color:#e8a3a3;font-size:.85rem;min-height:1.4em;margin-top:.9rem}' +
+        '.auth-ok{color:#9bd8a5}' +
+        '#authCode{letter-spacing:.6em;font-size:1.4rem;font-weight:700}' +
+        '.profile-empty{max-width:420px;margin:0 auto;text-align:center;background:var(--glass-bg);border:1px solid var(--glass-border);border-radius:16px;padding:2.5rem 1.5rem}' +
+        '.profile-empty p{color:var(--text-muted);margin-bottom:1.5rem;font-size:1.05rem}' +
+        '.profile-card{max-width:460px;margin:0 auto;text-align:center;background:var(--glass-bg);border:1px solid rgba(201,162,39,.25);border-radius:20px;padding:2.5rem 1.5rem;box-shadow:0 24px 60px rgba(0,0,0,.45),0 0 30px rgba(201,162,39,.08)}' +
+        '.profile-avatar{width:96px;height:96px;margin:0 auto 1.2rem;border-radius:50%;background:var(--gradient-gold);color:var(--dark-bg);display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:3rem;box-shadow:0 0 30px rgba(201,162,39,.35)}' +
+        '.profile-name{font-family:var(--font-display);font-size:1.9rem;color:var(--gold);margin-bottom:.3rem}' +
+        '.profile-email{color:var(--text-muted);font-size:.9rem;margin-bottom:1.8rem;direction:ltr}' +
+        '.profile-stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.9rem;margin-bottom:1.8rem}' +
+        '.profile-stat{background:rgba(0,0,0,.3);border:1px solid var(--glass-border);border-radius:12px;padding:1rem .5rem}' +
+        '.ps-value{display:block;font-family:var(--font-display);font-size:1.5rem;color:var(--gold-light);margin-bottom:.25rem}' +
+        '.ps-label{font-size:.8rem;color:var(--text-muted)}';
+    document.head.appendChild(style);
+
+    // ---- API helper: always sends the session cookie ----
+    function api(path, opts) {
+        opts = opts || {};
+        opts.credentials = 'include';
+        if (opts.body && typeof opts.body === 'object') {
+            opts.body = JSON.stringify(opts.body);
+            opts.headers = Object.assign({ 'Content-Type': 'application/json' }, opts.headers || {});
+        }
+        return fetch(API_BASE + path, opts);
+    }
+
+    // ---- nav state ----
+    function renderNav(u) {
+        user = u;
+        if (loginBtn) {
+            if (u) {
+                var name = (u.name || '').trim() || (u.email || '').split('@')[0];
+                loginBtn.textContent = 'سلام، ' + name;
+                loginBtn.href = 'profile.html';
+                loginBtn.classList.add('logged-in');
+            } else {
+                loginBtn.textContent = 'ورود';
+                loginBtn.href = '#';
+                loginBtn.classList.remove('logged-in');
+            }
+        }
+        if (mLogin) {
+            mLogin.textContent = u ? 'پروفایل من' : 'ورود';
+            mLogin.href = u ? 'profile.html' : '#';
+        }
+    }
+
+    function checkSession() {
+        api('/api/me')
+            .then(function(r) {
+                if (!r.ok) { renderNav(null); return null; }
+                return r.json().then(renderNav);
+            })
+            .catch(function() { renderNav(null); });
+    }
+
+    // ---- login modal ----
+    function buildOverlay() {
+        overlay = document.createElement('div');
+        overlay.className = 'auth-overlay';
+        overlay.id = 'authOverlay';
+        overlay.innerHTML =
+            '<div class="auth-card">' +
+            '<button class="auth-close" type="button" aria-label="بستن">×</button>' +
+            '<h3>ورود به حساب</h3>' +
+            '<p class="auth-sub">ایمیل خود را وارد کنید تا کد تأیید به صندوق ایمیل شما ارسال شود</p>' +
+            '<form id="authForm1"><input type="email" id="authEmail" placeholder="ایمیل ثبت‌شده در بازی" dir="ltr" autocomplete="email" required>' +
+            '<button class="btn btn-primary" type="submit">دریافت کد</button></form>' +
+            '<form id="authForm2" style="display:none"><input id="authCode" placeholder="کد ۶ رقمی" dir="ltr" inputmode="numeric" maxlength="6" autocomplete="one-time-code" required>' +
+            '<button class="btn btn-primary" type="submit">تأیید و ورود</button>' +
+            '<button class="auth-resend" id="authResend" type="button">ارسال مجدد کد</button></form>' +
+            '<p class="auth-error" id="authError"></p>' +
+            '</div>';
+        document.body.appendChild(overlay);
+        overlay.addEventListener('click', function(e) { if (e.target === overlay) closeModal(); });
+        overlay.querySelector('.auth-close').addEventListener('click', closeModal);
+
+        var f1 = overlay.querySelector('#authForm1');
+        var f2 = overlay.querySelector('#authForm2');
+        var errEl = overlay.querySelector('#authError');
+        var emailInput = overlay.querySelector('#authEmail');
+        var codeInput = overlay.querySelector('#authCode');
+        var resendBtn = overlay.querySelector('#authResend');
+
+        function showError(msg, ok) {
+            errEl.textContent = msg || '';
+            errEl.className = 'auth-error' + (ok ? ' auth-ok' : '');
+        }
+
+        function startCountdown() {
+            clearInterval(countdownTimer);
+            countdown = 60;
+            resendBtn.disabled = true;
+            resendBtn.textContent = 'ارسال مجدد کد (۶۰ ثانیه)';
+            countdownTimer = setInterval(function() {
+                countdown--;
+                if (countdown <= 0) {
+                    clearInterval(countdownTimer);
+                    resendBtn.disabled = false;
+                    resendBtn.textContent = 'ارسال مجدد کد';
+                } else {
+                    resendBtn.textContent = 'ارسال مجدد کد (' + countdown + ' ثانیه)';
+                }
+            }, 1000);
+        }
+
+        function requestCode(email) {
+            showError('');
+            api('/api/auth/otp/request', { method: 'POST', body: { email: email } })
+                .then(function(r) { return r.json().then(function(b) { return { ok: r.ok, body: b }; }); })
+                .then(function(res) {
+                    if (res.ok) {
+                        step = 2;
+                        f1.style.display = 'none';
+                        f2.style.display = 'block';
+                        codeInput.value = '';
+                        codeInput.focus();
+                        startCountdown();
+                    } else {
+                        showError(res.body && res.body.error ? res.body.error : 'خطا در ارسال کد؛ دوباره تلاش کنید');
+                    }
+                })
+                .catch(function() { showError('مشکلی در اتصال پیش آمد؛ دوباره تلاش کنید'); });
+        }
+
+        f1.addEventListener('submit', function(e) {
+            e.preventDefault();
+            requestCode(emailInput.value.trim());
+        });
+
+        f2.addEventListener('submit', function(e) {
+            e.preventDefault();
+            showError('');
+            api('/api/auth/otp/verify', { method: 'POST', body: { email: emailInput.value.trim(), code: codeInput.value.trim() } })
+                .then(function(r) { return r.json().then(function(b) { return { ok: r.ok, body: b }; }); })
+                .then(function(res) {
+                    if (!res.ok) {
+                        showError(res.body && res.body.error ? res.body.error : 'کد اشتباه است');
+                        return;
+                    }
+                    closeModal();
+                    renderNav(res.body);
+                    var onProfile = !!document.getElementById('profileBody');
+                    if (onProfile) {
+                        window.location.reload();
+                    } else {
+                        var toast = document.createElement('div');
+                        toast.textContent = 'با موفقیت وارد شدید';
+                        toast.style.cssText = 'position:fixed;bottom:2rem;right:50%;transform:translateX(50%);background:var(--gradient-gold);color:var(--dark-bg);padding:.8rem 1.8rem;border-radius:12px;font-weight:700;z-index:1100;box-shadow:0 12px 30px rgba(0,0,0,.5),var(--glow-gold)';
+                        document.body.appendChild(toast);
+                        setTimeout(function() { toast.remove(); }, 3000);
+                    }
+                })
+                .catch(function() { showError('مشکلی در اتصال پیش آمد؛ دوباره تلاش کنید'); });
+        });
+
+        resendBtn.addEventListener('click', function() {
+            if (resendBtn.disabled) return;
+            requestCode(emailInput.value.trim());
+        });
+
+        // Restrict the code input to digits.
+        codeInput.addEventListener('input', function() {
+            codeInput.value = codeInput.value.replace(/[^0-9]/g, '').slice(0, 6);
+        });
+    }
+
+    function openModal() {
+        if (!overlay) buildOverlay();
+        step = 1;
+        overlay.querySelector('#authForm1').style.display = 'block';
+        overlay.querySelector('#authForm2').style.display = 'none';
+        overlay.querySelector('#authError').textContent = '';
+        overlay.classList.add('open');
+        overlay.querySelector('#authEmail').focus();
+    }
+
+    function closeModal() {
+        if (overlay) overlay.classList.remove('open');
+        clearInterval(countdownTimer);
+    }
+
+    if (loginBtn) {
+        loginBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            if (user) { window.location.href = 'profile.html'; return; }
+            openModal();
+        });
+    }
+    if (mLogin) {
+        mLogin.addEventListener('click', function(e) {
+            e.preventDefault();
+            if (user) { window.location.href = 'profile.html'; return; }
+            var menu = document.getElementById('mobileMenu');
+            if (menu) menu.classList.remove('active');
+            openModal();
+        });
+    }
+
+    // ---- profile page ----
+    var profileBody = document.getElementById('profileBody');
+    if (profileBody) {
+        var logoutBtn = document.getElementById('profileLogout');
+        var profileActions = document.getElementById('profileActions');
+        var loginWrap = document.getElementById('profileLoginWrap');
+
+        function faNum(n) { return Number(n).toLocaleString('fa-IR'); }
+
+        function escP(s) {
+            return String(s).replace(/[&<>"']/g, function(c) {
+                return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+            });
+        }
+
+        function renderProfile(u) {
+            loginWrap.style.display = 'none';
+            if (profileActions) profileActions.style.display = 'flex';
+            var name = (u.name || '').trim() || 'فرمانده';
+            var initial = name.charAt(0);
+            profileBody.innerHTML =
+                '<div class="profile-card">' +
+                '<div class="profile-avatar">' + escP(initial) + '</div>' +
+                '<h2 class="profile-name">' + escP(name) + '</h2>' +
+                '<p class="profile-email">' + escP(u.email) + '</p>' +
+                '<div class="profile-stats">' +
+                '<div class="profile-stat"><span class="ps-value">' + faNum(u.castleLevel) + '</span><span class="ps-label">سطح قلعه</span></div>' +
+                '<div class="profile-stat"><span class="ps-value">' + faNum(u.power) + '</span><span class="ps-label">قدرت</span></div>' +
+                '<div class="profile-stat"><span class="ps-value">' + faNum(u.serverId) + '</span><span class="ps-label">سرور</span></div>' +
+                '</div>' +
+                '<a class="btn btn-primary" href="index.html#download">دانلود بازی</a>' +
+                '</div>';
+        }
+
+        api('/api/me')
+            .then(function(r) {
+                if (!r.ok) {
+                    loginWrap.style.display = 'block';
+                    if (profileActions) profileActions.style.display = 'none';
+                    return;
+                }
+                return r.json().then(function(u) {
+                    renderProfile(u);
+                    renderNav(u);
+                });
+            })
+            .catch(function() {
+                loginWrap.style.display = 'block';
+                if (profileActions) profileActions.style.display = 'none';
+            });
+
+        if (logoutBtn) {
+            logoutBtn.addEventListener('click', function() {
+                api('/api/auth/logout', { method: 'POST' })
+                    .then(function() { window.location.href = 'index.html'; })
+                    .catch(function() { window.location.href = 'index.html'; });
+            });
+        }
+    }
+
+    checkSession();
+})();
