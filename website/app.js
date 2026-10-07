@@ -695,11 +695,39 @@ mobileMenu.querySelectorAll('a').forEach(function(l) {
             }, 1000);
         }
 
+        function setBusy(form, busy) {
+            var btn = form.querySelector('button[type=submit]');
+            if (!btn) return;
+            if (busy) {
+                if (!btn.dataset.label) btn.dataset.label = btn.textContent;
+                btn.textContent = 'در حال ارسال…';
+                btn.disabled = true;
+                btn.style.opacity = '.65';
+            } else {
+                if (btn.dataset.label) btn.textContent = btn.dataset.label;
+                btn.disabled = false;
+                btn.style.opacity = '';
+            }
+        }
+
+        // apiWithTimeout: the api() helper plus a hard timeout so a dead
+        // upstream (stale DNS, outage) surfaces as a fast error instead of a
+        // silent hang.
+        function apiWithTimeout(path, opts, ms) {
+            var ctl = new AbortController();
+            var timer = setTimeout(function() { ctl.abort(); }, ms || 20000);
+            opts = opts || {};
+            opts.signal = ctl.signal;
+            return api(path, opts).finally(function() { clearTimeout(timer); });
+        }
+
         function requestCode(email) {
             showError('');
-            api('/api/auth/otp/request', { method: 'POST', body: { email: email } })
+            setBusy(f1, true);
+            apiWithTimeout('/api/auth/otp/request', { method: 'POST', body: { email: email } })
                 .then(function(r) { return r.json().then(function(b) { return { ok: r.ok, body: b }; }); })
                 .then(function(res) {
+                    setBusy(f1, false);
                     if (res.ok) {
                         step = 2;
                         f1.style.display = 'none';
@@ -711,7 +739,10 @@ mobileMenu.querySelectorAll('a').forEach(function(l) {
                         showError(res.body && res.body.error ? res.body.error : 'خطا در ارسال کد؛ دوباره تلاش کنید');
                     }
                 })
-                .catch(function() { showError('مشکلی در اتصال پیش آمد؛ دوباره تلاش کنید'); });
+                .catch(function() {
+                    setBusy(f1, false);
+                    showError('مشکلی در اتصال پیش آمد؛ دوباره تلاش کنید');
+                });
         }
 
         f1.addEventListener('submit', function(e) {
@@ -722,9 +753,11 @@ mobileMenu.querySelectorAll('a').forEach(function(l) {
         f2.addEventListener('submit', function(e) {
             e.preventDefault();
             showError('');
-            api('/api/auth/otp/verify', { method: 'POST', body: { email: emailInput.value.trim(), code: codeInput.value.trim() } })
+            setBusy(f2, true);
+            apiWithTimeout('/api/auth/otp/verify', { method: 'POST', body: { email: emailInput.value.trim(), code: codeInput.value.trim() } })
                 .then(function(r) { return r.json().then(function(b) { return { ok: r.ok, body: b }; }); })
                 .then(function(res) {
+                    setBusy(f2, false);
                     if (!res.ok) {
                         showError(res.body && res.body.error ? res.body.error : 'کد اشتباه است');
                         return;
@@ -742,7 +775,10 @@ mobileMenu.querySelectorAll('a').forEach(function(l) {
                         setTimeout(function() { toast.remove(); }, 3000);
                     }
                 })
-                .catch(function() { showError('مشکلی در اتصال پیش آمد؛ دوباره تلاش کنید'); });
+                .catch(function() {
+                    setBusy(f2, false);
+                    showError('مشکلی در اتصال پیش آمد؛ دوباره تلاش کنید');
+                });
         });
 
         resendBtn.addEventListener('click', function() {
