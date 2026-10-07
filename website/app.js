@@ -767,22 +767,20 @@ mobileMenu.querySelectorAll('a').forEach(function(l) {
         clearInterval(countdownTimer);
     }
 
-    if (loginBtn) {
-        loginBtn.addEventListener('click', function(e) {
-            e.preventDefault();
-            if (user) { window.location.href = 'profile.html'; return; }
-            openModal();
-        });
-    }
-    if (mLogin) {
-        mLogin.addEventListener('click', function(e) {
-            e.preventDefault();
-            if (user) { window.location.href = 'profile.html'; return; }
+    // Delegated binding: catches clicks on the nav and mobile-menu login
+    // buttons no matter when the elements render, and survives any other
+    // handler oddity. The direct listeners above are removed.
+    document.addEventListener('click', function(e) {
+        var t = e.target && e.target.closest ? e.target.closest('#navLogin, #mLogin') : null;
+        if (!t) return;
+        e.preventDefault();
+        if (user) { window.location.href = 'profile.html'; return; }
+        if (t.id === 'mLogin') {
             var menu = document.getElementById('mobileMenu');
             if (menu) menu.classList.remove('active');
-            openModal();
-        });
-    }
+        }
+        openModal();
+    });
 
     // ---- profile page ----
     var profileBody = document.getElementById('profileBody');
