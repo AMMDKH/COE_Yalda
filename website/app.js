@@ -331,9 +331,9 @@ mobileMenu.querySelectorAll('a').forEach(function(l) {
     var list = document.getElementById('galleryList');
     if (!list || typeof Splide === 'undefined') return;
     var images = [
-        'Gallery/1.jpg', 'Gallery/2.jpg', 'Gallery/3.jpg',
-        'Gallery/4.jpg', 'Gallery/5.jpg', 'Gallery/6.jpg',
-        'Gallery/7.jpg', 'Gallery/8.jpg', 'Gallery/9.jpg'
+        'Gallery/1.webp', 'Gallery/2.webp', 'Gallery/3.webp',
+        'Gallery/4.webp', 'Gallery/5.webp', 'Gallery/6.webp',
+        'Gallery/7.webp', 'Gallery/8.webp', 'Gallery/9.webp'
     ];
     images.forEach(function(src, i) {
         var li = document.createElement('li');
