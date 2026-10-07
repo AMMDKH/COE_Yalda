@@ -43,11 +43,15 @@ mobileMenu.querySelectorAll('a').forEach(function(l) {
 
 // === NAV SCROLL-SPY ===
 (function() {
-    var links = document.querySelectorAll('.nav-links a[href^="#"]');
+    // The login button carries href="#" but is not a section link; excluding
+    // it (and guarding the lookup) keeps the scroll-spy from throwing on it.
+    var links = document.querySelectorAll('.nav-links a[href^="#"]:not(#navLogin)');
     var sections = [];
     links.forEach(function(l) {
-        var s = document.querySelector(l.getAttribute('href'));
-        if (s) sections.push(s);
+        try {
+            var s = document.querySelector(l.getAttribute('href'));
+            if (s) sections.push(s);
+        } catch (e) { /* non-anchor href — not a section */ }
     });
     var spy = new IntersectionObserver(function(entries) {
         entries.forEach(function(e) {
