@@ -2,7 +2,7 @@
 <html lang="fa" dir="rtl">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>نبرد امپراتوری — بازی آنلاین استراتژی</title>
     <meta name="description" content="نبرد امپراتوری — بازی استراتژی 4X قرون وسطایی. قلعه خود را از نیروهای اهریمنی آزاد کنید، ارتش بسازید و بر قلمروهای جدید حکومت کنید.">
     <link rel="icon" type="image/x-icon" href="favicon.ico?v=2">
@@ -77,7 +77,7 @@
         .section-alt{background:var(--surface-2);background-image:radial-gradient(ellipse at 50% 50%,rgba(201,162,39,.04) 0%,transparent 70%)}
 
         /* Nav */
-        .nav{position:fixed;top:0;left:0;right:0;z-index:100;height:var(--nav-height);display:flex;align-items:center;transition:all .35s ease;padding:0 1.5rem}
+        .nav{position:fixed;top:0;left:0;right:0;z-index:100;height:calc(var(--nav-height) + env(safe-area-inset-top,0px));padding-top:env(safe-area-inset-top,0px);display:flex;align-items:center;transition:all .35s ease;padding-left:1.5rem;padding-right:1.5rem}
         .nav.scrolled{background:rgba(13,10,7,.75);backdrop-filter:blur(16px) saturate(140%);-webkit-backdrop-filter:blur(16px) saturate(140%);border-bottom:1px solid rgba(201,162,39,.15);box-shadow:0 4px 30px rgba(0,0,0,.35)}
         .nav-inner{max-width:var(--max-width);width:100%;margin-inline:auto;display:flex;align-items:center;justify-content:space-between}
         .nav-logo{height:44px;width:auto}
@@ -90,7 +90,7 @@
         .nav-cta:hover{transform:translateY(-2px) scale(1.03);box-shadow:var(--glow-gold-strong)!important}
         .nav-hamburger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:4px}
         .nav-hamburger span{display:block;width:24px;height:2px;background:var(--text-primary);transition:all .3s}
-        .mobile-menu{display:none;position:fixed;top:var(--nav-height);left:0;right:0;background:rgba(13,10,7,.96);backdrop-filter:blur(20px);border-bottom:1px solid rgba(201,162,39,.12);padding:1.5rem;z-index:99;flex-direction:column;gap:1rem}
+        .mobile-menu{display:none;position:fixed;top:calc(var(--nav-height) + env(safe-area-inset-top,0px));left:0;right:0;background:rgba(13,10,7,.96);backdrop-filter:blur(20px);border-bottom:1px solid rgba(201,162,39,.12);padding:1.5rem;z-index:99;flex-direction:column;gap:1rem}
         .mobile-menu.active{display:flex}
         .mobile-menu a{color:var(--text-primary);text-decoration:none;font-size:1.1rem;padding:.75rem 0;border-bottom:1px solid rgba(245,230,200,.06)}
 
@@ -353,9 +353,9 @@
             .news-detail-card{padding:1.5rem}.news-detail-body{line-height:1.9}
         }
         @media(max-width:480px){
-            .hero{min-height:auto;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:calc(var(--nav-height) + .5rem)}
+            .hero{min-height:auto;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:calc(var(--nav-height) + env(safe-area-inset-top,0px) + .75rem)}
             .hero-content{padding:1.5rem 1rem 2.5rem;gap:.75rem}.hero-title{font-size:1.7rem}.hero-subtitle{font-size:.85rem;max-width:100%}
-            .hero-lottie{position:relative;width:100%;aspect-ratio:auto;min-height:50vw}
+            .hero-lottie{position:relative;width:100%;aspect-ratio:auto;min-height:68vw}
             .hero-logo-container{position:relative;top:auto;right:auto;margin-bottom:.5rem}.hero-logo-top{height:clamp(50px,14vw,80px)}.hero-scroll{display:none}
             .hero-ctas,.cta-buttons{flex-direction:column;align-items:center}
             .hero-ctas .btn,.cta-buttons .btn{width:100%;justify-content:center}
