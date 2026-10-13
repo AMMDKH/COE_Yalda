@@ -8,7 +8,7 @@
     <link rel="icon" type="image/x-icon" href="favicon.ico?v=2">
     <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
 
-    <link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="fonts/fonts.css">
 
     <!-- Yandex Metrica -->
     <script type="text/javascript">
@@ -21,10 +21,10 @@
         ym(112546720, 'init', {webvisor:true, clickmap:true, referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
     </script>
     <noscript><div><img src="https://mc.yandex.ru/watch/112546720" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
-    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
-    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie.min.js"></script>
-    <link href="https://cdn.jsdelivr.net/npm/@splidejs/splide@4/dist/css/splide.min.css" rel="stylesheet">
-    <script defer src="https://cdn.jsdelivr.net/npm/@splidejs/splide@4/dist/js/splide.min.js"></script>
+    <script defer src="libs/jszip.min.js"></script>
+    <script defer src="libs/lottie.min.js"></script>
+    <link rel="stylesheet" href="libs/splide.min.css">
+    <script defer src="libs/splide.min.js"></script>
 
     <style>
         :root {
@@ -140,6 +140,7 @@
         /* Features */
         .features-section{background:var(--dark-bg)}
         .features-video-wrap{position:relative;width:100%;max-width:var(--max-width);margin:0 auto;border-radius:20px;overflow:hidden;border:1px solid var(--glass-border);box-shadow:0 20px 60px rgba(0,0,0,.5),0 0 40px rgba(201,162,39,.06)}
+        .aparat-frame{min-height:clamp(220px,56vw,400px);background:rgba(0,0,0,.25)}
         .features-video-wrap iframe{display:block;width:100%;min-height:400px;border:0}
         .features-overlay-row{display:grid;grid-template-columns:1fr 1fr;gap:2rem;max-width:var(--max-width);margin:3rem auto 0;padding:0 1.5rem}
         .feature-dramatic{display:flex;align-items:flex-start;gap:1.25rem;padding:1.75rem;position:relative;overflow:hidden;cursor:pointer;background:var(--glass-bg);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--glass-border);border-radius:16px;transition:transform .35s var(--ease-out-back),box-shadow .35s,border-color .35s}
@@ -442,7 +443,7 @@
     <section class="section features-section" id="features">
         <div class="section-header reveal"><div class="section-divider"></div><p class="eyebrow">ویژگی‌های بازی</p><h2 class="section-heading">جهانی برای فتح</h2><p class="section-subtitle" style="margin-inline:auto">نگاهی به گیم‌پلی نبرد امپراتوری بیندازید — صدا بسته است، برای شنیدن فعال کنید</p></div>
         <div class="features-video-wrap reveal" id="featuresVideoWrap">
-            <div id="73051857191"><script type="text/JavaScript" src="https://www.aparat.com/embed/tzxi8h8?data[rnddiv]=73051857191&data[responsive]=yes&muted=true"></script></div>
+            <div id="73051857191" class="aparat-frame" data-embed="https://www.aparat.com/embed/tzxi8h8?data[rnddiv]=73051857191&data[responsive]=yes&muted=true"></div>
         </div>
         <div class="features-overlay-row">
             <div class="feature-dramatic reveal reveal-delay-1"><span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-4"/></svg></span><div><h3>قلعه خود را بسازید</h3><p>منابع جمع‌آوری کنید و قلعه‌ای مستحکم بسازید</p></div></div>
@@ -547,7 +548,7 @@
         <p class="footer-bottom">© ۱۴۰۵ نبرد امپراتوری. تمامی حقوق محفوظ است.</p>
     </footer>
 
-<script defer src="app.js?v=12"></script>
-<script defer src="lottie.js?v=2"></script>
+<script defer src="app.js?v=13"></script>
+<script defer src="lottie.js?v=3"></script>
 </body>
 </html>

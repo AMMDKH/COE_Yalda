@@ -19,6 +19,11 @@
     var isMobile = window.matchMedia('(max-width:768px)').matches;
     if (isMobile) { files = files.slice(0, 1); }
 
+    // Mobile: show a static poster instantly so the hero never looks empty;
+    // the animation swaps in once it is downloaded and decompressed.
+    var poster = isMobile;
+    if (poster) { container.style.background = "url('hero-poster.webp') center/cover no-repeat"; }
+
     function loadNext() {
         idx = (idx + 1) % files.length;
         load(files[idx]);
@@ -65,6 +70,7 @@
         }).then(function(data) {
             if (!data) { schedule(); return; }
             errorCount = 0;
+            if (poster) { container.style.background = ''; poster = false; }
             anim = lottie.loadAnimation({
                 container: container, renderer: 'canvas', loop: true, autoplay: true,
                 animationData: data,

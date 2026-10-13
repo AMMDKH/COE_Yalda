@@ -558,6 +558,26 @@ mobileMenu.querySelectorAll('a').forEach(function(l) {
     }
 })();
 
+// === LAZY APARAT EMBED ===
+// The video player (~0.6MB of scripts) loads only when the features section
+// approaches the viewport.
+(function() {
+    var frame = document.getElementById('73051857191');
+    if (!frame) return;
+    var loaded = false;
+    var io = new IntersectionObserver(function(entries) {
+        if (!entries[0].isIntersecting || loaded) return;
+        loaded = true;
+        io.disconnect();
+        var s = document.createElement('script');
+        s.type = 'text/JavaScript';
+        s.async = true;
+        s.src = frame.getAttribute('data-embed');
+        frame.appendChild(s);
+    }, { rootMargin: '400px' });
+    io.observe(frame);
+})();
+
 // === AUTH: EMAIL OTP LOGIN + PROFILE ===
 (function() {
     var loginBtn = document.getElementById('navLogin');

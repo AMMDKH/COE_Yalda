@@ -1,0 +1,7 @@
+# Binary assets must never go through CRLF conversion.
+*.woff2 binary
+*.webp binary
+*.ico binary
+*.png binary
+*.jpg binary
+*.lottie binary
