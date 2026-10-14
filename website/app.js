@@ -578,6 +578,54 @@ mobileMenu.querySelectorAll('a').forEach(function(l) {
     io.observe(frame);
 })();
 
+// === HERO DOWNLOAD RING ===
+// Circular badge over the hero image: fills the golden ring and counts up
+// the install number once the hero is visible.
+(function() {
+    var ring = document.getElementById('heroDlRing');
+    var fg = document.getElementById('ringFg');
+    var num = document.getElementById('ringNum');
+    if (!ring || !fg || !num) return;
+
+    var TARGET = 4500000;
+    var CIRC = 326.7; // 2πr, r=52 — matches the SVG circle
+
+    function fmt(n) {
+        if (n >= 1000000) {
+            return (n / 1000000).toLocaleString('fa-IR', { maximumFractionDigits: 1 }) + ' میلیون';
+        }
+        return n.toLocaleString('fa-IR');
+    }
+
+    function finish() {
+        num.textContent = fmt(TARGET);
+        fg.style.strokeDashoffset = String(CIRC * 0.22);
+    }
+
+    function animate() {
+        var t0 = null;
+        var D = 2000;
+        function easeOut(t) { return 1 - Math.pow(1 - t, 3); }
+        function step(ts) {
+            if (!t0) t0 = ts;
+            var k = Math.min((ts - t0) / D, 1);
+            var v = Math.round(TARGET * easeOut(k));
+            num.textContent = fmt(v);
+            fg.style.strokeDashoffset = String(CIRC * (1 - 0.78 * easeOut(k)));
+            if (k < 1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+    }
+
+    if (window.matchMedia('(prefers-reduced-motion:reduce)').matches) { finish(); return; }
+    var io = new IntersectionObserver(function(entries) {
+        if (!entries[0].isIntersecting) return;
+        io.disconnect();
+        animate();
+    }, { threshold: 0.3 });
+    io.observe(ring);
+})();
+
 // === AUTH: EMAIL OTP LOGIN + PROFILE ===
 (function() {
     var loginBtn = document.getElementById('navLogin');

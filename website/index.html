@@ -108,6 +108,14 @@
         .hero-title{font-family:var(--font-display);font-size:clamp(2.4rem,6vw,4.5rem);color:var(--text-primary);line-height:1.15;letter-spacing:.02em;text-shadow:0 2px 4px rgba(0,0,0,.9),0 4px 10px rgba(0,0,0,.6),0 0 25px rgba(240,192,64,.55),0 0 60px rgba(201,162,39,.35),0 0 110px rgba(232,93,4,.2);animation:titleGlowPulse 4s ease-in-out infinite}
         @keyframes titleGlowPulse{0%,100%{text-shadow:0 2px 4px rgba(0,0,0,.9),0 4px 10px rgba(0,0,0,.6),0 0 25px rgba(240,192,64,.55),0 0 60px rgba(201,162,39,.35),0 0 110px rgba(232,93,4,.2)}50%{text-shadow:0 2px 4px rgba(0,0,0,.9),0 4px 10px rgba(0,0,0,.6),0 0 35px rgba(240,192,64,.75),0 0 80px rgba(201,162,39,.5),0 0 140px rgba(232,93,4,.3)}}
         .hero-subtitle{font-size:clamp(.95rem,2vw,1.2rem);color:rgba(245,230,200,.75);max-width:500px}
+        .hero-installs{font-family:var(--font-display);font-size:clamp(1.15rem,2.4vw,1.6rem);font-weight:700;color:var(--gold-light);max-width:620px;text-shadow:0 2px 6px rgba(0,0,0,.8),0 0 22px rgba(240,192,64,.4);line-height:1.6}
+        .hero-dl-ring{position:absolute;bottom:3.5rem;left:3.5rem;z-index:3;width:130px;height:130px;pointer-events:none}
+        .hero-dl-ring svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+        .hero-dl-ring .ring-bg{fill:rgba(13,10,7,.55);stroke:rgba(201,162,39,.18);stroke-width:6}
+        .hero-dl-ring .ring-fg{fill:none;stroke:var(--gold);stroke-width:6;stroke-linecap:round;stroke-dasharray:326.7;stroke-dashoffset:326.7;filter:drop-shadow(0 0 6px rgba(240,192,64,.7))}
+        .ring-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.15rem}
+        .ring-num{font-family:var(--font-display);font-size:1.15rem;color:var(--gold-light);line-height:1.1;text-shadow:0 0 12px rgba(240,192,64,.5)}
+        .ring-label{font-size:.68rem;color:var(--text-muted)}
         .hero-ctas{display:flex;gap:1rem;flex-wrap:wrap;justify-content:center}
         .btn{display:inline-flex;align-items:center;gap:.5rem;padding:.85rem 2rem;border-radius:12px;font-family:var(--font-body);font-weight:700;font-size:1rem;text-decoration:none;cursor:pointer;border:none;transition:all .3s ease;position:relative;overflow:hidden}
         .btn-primary{background:var(--gradient-gold);color:var(--dark-bg);animation:ctaPulse 3s ease-in-out infinite}
@@ -355,6 +363,9 @@
         @media(max-width:480px){
             .hero{min-height:auto;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:calc(var(--nav-height) + env(safe-area-inset-top,0px) + .75rem)}
             .hero-content{padding:1.5rem 1rem 2.5rem;gap:.75rem}.hero-title{font-size:1.7rem}.hero-subtitle{font-size:.85rem;max-width:100%}
+            .hero-installs{font-size:1.05rem}
+            .hero-dl-ring{width:96px;height:96px;bottom:auto;left:1rem;top:calc(var(--nav-height) + env(safe-area-inset-top,0px) + 1.5rem)}
+            .ring-num{font-size:.95rem}.ring-label{font-size:.6rem}
             .hero-lottie{position:relative;width:100%;aspect-ratio:auto;min-height:68vw}
             .hero-logo-container{position:relative;top:auto;right:auto;margin-bottom:.5rem}.hero-logo-top{height:clamp(50px,14vw,80px)}.hero-scroll{display:none}
             .hero-ctas,.cta-buttons{flex-direction:column;align-items:center}
@@ -399,8 +410,19 @@
         <div class="hero-content">
             <h1 class="hero-title">نبرد امپراتوری</h1>
             <p class="hero-subtitle">قلعه خود را آزاد کنید، ارتش بسازید، و در نبردی حماسی بر قلمروهای جدید حکومت کنید</p>
+            <p class="hero-installs">بیش از ۴ میلیون نصب در بازار و مایکت؛ تو هم امپراتوری خودت رو بساز!</p>
             <div class="hero-ctas">
-                <a href="https://funnigames.ir/cdn/coe/apk/iranweb_0911_1206.apk" class="btn btn-primary btn-lg" data-dl="hero">دانلود بازی</a>
+                <a href="https://funnigames.ir/cdn/coe/apk/iranweb_0911_1206.apk" class="btn btn-primary btn-lg" data-dl="hero">دانلود رایگان</a>
+            </div>
+        </div>
+        <div class="hero-dl-ring" id="heroDlRing" aria-hidden="true">
+            <svg viewBox="0 0 120 120">
+                <circle class="ring-bg" cx="60" cy="60" r="52"></circle>
+                <circle class="ring-fg" id="ringFg" cx="60" cy="60" r="52"></circle>
+            </svg>
+            <div class="ring-center">
+                <span class="ring-num" id="ringNum">۴٫۵ میلیون</span>
+                <span class="ring-label">نصب فعال</span>
             </div>
         </div>
         <div class="hero-scroll" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 10l5 5 5-5"/></svg></div>
@@ -534,7 +556,7 @@
     <!-- DOWNLOAD CTA -->
     <section class="cta-section" id="download">
         <div class="cta-content reveal"><div class="section-divider"></div><h2 class="cta-title">آماده‌ای برای نبرد؟</h2><p class="cta-subtitle" style="color:rgba(245,230,200,.6);margin-bottom:2rem;font-size:1.1rem">همین حالا بازی را دانلود کنید و به میلیون‌ها فرمانده بپیوندید</p>
-            <div class="cta-buttons"><a href="https://funnigames.ir/cdn/coe/apk/iranweb_0911_1206.apk" class="btn btn-primary btn-lg" data-dl="cta">دانلود بازی</a></div>
+            <div class="cta-buttons"><a href="https://funnigames.ir/cdn/coe/apk/iranweb_0911_1206.apk" class="btn btn-primary btn-lg" data-dl="cta">دانلود رایگان</a></div>
         </div>
     </section>
 
@@ -548,7 +570,7 @@
         <p class="footer-bottom">© ۱۴۰۵ نبرد امپراتوری. تمامی حقوق محفوظ است.</p>
     </footer>
 
-<script defer src="app.js?v=13"></script>
+<script defer src="app.js?v=14"></script>
 <script defer src="lottie.js?v=3"></script>
 </body>
 </html>
