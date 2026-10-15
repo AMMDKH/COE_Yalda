@@ -96,8 +96,8 @@
         .hero{position:relative;min-height:100vh;display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
         .hero-overlay{position:absolute;inset:0;z-index:1;background:radial-gradient(ellipse 90% 70% at 50% 35%,transparent 0%,rgba(13,10,7,.25) 45%,rgba(13,10,7,.75) 80%,rgba(13,10,7,.97) 100%),radial-gradient(circle at 15% 90%,rgba(232,93,4,.18) 0%,transparent 45%),radial-gradient(circle at 85% 15%,rgba(201,162,39,.12) 0%,transparent 40%)}
         .hero-lottie{position:absolute;top:0;left:0;right:0;aspect-ratio:3/2;z-index:0;pointer-events:none;overflow:hidden}
-        .hero-slide{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s ease}
-        .hero-slide.active{opacity:1}
+        .hero-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s ease}
+        .hero-photo.active{opacity:1}
         .hero-logo-container{position:absolute;top:calc(var(--nav-height) + 2rem);right:3rem;z-index:3;overflow:hidden;border-radius:8px}
         .hero-logo-top{display:block;height:clamp(90px,14vw,160px);width:auto;filter:drop-shadow(0 0 30px rgba(201,162,39,.6));position:relative}
         .hero-logo-container::after{content:'';position:absolute;top:-10%;left:-50%;width:50%;height:120%;background:linear-gradient(105deg,transparent 0%,transparent 35%,rgba(255,255,255,.1) 40%,rgba(255,255,255,.5) 45%,rgba(255,255,255,.7) 50%,rgba(255,255,255,.5) 55%,rgba(255,255,255,.1) 60%,transparent 65%,transparent 100%);animation:logoShine 3.5s ease-in-out infinite;pointer-events:none;z-index:5}
@@ -403,7 +403,7 @@
     <!-- HERO -->
     <section class="hero" id="hero">
         <div class="hero-lottie" id="heroLottie" aria-hidden="true">
-            <img class="hero-slide active" src="hero-slides/hero-1.webp" alt="" fetchpriority="high">
+            <img class="hero-photo active" src="hero-slides/hero-1.webp" alt="" fetchpriority="high">
             <div class="hero-dl-ring" id="heroDlRing" aria-hidden="true">
                 <svg viewBox="0 0 120 120">
                     <circle class="ring-bg" cx="60" cy="60" r="52"></circle>
@@ -571,6 +571,6 @@
         <p class="footer-bottom">© ۱۴۰۵ نبرد امپراتوری. تمامی حقوق محفوظ است.</p>
     </footer>
 
-<script defer src="app.js?v=16"></script>
+<script defer src="app.js?v=17"></script>
 </body>
 </html>

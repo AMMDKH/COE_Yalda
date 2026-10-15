@@ -636,10 +636,10 @@ mobileMenu.querySelectorAll('a').forEach(function(l) {
 
     var slides = ['hero-slides/hero-2.webp', 'hero-slides/hero-3.webp',
                   'hero-slides/hero-4.webp', 'hero-slides/hero-5.webp'];
-    var imgs = [stage.querySelector('.hero-slide')].filter(Boolean);
+    var imgs = [stage.querySelector('.hero-photo')].filter(Boolean);
     slides.forEach(function(src) {
         var im = document.createElement('img');
-        im.className = 'hero-slide';
+        im.className = 'hero-photo';
         im.alt = '';
         im.src = src;
         stage.appendChild(im);
