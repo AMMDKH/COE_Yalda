@@ -626,6 +626,36 @@ mobileMenu.querySelectorAll('a').forEach(function(l) {
     io.observe(ring);
 })();
 
+// === HERO IMAGE ROTATION ===
+// Crossfades the hero slides. The first slide is a static <img> in the HTML
+// (loads during parsing); the rest are added here and cycled every 7s.
+(function() {
+    var stage = document.getElementById('heroLottie');
+    if (!stage) return;
+    if (window.matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+
+    var slides = ['hero-slides/hero-2.webp', 'hero-slides/hero-3.webp',
+                  'hero-slides/hero-4.webp', 'hero-slides/hero-5.webp'];
+    var imgs = [stage.querySelector('.hero-slide')].filter(Boolean);
+    slides.forEach(function(src) {
+        var im = document.createElement('img');
+        im.className = 'hero-slide';
+        im.alt = '';
+        im.src = src;
+        stage.appendChild(im);
+        imgs.push(im);
+    });
+    if (imgs.length < 2) return;
+
+    var idx = 0;
+    setInterval(function() {
+        var next = (idx + 1) % imgs.length;
+        imgs[idx].classList.remove('active');
+        imgs[next].classList.add('active');
+        idx = next;
+    }, 7000);
+})();
+
 // === AUTH: EMAIL OTP LOGIN + PROFILE ===
 (function() {
     var loginBtn = document.getElementById('navLogin');
