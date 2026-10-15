@@ -106,7 +106,6 @@
         @keyframes contentRise{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:translateY(0)}}
         .hero-title{font-family:var(--font-display);font-size:clamp(2.4rem,6vw,4.5rem);color:var(--text-primary);line-height:1.15;letter-spacing:.02em;text-shadow:0 2px 4px rgba(0,0,0,.9),0 4px 10px rgba(0,0,0,.6),0 0 25px rgba(240,192,64,.55),0 0 60px rgba(201,162,39,.35),0 0 110px rgba(232,93,4,.2);animation:titleGlowPulse 4s ease-in-out infinite}
         @keyframes titleGlowPulse{0%,100%{text-shadow:0 2px 4px rgba(0,0,0,.9),0 4px 10px rgba(0,0,0,.6),0 0 25px rgba(240,192,64,.55),0 0 60px rgba(201,162,39,.35),0 0 110px rgba(232,93,4,.2)}50%{text-shadow:0 2px 4px rgba(0,0,0,.9),0 4px 10px rgba(0,0,0,.6),0 0 35px rgba(240,192,64,.75),0 0 80px rgba(201,162,39,.5),0 0 140px rgba(232,93,4,.3)}}
-        .hero-subtitle{font-size:clamp(.95rem,2vw,1.2rem);color:rgba(245,230,200,.75);max-width:500px}
         .hero-installs{font-family:var(--font-display);font-size:clamp(1.15rem,2.4vw,1.6rem);font-weight:700;color:var(--gold-light);max-width:620px;text-shadow:0 2px 6px rgba(0,0,0,.8),0 0 22px rgba(240,192,64,.4);line-height:1.6}
         .hero-dl-ring{position:absolute;bottom:1.25rem;left:1.25rem;z-index:3;width:130px;height:130px;pointer-events:none}
         .hero-dl-ring svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
@@ -344,7 +343,7 @@
         @media(max-width:768px){
             .nav-links{display:none}.nav-hamburger{display:flex}
             .hero-logo-container{right:1.5rem;top:calc(var(--nav-height) + 1.5rem)}.hero-logo-top{height:clamp(60px,10vw,90px)}
-            .hero-content{padding:2rem 1.5rem 3rem}.hero-title{font-size:clamp(1.8rem,4vw,2.8rem)}.hero-subtitle{font-size:.9rem}
+            .hero-content{padding:2rem 1.5rem 3rem}.hero-title{font-size:clamp(1.8rem,4vw,2.8rem)}
             .counters-grid{grid-template-columns:repeat(2,1fr);gap:1rem}
             .counter-card:last-child{grid-column:1/-1;justify-self:center;width:calc(50% - .5rem)}
             .tier-row{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;padding-bottom:.6rem;-webkit-overflow-scrolling:touch}
@@ -362,7 +361,7 @@
         @media(max-width:480px){
             .hero{min-height:calc(var(--nav-height) + env(safe-area-inset-top,0px) + 1.5rem + 112vw);flex-direction:column;align-items:center;justify-content:flex-start;padding-top:calc(var(--nav-height) + env(safe-area-inset-top,0px) + 1.5rem)}
             .hero-lottie{position:absolute;top:calc(var(--nav-height) + env(safe-area-inset-top,0px) + 1.5rem);left:0;right:0;width:auto;aspect-ratio:auto;min-height:112vw}
-            .hero-content{position:relative;z-index:3;padding:.5rem 1rem 2.25rem;gap:.6rem}.hero-title{font-size:1.6rem}.hero-subtitle{font-size:.8rem;max-width:100%}
+            .hero-content{position:relative;z-index:3;padding:2rem 1rem 2.25rem;gap:.6rem}.hero-title{font-size:1.6rem}
             .hero-installs{font-size:1rem}
             .hero-dl-ring{width:84px;height:84px;bottom:auto;top:.6rem;left:auto;right:.6rem}
             .ring-num{font-size:.85rem}.ring-label{font-size:.58rem}
@@ -420,7 +419,6 @@
         <div class="particles-container" id="particles" aria-hidden="true"></div>
         <div class="hero-content">
             <h1 class="hero-title">نبرد امپراتوری</h1>
-            <p class="hero-subtitle">قلعه خود را آزاد کنید، ارتش بسازید، و در نبردی حماسی بر قلمروهای جدید حکومت کنید</p>
             <p class="hero-installs">بیش از ۴ میلیون نصب در بازار و مایکت؛ تو هم امپراتوری خودت رو بساز!</p>
             <div class="hero-ctas">
                 <a href="https://funnigames.ir/cdn/coe/apk/iranweb_0911_1206.apk" class="btn btn-primary btn-lg" data-dl="hero">دانلود رایگان</a>
@@ -571,6 +569,6 @@
         <p class="footer-bottom">© ۱۴۰۵ نبرد امپراتوری. تمامی حقوق محفوظ است.</p>
     </footer>
 
-<script defer src="app.js?v=19"></script>
+<script defer src="app.js?v=20"></script>
 </body>
 </html>
