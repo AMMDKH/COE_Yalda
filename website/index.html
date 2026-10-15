@@ -360,12 +360,12 @@
             .news-detail-card{padding:1.5rem}.news-detail-body{line-height:1.9}
         }
         @media(max-width:480px){
-            .hero{min-height:auto;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:calc(var(--nav-height) + env(safe-area-inset-top,0px) + 1.25rem)}
-            .hero-content{padding:1.5rem 1rem 2.5rem;gap:.75rem}.hero-title{font-size:1.7rem}.hero-subtitle{font-size:.85rem;max-width:100%}
+            .hero{min-height:calc(var(--nav-height) + env(safe-area-inset-top,0px) + 1.5rem + 88vw);flex-direction:column;align-items:center;justify-content:flex-start;padding-top:calc(var(--nav-height) + env(safe-area-inset-top,0px) + 1.5rem)}
+            .hero-lottie{position:absolute;top:calc(var(--nav-height) + env(safe-area-inset-top,0px) + 1.5rem);left:0;right:0;width:auto;aspect-ratio:auto;min-height:88vw}
+            .hero-content{position:relative;z-index:3;padding:1.25rem 1rem 2.5rem;gap:.75rem}.hero-title{font-size:1.7rem}.hero-subtitle{font-size:.85rem;max-width:100%}
             .hero-installs{font-size:1.05rem}
-            .hero-dl-ring{width:96px;height:96px;bottom:.75rem;left:.75rem}
-            .ring-num{font-size:.95rem}.ring-label{font-size:.6rem}
-            .hero-lottie{position:relative;width:100%;aspect-ratio:auto;min-height:68vw}
+            .hero-dl-ring{width:84px;height:84px;bottom:auto;top:.6rem;left:auto;right:.6rem}
+            .ring-num{font-size:.85rem}.ring-label{font-size:.58rem}
             .hero-logo-container{position:relative;top:auto;right:auto;margin-bottom:.5rem}.hero-logo-top{height:clamp(50px,14vw,80px)}.hero-scroll{display:none}
             .hero-ctas,.cta-buttons{flex-direction:column;align-items:center}
             .hero-ctas .btn,.cta-buttons .btn{width:100%;justify-content:center}
@@ -571,6 +571,6 @@
         <p class="footer-bottom">© ۱۴۰۵ نبرد امپراتوری. تمامی حقوق محفوظ است.</p>
     </footer>
 
-<script defer src="app.js?v=17"></script>
+<script defer src="app.js?v=18"></script>
 </body>
 </html>
