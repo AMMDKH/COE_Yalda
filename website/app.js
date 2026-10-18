@@ -90,12 +90,16 @@ mobileMenu.querySelectorAll('a').forEach(function(l) {
 
 // === LIVE COUNTERS ===
 (function() {
+    var CIRC = 339.3; // 2πr, r=54 — matches the counter circle SVG
     document.querySelectorAll('.counter-number[data-target]').forEach(function(el) {
         var target = parseFloat(el.getAttribute('data-target'));
         var suffix = el.getAttribute('data-suffix') || '';
         var randomRange = el.getAttribute('data-random');
         var finalVal = target;
         var finalSuffix = suffix;
+        var fg = null;
+        var card = el.closest('.counter-card');
+        if (card) fg = card.querySelector('.cc-fg');
         if (randomRange) {
             var parts = randomRange.split(',');
             var lo = parseInt(parts[0]);
@@ -113,11 +117,14 @@ mobileMenu.querySelectorAll('a').forEach(function(l) {
             if (!startTime) startTime = ts;
             var elapsed = ts - startTime;
             var progress = Math.min(elapsed / duration, 1);
-            var val = finalVal * easeOut(progress);
+            var eased = easeOut(progress);
+            var val = finalVal * eased;
             if (finalSuffix === 'M') el.textContent = val.toFixed(1) + 'M';
             else if (finalSuffix === 'M+') el.textContent = '1M+';
             else if (target === 4.7) el.textContent = val.toFixed(1) + 'M';
             else el.textContent = Math.round(val).toLocaleString();
+            // Ring fills to 80% in sync with the number.
+            if (fg) fg.style.strokeDashoffset = String(CIRC * (1 - 0.8 * eased));
             if (progress < 1) requestAnimationFrame(animate);
             else {
                 if (finalSuffix === 'M+') el.textContent = '1M+';
