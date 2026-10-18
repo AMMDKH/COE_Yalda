@@ -91,7 +91,7 @@ mobileMenu.querySelectorAll('a').forEach(function(l) {
 // === LIVE COUNTERS ===
 (function() {
     var CIRC = 339.3; // 2πr, r=54 — matches the counter circle SVG
-    document.querySelectorAll('.counter-number[data-target]').forEach(function(el) {
+    document.querySelectorAll('.counter-number[data-target], .counter-number[data-random]').forEach(function(el) {
         var target = parseFloat(el.getAttribute('data-target'));
         var suffix = el.getAttribute('data-suffix') || '';
         var randomRange = el.getAttribute('data-random');
