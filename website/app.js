@@ -132,6 +132,9 @@ mobileMenu.querySelectorAll('a').forEach(function(l) {
                 else el.textContent = finalVal.toLocaleString();
             }
         }
+        // Observe the war-strip plaque when present (all numbers animate
+        // together as the plaque enters view), else the number itself.
+        var obsTarget = el.closest('.war-strip') || el;
         var obs = new IntersectionObserver(function(entries) {
             entries.forEach(function(e) {
                 if (e.isIntersecting && !started) {
@@ -139,8 +142,8 @@ mobileMenu.querySelectorAll('a').forEach(function(l) {
                     requestAnimationFrame(animate);
                 }
             });
-        }, { threshold: 0.5 });
-        obs.observe(el);
+        }, { threshold: 0.2 });
+        obs.observe(obsTarget);
     });
 })();
 
