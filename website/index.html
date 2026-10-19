@@ -368,8 +368,8 @@
             .hero{min-height:calc(var(--nav-height) + env(safe-area-inset-top,0px) + 1.5rem + 112vw);flex-direction:column;align-items:center;justify-content:flex-start;padding-top:calc(var(--nav-height) + env(safe-area-inset-top,0px) + 1.5rem)}
             .hero-lottie{position:absolute;top:calc(var(--nav-height) + env(safe-area-inset-top,0px) + 1.5rem);left:0;right:0;width:auto;aspect-ratio:auto;min-height:112vw}
             .hero-overlay{background:linear-gradient(180deg,rgba(13,10,7,.68) 0%,rgba(13,10,7,.22) 32%,transparent 48%,rgba(13,10,7,.5) 82%,rgba(13,10,7,.96) 100%)}
-            .hero-content{position:relative;z-index:3;padding:2.25rem 1rem 2.25rem;gap:.6rem}.hero-title{font-size:1.8rem}
-            .hero-installs{font-size:1rem;padding:.4rem 1rem;margin-top:1.5rem}
+            .hero-content{position:absolute;bottom:0;left:0;right:0;padding:0 1rem 2rem;gap:.7rem}
+            .hero-installs{font-size:1rem;padding:.4rem 1rem}
             .hero-dl-ring{width:84px;height:84px;bottom:auto;top:.6rem;left:auto;right:.6rem}
             .ring-num{font-size:.85rem}.ring-label{font-size:.58rem}
             .hero-logo-container{position:relative;top:auto;right:auto;margin-bottom:.25rem}.hero-logo-top{height:clamp(44px,12vw,72px)}.hero-scroll{display:none}
@@ -425,7 +425,6 @@
         <div class="hero-logo-container"><img src="Logotype/Nabard-Logotype-2.webp" alt="نبرد امپراتوری" class="hero-logo-top"></div>
         <div class="particles-container" id="particles" aria-hidden="true"></div>
         <div class="hero-content">
-            <h1 class="hero-title">نبرد امپراتوری</h1>
             <p class="hero-installs">بیش از ۴ میلیون نصب در بازار و مایکت؛ تو هم امپراتوری خودت رو بساز!</p>
             <div class="hero-ctas">
                 <a href="https://funnigames.ir/cdn/coe/apk/iranweb_0911_1206.apk" class="btn btn-primary btn-lg" data-dl="hero">دانلود رایگان</a>
@@ -599,6 +598,6 @@
         <p class="footer-bottom">© ۱۴۰۵ نبرد امپراتوری. تمامی حقوق محفوظ است.</p>
     </footer>
 
-<script defer src="app.js?v=24"></script>
+<script defer src="app.js?v=25"></script>
 </body>
 </html>
