@@ -365,8 +365,8 @@
             .news-detail-card{padding:1.5rem}.news-detail-body{line-height:1.9}
         }
         @media(max-width:480px){
-            .hero{min-height:calc(var(--nav-height) + env(safe-area-inset-top,0px) + 1.5rem + 112vw);flex-direction:column;align-items:center;justify-content:flex-start;padding-top:calc(var(--nav-height) + env(safe-area-inset-top,0px) + 1.5rem)}
-            .hero-lottie{position:absolute;top:calc(var(--nav-height) + env(safe-area-inset-top,0px) + 1.5rem);left:0;right:0;width:auto;aspect-ratio:auto;min-height:112vw}
+            .hero{min-height:calc(var(--nav-height) + env(safe-area-inset-top,0px) + 1.5rem + 125vw);flex-direction:column;align-items:center;justify-content:flex-start;padding-top:calc(var(--nav-height) + env(safe-area-inset-top,0px) + 1.5rem)}
+            .hero-lottie{position:absolute;top:calc(var(--nav-height) + env(safe-area-inset-top,0px) + 1.5rem);left:0;right:0;width:auto;aspect-ratio:4/5}
             .hero-overlay{background:linear-gradient(180deg,rgba(13,10,7,.68) 0%,rgba(13,10,7,.22) 32%,transparent 48%,rgba(13,10,7,.5) 82%,rgba(13,10,7,.96) 100%)}
             .hero-content{position:absolute;bottom:0;left:0;right:0;padding:0 1rem 2rem;gap:.7rem}
             .hero-installs{font-size:1rem;padding:.4rem 1rem}
@@ -409,7 +409,10 @@
     <!-- HERO -->
     <section class="hero" id="hero">
         <div class="hero-lottie" id="heroLottie" aria-hidden="true">
-            <img class="hero-photo active" src="hero-slides/hero-1.webp" alt="" fetchpriority="high">
+            <picture>
+                <source media="(max-width:768px)" srcset="hero-slides/phone-1.webp">
+                <img class="hero-photo active" src="hero-slides/hero-1.webp" alt="" fetchpriority="high">
+            </picture>
             <div class="hero-dl-ring" id="heroDlRing" aria-hidden="true">
                 <svg viewBox="0 0 120 120">
                     <circle class="ring-bg" cx="60" cy="60" r="52"></circle>
@@ -598,6 +601,6 @@
         <p class="footer-bottom">© ۱۴۰۵ نبرد امپراتوری. تمامی حقوق محفوظ است.</p>
     </footer>
 
-<script defer src="app.js?v=25"></script>
+<script defer src="app.js?v=26"></script>
 </body>
 </html>
