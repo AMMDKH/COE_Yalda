@@ -138,19 +138,14 @@
         /* Counters */
         .counters-section{background:var(--surface);border-top:1px solid rgba(201,162,39,.1);border-bottom:1px solid rgba(201,162,39,.1);padding:3rem 1.5rem;position:relative;overflow:hidden}
         .counters-section::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,rgba(232,93,4,.06) 0%,transparent 70%);pointer-events:none}
-        .counters-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:2rem;max-width:var(--max-width);margin:0 auto}
-        .counter-card{text-align:center;position:relative;padding:1rem .5rem;transition:transform .35s var(--ease-out-back)}
-        .counter-card:hover{transform:translateY(-4px)}
-        .counter-circle{position:relative;width:150px;height:150px;margin:0 auto .9rem}
-        .counter-circle svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
-        .counter-circle .cc-bg{fill:rgba(26,20,16,.55);stroke:rgba(201,162,39,.22);stroke-width:5}
-        .counter-circle .cc-fg{fill:none;stroke:var(--gold);stroke-width:5;stroke-linecap:round;stroke-dasharray:339.3;stroke-dashoffset:339.3;filter:drop-shadow(0 0 6px rgba(240,192,64,.6));transition:stroke-dashoffset .1s linear}
-        .counter-inner{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.15rem;padding:.5rem}
+        .war-strip{position:relative;display:grid;grid-template-columns:repeat(5,1fr);max-width:var(--max-width);margin:0 auto;background:rgba(26,20,16,.45);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(201,162,39,.22);border-radius:16px;overflow:hidden;box-shadow:0 16px 40px rgba(0,0,0,.4),inset 0 0 30px rgba(201,162,39,.03)}
+        .ws-item{position:relative;text-align:center;padding:1.4rem .5rem}
+        .ws-item + .ws-item::before{content:'';position:absolute;top:20%;bottom:20%;right:0;width:1px;background:linear-gradient(180deg,transparent,rgba(201,162,39,.45),transparent);pointer-events:none}
+        .ws-num{display:flex;flex-direction:column;align-items:center;gap:.15rem}
         .counter-number{font-family:var(--font-display);font-size:clamp(1.4rem,2.2vw,1.9rem);color:var(--gold-light);text-shadow:0 0 20px rgba(201,162,39,.5),0 0 50px rgba(232,93,4,.3);line-height:1.15}
-        .counter-label{font-size:.85rem;color:var(--text-muted);line-height:1.7;max-width:170px;margin:0 auto}
-        .counter-stars{color:var(--gold-light);font-size:.85rem;letter-spacing:.1em}
-        .counter-fire{position:absolute;bottom:-10px;left:50%;transform:translateX(-50%);width:80%;height:40px;background:radial-gradient(ellipse at 50% 0%,rgba(232,93,4,.25) 0%,transparent 70%);filter:blur(8px);pointer-events:none;animation:fireFlicker 2s ease-in-out infinite}
-        @keyframes fireFlicker{0%,100%{opacity:.5;transform:translateX(-50%) scale(1)}50%{opacity:1;transform:translateX(-50%) scale(1.2)}}
+        .counter-label{font-size:.78rem;color:var(--text-muted);line-height:1.6;margin-top:.4rem}
+        .counter-stars{color:var(--gold-light);font-size:.78rem;letter-spacing:.12em}
+        .war-strip::after{content:'';position:absolute;bottom:-10px;left:10%;right:10%;height:30px;background:radial-gradient(ellipse at 50% 0%,rgba(232,93,4,.22) 0%,transparent 70%);filter:blur(10px);pointer-events:none;z-index:-1}
 
         /* Features */
         .features-section{background:var(--dark-bg)}
@@ -346,7 +341,7 @@
         .reveal-delay-1{transition-delay:.1s}.reveal-delay-2{transition-delay:.2s}.reveal-delay-3{transition-delay:.3s}.reveal-delay-4{transition-delay:.4s}
 
         /* Responsive */
-        @media(max-width:1200px){.counters-grid{grid-template-columns:repeat(3,1fr);gap:1.5rem}}
+        @media(max-width:1200px){.war-strip{gap:0}}
         @media(max-width:1024px){.features-overlay-row{grid-template-columns:1fr 1fr;gap:1rem}}
         @media(max-width:900px){.focus-content{grid-template-columns:1fr;gap:1.5rem;padding:2rem}}
         @media(max-width:768px){
@@ -354,8 +349,8 @@
             .hero-logo-container{display:none}.hero-logo-top{height:clamp(60px,10vw,90px)}
             .hero-content{padding:2rem 1.5rem 3rem}.hero-title{font-size:clamp(1.8rem,4vw,2.8rem)}
             .hero-dl-ring{display:none}
-            .counters-grid{grid-template-columns:repeat(2,1fr);gap:1rem}
-            .counter-card:last-child{grid-column:1/-1;justify-self:center;width:calc(50% - .5rem)}
+            .war-strip{display:flex;overflow-x:auto;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;border-radius:14px}
+            .ws-item{flex:0 0 42vw;scroll-snap-align:start;padding:1.15rem .4rem}
             .tier-row{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;padding-bottom:.6rem;-webkit-overflow-scrolling:touch}
             .tier-card{flex:0 0 128px;min-width:128px}
             .feature-dramatic{flex-direction:column;align-items:center;text-align:center;gap:.75rem;padding:1.1rem .9rem}
@@ -380,9 +375,8 @@
             .hero-ctas,.cta-buttons{flex-direction:column;align-items:center}
             .hero-ctas .btn,.cta-buttons .btn{width:100%;justify-content:center}
             .hero-ctas .btn{width:auto;padding:.5rem 1.5rem;font-size:.92rem;border-radius:10px}
-            .counters-grid{grid-template-columns:1fr 1fr;gap:.75rem}.counter-card{padding:.5rem .25rem}.counter-circle{width:112px;height:112px}.counter-number{font-size:1.15rem}.counter-label{font-size:.75rem}
-            .counter-card:last-child{width:calc(50% - .375rem)}
-            .counter-number{font-size:1.5rem}
+            .ws-item{flex:0 0 44vw}
+            .counter-number{font-size:1.25rem}
             .nav-cta{padding:.4rem 1rem;font-size:.8rem!important}
         }
         @media(prefers-reduced-motion:reduce){
@@ -440,56 +434,26 @@
 
     <!-- LIVE COUNTERS -->
     <section class="counters-section reveal" id="stats">
-        <div class="counters-grid">
-            <div class="counter-card">
-                <div class="counter-circle">
-                    <svg viewBox="0 0 120 120"><circle class="cc-bg" cx="60" cy="60" r="54"></circle><circle class="cc-fg" cx="60" cy="60" r="54"></circle></svg>
-                    <div class="counter-inner">
-                        <div class="counter-number" data-target="25000">0</div><div class="counter-stars">★★★★☆</div>
-                    </div>
-                </div>
-                <div class="counter-label">نظر در کافه بازار — ۴.۰</div>
-                <div class="counter-fire"></div>
+        <div class="war-strip">
+            <div class="ws-item">
+                <div class="ws-num"><span class="counter-number" data-target="25000">0</span><span class="counter-stars">★★★★☆</span></div>
+                <div class="counter-label">نظر بازار</div>
             </div>
-            <div class="counter-card">
-                <div class="counter-circle">
-                    <svg viewBox="0 0 120 120"><circle class="cc-bg" cx="60" cy="60" r="54"></circle><circle class="cc-fg" cx="60" cy="60" r="54"></circle></svg>
-                    <div class="counter-inner">
-                        <div class="counter-number" data-target="13160">0</div><div class="counter-stars">★★★★★</div>
-                    </div>
-                </div>
-                <div class="counter-label">نظر در مایکت — ۴.۴</div>
-                <div class="counter-fire"></div>
+            <div class="ws-item">
+                <div class="ws-num"><span class="counter-number" data-target="13160">0</span><span class="counter-stars">★★★★★</span></div>
+                <div class="counter-label">نظر مایکت</div>
             </div>
-            <div class="counter-card">
-                <div class="counter-circle">
-                    <svg viewBox="0 0 120 120"><circle class="cc-bg" cx="60" cy="60" r="54"></circle><circle class="cc-fg" cx="60" cy="60" r="54"></circle></svg>
-                    <div class="counter-inner">
-                        <div class="counter-number" data-target="4.7" data-suffix="M">0</div>
-                    </div>
-                </div>
-                <div class="counter-label">دانلود در کافه بازار و مایکت</div>
-                <div class="counter-fire"></div>
+            <div class="ws-item">
+                <div class="ws-num"><span class="counter-number" data-target="4.7" data-suffix="M">0</span></div>
+                <div class="counter-label">دانلود بازی</div>
             </div>
-            <div class="counter-card">
-                <div class="counter-circle">
-                    <svg viewBox="0 0 120 120"><circle class="cc-bg" cx="60" cy="60" r="54"></circle><circle class="cc-fg" cx="60" cy="60" r="54"></circle></svg>
-                    <div class="counter-inner">
-                        <div class="counter-number" data-target="1" data-suffix="M+">0</div>
-                    </div>
-                </div>
-                <div class="counter-label">فرمانده در سراسر جهان</div>
-                <div class="counter-fire"></div>
+            <div class="ws-item">
+                <div class="ws-num"><span class="counter-number" data-target="1" data-suffix="M+">0</span></div>
+                <div class="counter-label">فرمانده جهان</div>
             </div>
-            <div class="counter-card">
-                <div class="counter-circle">
-                    <svg viewBox="0 0 120 120"><circle class="cc-bg" cx="60" cy="60" r="54"></circle><circle class="cc-fg" cx="60" cy="60" r="54"></circle></svg>
-                    <div class="counter-inner">
-                        <div class="counter-number" data-random="25000,45000">25,000</div>
-                    </div>
-                </div>
-                <div class="counter-label">فرمانده آنلاین هم‌اکنون</div>
-                <div class="counter-fire"></div>
+            <div class="ws-item">
+                <div class="ws-num"><span class="counter-number" data-random="25000,45000">0</span></div>
+                <div class="counter-label">آنلاین هم‌اکنون</div>
             </div>
         </div>
     </section>
@@ -603,6 +567,6 @@
         <p class="footer-bottom">© ۱۴۰۵ نبرد امپراتوری. تمامی حقوق محفوظ است.</p>
     </footer>
 
-<script defer src="app.js?v=30"></script>
+<script defer src="app.js?v=31"></script>
 </body>
 </html>
