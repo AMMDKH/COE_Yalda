@@ -636,21 +636,19 @@ mobileMenu.querySelectorAll('a').forEach(function(l) {
 // === HERO IMAGE ROTATION ===
 // Crossfades the hero slides. The first slide is a static <img> in the HTML
 // (loads during parsing); the rest are added here and cycled every 7s.
-// Mobile (≤768px) gets the portrait 4:5 versions (phone-N.webp), desktop the
-// landscape 3:2 ones (hero-N.webp).
+// All screens use the 3:2 landscape set (hero-N.webp) — the container is 3:2
+// everywhere, so the art shows fully with no crop.
 (function() {
     var stage = document.getElementById('heroLottie');
     if (!stage) return;
     if (window.matchMedia('(prefers-reduced-motion:reduce)').matches) return;
 
-    var base = window.matchMedia('(max-width:768px)').matches
-        ? 'hero-slides/phone-' : 'hero-slides/hero-';
     var imgs = [stage.querySelector('.hero-photo')].filter(Boolean);
     [2, 3, 4, 5].forEach(function(n) {
         var im = document.createElement('img');
         im.className = 'hero-photo';
         im.alt = '';
-        im.src = base + n + '.webp';
+        im.src = 'hero-slides/hero-' + n + '.webp';
         stage.appendChild(im);
         imgs.push(im);
     });
