@@ -73,7 +73,8 @@
         .section-alt{background:var(--surface-2);background-image:radial-gradient(ellipse at 50% 50%,rgba(201,162,39,.04) 0%,transparent 70%)}
 
         /* Nav */
-        .nav{position:fixed;top:0;left:0;right:0;z-index:100;height:var(--nav-height);display:flex;align-items:center;transition:all .35s ease;padding:0 1.5rem}
+        .nav{position:fixed;top:0;left:0;right:0;z-index:100;height:var(--nav-height);display:flex;align-items:center;transition:all .35s ease;padding:0 1.5rem;background:rgba(13,10,7,.55);backdrop-filter:blur(14px) saturate(130%);-webkit-backdrop-filter:blur(14px) saturate(130%)}
+        .nav::after{content:'';position:absolute;bottom:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent 2%,rgba(201,162,39,.45) 20%,rgba(240,192,64,.6) 50%,rgba(201,162,39,.45) 80%,transparent 98%);box-shadow:0 0 14px rgba(201,162,39,.3);pointer-events:none}
         .nav.scrolled{background:rgba(13,10,7,.75);backdrop-filter:blur(16px) saturate(140%);-webkit-backdrop-filter:blur(16px) saturate(140%);border-bottom:1px solid rgba(201,162,39,.15);box-shadow:0 4px 30px rgba(0,0,0,.35)}
         .nav-inner{max-width:var(--max-width);width:100%;margin-inline:auto;display:flex;align-items:center;justify-content:space-between}
         .nav-logo{height:44px;width:auto}
@@ -396,6 +397,6 @@
         <p class="footer-bottom">© ۱۴۰۵ نبرد امپراتوری. تمامی حقوق محفوظ است.</p>
     </footer>
 
-<script defer src="app.js?v=29"></script>
+<script defer src="app.js?v=30"></script>
 </body>
 </html>
