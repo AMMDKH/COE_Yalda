@@ -151,7 +151,7 @@ mobileMenu.querySelectorAll('a').forEach(function(l) {
     for (var i = 0; i < 40; i++) {
         var e = document.createElement('div');
         e.classList.add('ember');
-        var s = Math.random() * 4 + 2;
+        var s = Math.random() * 7 + 4;
         e.style.width = s + 'px';
         e.style.height = s + 'px';
         e.style.left = Math.random() * 100 + '%';
@@ -159,7 +159,7 @@ mobileMenu.querySelectorAll('a').forEach(function(l) {
         e.style.setProperty('--drift', (Math.random() - 0.5) * 140 + 'px');
         e.style.animationDuration = (Math.random() * 8 + 5) + 's';
         e.style.animationDelay = Math.random() * 8 + 's';
-        if (Math.random() > 0.65) { e.style.background = 'var(--gold)'; e.style.boxShadow = '0 0 6px var(--gold-light)'; }
+        if (Math.random() > 0.65) { e.style.background = 'var(--gold)'; e.style.boxShadow = '0 0 16px var(--gold-light)'; }
         c.appendChild(e);
     }
 })();

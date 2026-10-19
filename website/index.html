@@ -79,6 +79,9 @@
         .nav.scrolled{background:rgba(13,10,7,.75);backdrop-filter:blur(16px) saturate(140%);-webkit-backdrop-filter:blur(16px) saturate(140%);border-bottom:1px solid rgba(201,162,39,.15);box-shadow:0 4px 30px rgba(0,0,0,.35)}
         .nav-inner{max-width:var(--max-width);width:100%;margin-inline:auto;display:flex;align-items:center;justify-content:space-between}
         .nav-logo{height:44px;width:auto}
+.nav-logo-wrap{position:relative;overflow:hidden;border-radius:8px;display:inline-flex}
+        .nav-logo-wrap::after{content:'';position:absolute;top:-10%;left:-60%;width:50%;height:120%;background:linear-gradient(105deg,transparent 0%,transparent 35%,rgba(255,255,255,.1) 40%,rgba(255,255,255,.5) 45%,rgba(255,255,255,.75) 50%,rgba(255,255,255,.5) 55%,rgba(255,255,255,.1) 60%,transparent 65%,transparent 100%);animation:logoShine 3.5s ease-in-out infinite;pointer-events:none}
+        
         .nav-links{display:flex;gap:2rem;list-style:none;align-items:center}
         .nav-links a{color:var(--text-primary);text-decoration:none;font-size:.925rem;font-weight:500;opacity:.85;transition:all .2s;position:relative;padding-bottom:4px}
         .nav-links a::after{content:'';position:absolute;right:0;bottom:0;width:0;height:2px;background:var(--gradient-gold);box-shadow:var(--glow-gold);transition:width .35s var(--ease-smooth)}
@@ -126,7 +129,7 @@
         .btn-outline:hover{border-color:var(--gold-light);box-shadow:var(--glow-gold);transform:translateY(-3px)}
         .btn-lg{padding:1rem 2.5rem;font-size:1.1rem;border-radius:14px}
         .particles-container{position:absolute;inset:0;z-index:2;pointer-events:none}
-        .ember{position:absolute;border-radius:50%;background:var(--ember);box-shadow:0 0 6px var(--ember-glow);animation:floatUp linear infinite;opacity:0}
+        .ember{position:absolute;border-radius:50%;background:var(--ember);box-shadow:0 0 14px var(--ember-glow);filter:blur(2px);animation:floatUp linear infinite;opacity:0}
         @keyframes floatUp{0%{opacity:0;transform:translateY(0) translateX(0) scale(0)}10%{opacity:.8}40%{opacity:.4}80%{opacity:.1}100%{opacity:0;transform:translateY(-100vh) translateX(var(--drift)) scale(1.2)}}
         .hero-scroll{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);z-index:3;color:var(--gold-light);filter:drop-shadow(0 0 8px rgba(201,162,39,.6));animation:bounce 2s ease-in-out infinite;cursor:pointer}
         @keyframes bounce{0%,100%{transform:translateX(-50%) translateY(0);opacity:.6}50%{transform:translateX(-50%) translateY(10px);opacity:1}}
@@ -347,7 +350,7 @@
         @media(max-width:900px){.focus-content{grid-template-columns:1fr;gap:1.5rem;padding:2rem}}
         @media(max-width:768px){
             .nav-links{display:none}.nav-hamburger{display:flex}
-            .hero-logo-container{right:1.5rem;top:calc(var(--nav-height) + 1.5rem)}.hero-logo-top{height:clamp(60px,10vw,90px)}
+            .hero-logo-container{display:none}.hero-logo-top{height:clamp(60px,10vw,90px)}
             .hero-content{padding:2rem 1.5rem 3rem}.hero-title{font-size:clamp(1.8rem,4vw,2.8rem)}
             .hero-dl-ring{display:none}
             .counters-grid{grid-template-columns:repeat(2,1fr);gap:1rem}
@@ -396,7 +399,7 @@
 
     <!-- NAV -->
     <nav class="nav" id="navbar"><div class="nav-inner">
-        <a href="#hero"><img src="Logotype/Nabard-Logotype-2.webp" alt="نبرد امپراتوری" class="nav-logo"></a>
+        <a href="#hero" class="nav-logo-wrap"><img src="Logotype/Nabard-Logotype-2.webp" alt="نبرد امپراتوری" class="nav-logo"></a>
         <ul class="nav-links">
             <li><a href="#features">ویژگی‌ها</a></li><li><a href="#heroes">قهرمانان</a></li><li><a href="#troops">نیروها</a></li>
             <li><a href="#testimonials">نظرات</a></li><li><a href="news.html">اخبار</a></li><li><a href="#" class="nav-login" id="navLogin">ورود</a></li>
@@ -599,6 +602,6 @@
         <p class="footer-bottom">© ۱۴۰۵ نبرد امپراتوری. تمامی حقوق محفوظ است.</p>
     </footer>
 
-<script defer src="app.js?v=28"></script>
+<script defer src="app.js?v=29"></script>
 </body>
 </html>
