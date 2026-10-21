@@ -7,12 +7,15 @@ const API_BASE = 'https://api.venedikgames.com';
 (function() {
     if (typeof ym !== 'function') return;
     var M = 112546720;
-    // Goal: any download button clicked (hero, CTA, nav, floating)
+    // Goal: any download button clicked (hero, CTA, nav, floating).
+    // apk_download = total; apk_download_<pos> = per-button breakdown, so the
+    // Conversions report shows each button's goal as its own row.
     document.addEventListener('click', function(e) {
         var el = e.target.closest('.btn-primary, .btn-outline, .nav-cta, .float-dl');
         if (!el) return;
         var pos = el.getAttribute('data-dl') || 'nav';
         ym(M, 'reachGoal', 'apk_download', { position: pos });
+        ym(M, 'reachGoal', 'apk_download_' + pos, { position: pos });
     });
     // Goal: scrolled 75% of page
     var fired = false;
