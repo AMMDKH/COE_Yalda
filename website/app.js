@@ -693,7 +693,7 @@ mobileMenu.querySelectorAll('a').forEach(function(l) {
     }
 
     // Initial hero: eager load, then mark selected.
-    heroImg.onload = function() { applySelection(0); nameEl.textContent = roster[0].name; };
+    heroImg.onload = function() { applySelection(0); nameEl.textContent = roster[0].name; heroImg.onload = null; };
     heroImg.src = 'Heroes-webp/' + roster[0].file + '.webp';
     heroImg.style.setProperty('--hw', roster[0].w + '%');
 })();
