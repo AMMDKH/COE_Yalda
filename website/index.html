@@ -323,7 +323,10 @@
         .cta-buttons{display:flex;gap:1.25rem;justify-content:center;flex-wrap:wrap}
 
         /* Footer */
-        .footer{background:var(--dark-bg);border-top:1px solid rgba(201,162,39,.1);padding:3rem 1.5rem 2rem}
+        .float-dl{position:fixed;bottom:calc(1.1rem + env(safe-area-inset-bottom,0px));right:50%;transform:translate(50%,180%);z-index:90;display:inline-flex;align-items:center;gap:.5rem;padding:.8rem 2rem;font-family:var(--font-body);font-weight:700;font-size:1rem;color:var(--dark-bg);text-decoration:none;background:var(--gradient-gold);border-radius:999px;box-shadow:0 8px 30px rgba(0,0,0,.55),0 0 24px rgba(201,162,39,.45);transition:transform .45s var(--ease-out-back),box-shadow .3s;animation:ctaPulse 3s ease-in-out infinite}
+        .float-dl.show{transform:translate(50%,0)}
+        .float-dl:hover{box-shadow:0 10px 34px rgba(0,0,0,.6),var(--glow-gold-strong)}
+        .footer{background:var(--dark-bg);border-top:1px solid rgba(201,162,39,.1);padding:3rem 1.5rem calc(4.5rem + env(safe-area-inset-bottom,0px))}
         .footer-inner{max-width:var(--max-width);margin-inline:auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1.5rem}
         .footer-logo{height:40px;width:auto;opacity:.65;filter:drop-shadow(0 0 8px rgba(201,162,39,.2));transition:opacity .3s,filter .3s}
         .footer-logo:hover{opacity:1;filter:drop-shadow(0 0 14px rgba(201,162,39,.5))}
@@ -567,6 +570,7 @@
         <p class="footer-bottom">© ۱۴۰۵ نبرد امپراتوری. تمامی حقوق محفوظ است.</p>
     </footer>
 
-<script defer src="app.js?v=33"></script>
+<script defer src="app.js?v=34"></script>
+    <a href="https://funnigames.ir/cdn/coe/apk/iranweb_0911_1206.apk" class="float-dl" id="floatDl" data-dl="float">دانلود رایگان</a>
 </body>
 </html>

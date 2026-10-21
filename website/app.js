@@ -7,9 +7,9 @@ const API_BASE = 'https://api.venedikgames.com';
 (function() {
     if (typeof ym !== 'function') return;
     var M = 112546720;
-    // Goal: any download button clicked
+    // Goal: any download button clicked (hero, CTA, nav, floating)
     document.addEventListener('click', function(e) {
-        var el = e.target.closest('.btn-primary, .btn-outline, .nav-cta');
+        var el = e.target.closest('.btn-primary, .btn-outline, .nav-cta, .float-dl');
         if (!el) return;
         var pos = el.getAttribute('data-dl') || 'nav';
         ym(M, 'reachGoal', 'apk_download', { position: pos });
@@ -663,6 +663,34 @@ mobileMenu.querySelectorAll('a').forEach(function(l) {
         imgs[next].classList.add('active');
         idx = next;
     }, 7000);
+})();
+
+// === FLOATING DOWNLOAD BUTTON ===
+// Appears once the visitor scrolls past the hero and hides while the bottom
+// CTA section (which has its own button) is on screen.
+(function() {
+    var btn = document.getElementById('floatDl');
+    if (!btn) return;
+    var hero = document.getElementById('hero');
+    var ctaSection = document.getElementById('download');
+    var heroPast = false;
+    var ctaVisible = false;
+
+    function update() {
+        btn.classList.toggle('show', heroPast && !ctaVisible);
+    }
+    window.addEventListener('scroll', function() {
+        heroPast = hero ? window.scrollY > hero.offsetHeight - 80 : true;
+        update();
+    }, { passive: true });
+    if (ctaSection && 'IntersectionObserver' in window) {
+        var io = new IntersectionObserver(function(entries) {
+            ctaVisible = entries[0].isIntersecting;
+            update();
+        }, { threshold: 0.15 });
+        io.observe(ctaSection);
+    }
+    update();
 })();
 
 // === AUTH: EMAIL OTP LOGIN + PROFILE ===
