@@ -251,12 +251,14 @@ mobileMenu.querySelectorAll('a').forEach(function(l) {
         li.innerHTML = '<div class="testimonial-card"><div class="testimonial-stars">' + starsHtml + '</div><p class="testimonial-text">«' + r.text + '»</p><div class="testimonial-name">' + r.name + '</div></div>';
         list.appendChild(li);
     });
-    new Splide('#testimonialsSplide', {
+    var ts = new Splide('#testimonialsSplide', {
         type: 'loop', direction: 'rtl', perPage: 2, perMove: 1, gap: '1.5rem',
         autoplay: true, interval: 4000, pauseOnHover: true,
         arrows: false, pagination: true, speed: 600, drag: true,
         breakpoints: { 768: { perPage: 1 } }
-    }).mount();
+    });
+    ts.mount();
+    (window.nbSplides = window.nbSplides || []).push(ts);
 })();
 
 // === GALLERY SPLIDE (3D Coverflow) ===
@@ -285,6 +287,7 @@ mobileMenu.querySelectorAll('a').forEach(function(l) {
     gs.on('move', function() { if (gsEl) gsEl.classList.add('animating'); });
     gs.on('moved', function() { if (gsEl) gsEl.classList.remove('animating'); });
     gs.mount();
+    (window.nbSplides = window.nbSplides || []).push(gs);
 })();
 
 // === TROOPS — Category tabs ===
@@ -1104,4 +1107,29 @@ mobileMenu.querySelectorAll('a').forEach(function(l) {
     }
 
     checkSession();
+})();
+
+// === SPLIDE REFRESH ===
+// Re-measure the sliders when the viewport changes (mobile URL-bar
+// show/hide, rotation, refresh) so swipe and slide math stay correct.
+(function() {
+    var items = window.nbSplides || [];
+    if (!items.length) return;
+    var t = null;
+    function refresh() {
+        clearTimeout(t);
+        t = setTimeout(function() {
+            items.forEach(function(s) {
+                if (s && typeof s.refresh === 'function') {
+                    try { s.refresh(); } catch (e) {}
+                }
+            });
+        }, 150);
+    }
+    window.addEventListener('resize', refresh, { passive: true });
+    window.addEventListener('orientationchange', refresh, { passive: true });
+    window.addEventListener('load', refresh, { passive: true });
+    document.addEventListener('visibilitychange', function() {
+        if (!document.hidden) refresh();
+    });
 })();
