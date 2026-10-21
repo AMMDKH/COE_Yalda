@@ -689,7 +689,7 @@ mobileMenu.querySelectorAll('a').forEach(function(l) {
     var heroes = window.NB_HEROES;
     var tiles = [];
     var active = 0;
-    var cols = 4;
+    var cols = 6;
 
     heroes.forEach(function(h, i) {
         var t = document.createElement('button');
@@ -697,8 +697,10 @@ mobileMenu.querySelectorAll('a').forEach(function(l) {
         t.className = 'mosaic-tile tier-' + (h.tier === 'S' ? 's' : h.tier === 'A' ? 'a' : 'b');
         var row = Math.floor(i / cols);
         var col = i % cols;
-        var top = 4 + row * 14 + (col % 2 ? 5 : 0);
-        var left = 4 + col * 21 + (row % 2 ? 7 : 0);
+        // Two zigzag rows in the top band, clear of the logo and the
+        // bottom-anchored slogan/pill/button cluster.
+        var top = 10 + row * 14 + (col % 2 ? 3 : 0);
+        var left = 3 + col * 15.5 + (row % 2 ? 8 : 0);
         t.style.top = top + '%';
         t.style.left = left + '%';
         t.innerHTML = '<img src="Heroes-webp/Avatar/' + h.file + '" alt="' + h.name + '" loading="lazy"><span class="mosaic-name">' + h.name + '</span>';
