@@ -99,7 +99,7 @@
         /* Hero */
         .hero{position:relative;min-height:100vh;display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
         .hero-overlay{position:absolute;inset:0;z-index:1;background:radial-gradient(ellipse 90% 70% at 50% 35%,transparent 0%,rgba(13,10,7,.25) 45%,rgba(13,10,7,.75) 80%,rgba(13,10,7,.97) 100%),radial-gradient(circle at 15% 90%,rgba(232,93,4,.18) 0%,transparent 45%),radial-gradient(circle at 85% 15%,rgba(201,162,39,.12) 0%,transparent 40%)}
-        .hero-lottie{position:absolute;top:0;left:0;right:0;aspect-ratio:3/2;z-index:0;pointer-events:none;overflow:hidden}
+        .hero-lottie{position:absolute;top:0;left:0;right:0;aspect-ratio:4/3;z-index:0;pointer-events:none;overflow:hidden}
         .hero-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s ease}
         .hero-photo.active{opacity:1}
         .hero-logo-container{position:absolute;top:calc(var(--nav-height) + 2rem);right:3rem;z-index:3;overflow:hidden;border-radius:8px}
@@ -367,8 +367,8 @@
             .news-detail-card{padding:1.5rem}.news-detail-body{line-height:1.9}
         }
         @media(max-width:480px){
-            .hero{min-height:calc(var(--nav-height) + env(safe-area-inset-top,0px) + 1.5rem + 66.67vw);flex-direction:column;align-items:center;justify-content:flex-start;padding-top:calc(var(--nav-height) + env(safe-area-inset-top,0px) + 1.5rem)}
-            .hero-lottie{position:absolute;top:calc(var(--nav-height) + env(safe-area-inset-top,0px) + 1.5rem);left:0;right:0;width:auto;aspect-ratio:3/2}
+            .hero{min-height:calc(var(--nav-height) + env(safe-area-inset-top,0px) + 1.5rem + 75vw);flex-direction:column;align-items:center;justify-content:flex-start;padding-top:calc(var(--nav-height) + env(safe-area-inset-top,0px) + 1.5rem)}
+            .hero-lottie{position:absolute;top:calc(var(--nav-height) + env(safe-area-inset-top,0px) + 1.5rem);left:0;right:0;width:auto;aspect-ratio:4/3}
             .hero-overlay{background:linear-gradient(180deg,rgba(13,10,7,.68) 0%,rgba(13,10,7,.22) 32%,transparent 48%,rgba(13,10,7,.5) 82%,rgba(13,10,7,.96) 100%)}
             .hero-content{position:absolute;bottom:0;left:0;right:0;padding:0 1rem 1.1rem;gap:.5rem}
             .hero-installs{font-size:.8rem;padding:.28rem .8rem;border-radius:999px}
@@ -570,7 +570,7 @@
         <p class="footer-bottom">© ۱۴۰۵ نبرد امپراتوری. تمامی حقوق محفوظ است.</p>
     </footer>
 
-<script defer src="app.js?v=35"></script>
+<script defer src="app.js?v=36"></script>
     <a href="https://funnigames.ir/cdn/coe/apk/iranweb_0911_1206.apk" class="float-dl" id="floatDl" data-dl="float">دانلود رایگان</a>
 </body>
 </html>
