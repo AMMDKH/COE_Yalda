@@ -186,7 +186,7 @@
         /* Heroes Splide */
         .heroes-stage{position:relative;background:var(--dark-bg);background-image:radial-gradient(ellipse at 20% 20%,rgba(201,162,39,.05) 0%,transparent 60%),radial-gradient(ellipse at 80% 30%,rgba(232,93,4,.04) 0%,transparent 55%);overflow:hidden}
         .stage-floor{position:absolute;bottom:0;left:5%;right:5%;height:1px;background:linear-gradient(90deg,transparent,rgba(201,162,39,.25),transparent)}
-        .role_con{position:relative;display:flex;gap:3rem;align-items:center;justify-content:center;max-width:1100px;margin:0 auto;padding:2rem 1.5rem 4rem}
+        .role_con{position:relative;display:flex;flex-direction:row-reverse;gap:3rem;align-items:flex-start;justify-content:center;max-width:1100px;margin:0 auto;padding:2rem 1.5rem 4rem}
         .role_list{position:relative;width:500px;height:500px;flex:0 0 auto;background:url('Heroes-webp/Altar.png') center/contain no-repeat}
         .role_title{position:absolute;top:-2.6rem;right:0;display:flex;align-items:center;gap:.55rem;font-family:var(--font-display);font-size:1.2rem;color:var(--gold);z-index:5;text-shadow:0 0 16px rgba(201,162,39,.45)}
         .role_title_icon{font-size:1.15rem;filter:drop-shadow(0 0 8px rgba(240,192,64,.6))}
@@ -200,12 +200,12 @@
         @keyframes rolePulse{0%,100%{box-shadow:0 0 18px rgba(240,192,64,.55)}50%{box-shadow:0 0 36px rgba(240,192,64,.95)}}
         .role_item{width:100%;height:100%;border-radius:11px;overflow:hidden;pointer-events:none}
         .role_head{width:100%;height:100%;object-fit:cover;display:block}
-        .role_full_pic_con{flex:0 1 380px;text-align:center;position:relative}
+        .role_full_pic_con{flex:0 1 380px;text-align:center;position:relative;padding-top:.5rem}
         .role_full_pic{width:100%;max-height:520px;object-fit:contain;filter:drop-shadow(0 24px 50px rgba(0,0,0,.6)) drop-shadow(0 0 30px rgba(201,162,39,.2));transition:opacity .45s ease;animation:floatY 5s ease-in-out infinite}
         @keyframes floatY{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
         .role_name{font-family:var(--font-display);font-size:2rem;color:var(--gold-light);margin-top:1rem;text-shadow:0 0 20px rgba(201,162,39,.55)}
         @media(max-width:768px){
-            .role_con{flex-direction:column;gap:1.25rem;padding:1.5rem 1rem 3rem}
+            .role_con{flex-direction:column;gap:1.25rem;padding:1.5rem 1rem 3rem;align-items:center}
             .role_title{display:none}
             .role_list{transform:scale(.72);transform-origin:top center;height:360px}
             .role_full_pic_con{flex:0 1 auto;width:100%;max-width:320px}
@@ -615,7 +615,7 @@
         <p class="footer-bottom">© ۱۴۰۵ نبرد امپراتوری. تمامی حقوق محفوظ است.</p>
     </footer>
 
-<script defer src="app.js?v=46"></script>
+<script defer src="app.js?v=47"></script>
     <a href="https://funnigames.ir/cdn/coe/apk/iranweb_0911_1206.apk" class="float-dl" id="floatDl" data-dl="float">دانلود رایگان</a>
 </body>
 </html>

@@ -708,12 +708,15 @@ mobileMenu.querySelectorAll('a').forEach(function(l) {
         { file: 'B-爱葛妮丝.png', name: 'اگنس', full: false },
         { file: 'B-艾伦.png', name: 'الن', full: false }
     ];
-    // WOS cascade positions (px), shifted +30 so every tile sits on the 500x500 Altar.
+    // WOS cascade positions (px): the main diagonal, then the parallel
+    // diagonals in WOS order, shifted +30 so the cascade sits on the altar.
     var positions = [
-        [30,30],[108,108],[186,186],[264,264],[342,342],
-        [209,50],[287,128],[365,206],[54,210],[132,288],[210,366],
-        [320,0],[6,320],[84,398],
-        [420,420],[398,84],[150,398],[20,60],[240,240]
+        [30,30],[108,108],[186,186],[264,264],[342,342],[420,420],
+        [54,210],[132,288],[210,366],[288,444],
+        [209,50],[287,128],[365,206],
+        [320,0],[398,78],
+        [84,398],[162,476],
+        [6,320]
     ];
     var tiles = [];
     var active = 0;
@@ -747,7 +750,6 @@ mobileMenu.querySelectorAll('a').forEach(function(l) {
         tiles.push(con);
     });
     setActive(0);
-    setInterval(function() { setActive((active + 1) % tiles.length); }, 3500);
 })();
 
 // === FLOATING DOWNLOAD BUTTON ===
