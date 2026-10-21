@@ -129,7 +129,7 @@ mobileMenu.querySelectorAll('a').forEach(function(l) {
             if (fg) fg.style.strokeDashoffset = String(CIRC * (1 - 0.8 * eased));
             if (progress < 1) requestAnimationFrame(animate);
             else {
-                if (finalSuffix === 'M+') el.textContent = '1M+';
+                if (finalSuffix === 'M+') el.textContent = '۱ میلیون+';
                 else if (target === 4.7) el.textContent = '۴٫۷ میلیون';
                 else el.textContent = finalVal.toLocaleString('fa-IR');
             }
