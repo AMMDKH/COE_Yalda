@@ -258,8 +258,6 @@ mobileMenu.querySelectorAll('a').forEach(function(l) {
     var isFocus = false;
     var splide = null;
     var focusIdx = 0;
-    window.nbShowHero = function(i) { showFocus(i); };
-    window.NB_HEROES = heroes;
 
     heroes.forEach(function(h, i) {
         var li = document.createElement('li');
@@ -679,43 +677,75 @@ mobileMenu.querySelectorAll('a').forEach(function(l) {
 })();
 
 
-// === HERO MOSAIC (Whiteout Survival style) ===
-// Staggered tiles of the hero avatars float over the hero art, tier-framed
-// (S=gold, A=purple, B=blue). The active tile cycles automatically and shows
-// its name; clicking any tile opens the existing hero focus view.
+// === HERO ROLE SHOWCASE (Whiteout Survival style) ===
+// Staggered cascade of hero avatars on the Altar, tier-framed (S=gold,
+// A=purple, B=blue), WOS exact diagonal rhythm. Clicking a tile shows that
+// hero's full art on the side (fallback: the avatar itself).
 (function() {
-    var stage = document.getElementById('heroMosaic');
-    if (!stage || !window.NB_HEROES || !window.NB_HEROES.length) return;
-    var heroes = window.NB_HEROES;
+    var list = document.getElementById('roleList');
+    var fullPic = document.getElementById('roleFullPic');
+    var nameEl = document.getElementById('roleName');
+    if (!list || !fullPic) return;
+
+    var roster = [
+        { file: 'S-亚历山大.png', name: 'اسکندر', full: true },
+        { file: 'S-凯撒.png', name: 'سزار', full: true },
+        { file: 'S-成吉思汗.png', name: 'چنگیز', full: true },
+        { file: 'S-贞德.png', name: 'ژاندارک', full: true },
+        { file: 'A-克丽奥佩特拉.png', name: 'کلئوپاترا', full: true },
+        { file: 'A-希帕蒂娅.png', name: 'هیپاتیا', full: true },
+        { file: 'A-狄奥多拉.png', name: 'تئودورا', full: true },
+        { file: 'A-巴托利.png', name: 'بارتولی', full: true },
+        { file: 'A-克努特.png', name: 'کانوت', full: true },
+        { file: 'A-埃莉诺.png', name: 'النور', full: false },
+        { file: 'A-埃里克.png', name: 'اریک', full: false },
+        { file: 'A-查理.png', name: 'چارلی', full: false },
+        { file: 'A-玛丽.png', name: 'ماری', full: false },
+        { file: 'A-玛蒂尔达.png', name: 'ماتیلدا', full: false },
+        { file: 'A-阿泰尔.png', name: 'آلتایر', full: false },
+        { file: 'B-爱丽丝.png', name: 'آلیس', full: true },
+        { file: 'B-安东尼.png', name: 'آنتونی', full: true },
+        { file: 'B-爱葛妮丝.png', name: 'اگنس', full: false },
+        { file: 'B-艾伦.png', name: 'الن', full: false }
+    ];
+    // WOS cascade positions (px), shifted +30 so every tile sits on the 500x500 Altar.
+    var positions = [
+        [30,30],[108,108],[186,186],[264,264],[342,342],
+        [209,50],[287,128],[365,206],[54,210],[132,288],[210,366],
+        [320,0],[6,320],[84,398],
+        [420,420],[398,84],[150,398],[20,60],[240,240]
+    ];
     var tiles = [];
     var active = 0;
-    var cols = 6;
+    var picBase = 'Heroes-webp/';
 
-    heroes.forEach(function(h, i) {
-        var t = document.createElement('button');
-        t.type = 'button';
-        var row = Math.floor(i / cols);
-        t.className = 'mosaic-tile tier-' + (h.tier === 'S' ? 's' : h.tier === 'A' ? 'a' : 'b') + ' row-' + (row % 2);
-        var im = document.createElement('img');
-        im.src = 'Heroes-webp/Avatar/' + h.file;
-        im.alt = h.name;
-        im.loading = 'lazy';
-        // Heroes without an avatar file fall back to the hero art itself.
-        im.onerror = function() { im.src = 'Heroes-webp/' + h.file.replace(/\.png$/i, '.webp'); };
-        t.appendChild(im);
-        t.appendChild(Object.assign(document.createElement('span'), { className: 'mosaic-name', textContent: h.name }));
-        t.addEventListener('click', function() {
-            if (window.nbShowHero) window.nbShowHero(i);
-        });
-        stage.appendChild(t);
-        tiles.push(t);
-    });
+    function tierClass(f) { return f.charAt(0) === 'S' ? 'gold' : f.charAt(0) === 'A' ? 'purple' : 'blue'; }
 
     function setActive(i) {
         tiles[active].classList.remove('active');
         active = i;
         tiles[active].classList.add('active');
+        var h = roster[i];
+        var pic = h.full ? picBase + h.file.replace(/\.png$/i, '.webp') : picBase + 'Avatar/' + h.file;
+        fullPic.style.opacity = '0';
+        setTimeout(function() {
+            fullPic.src = pic;
+            fullPic.onload = function() { fullPic.style.opacity = '1'; };
+            if (fullPic.complete) fullPic.style.opacity = '1';
+        }, 250);
+        nameEl.textContent = h.name;
     }
+
+    roster.forEach(function(h, i) {
+        var con = document.createElement('div');
+        con.className = 'role_item_con ' + tierClass(h.file) + (i === 0 ? ' active' : '');
+        con.style.top = positions[i][0] + 'px';
+        con.style.left = positions[i][1] + 'px';
+        con.innerHTML = '<div class="role_item"><img class="role_head" src="' + picBase + 'Avatar/' + h.file + '" alt="' + h.name + '" loading="lazy"></div>';
+        con.addEventListener('click', function() { setActive(i); });
+        list.appendChild(con);
+        tiles.push(con);
+    });
     setActive(0);
     setInterval(function() { setActive((active + 1) % tiles.length); }, 3500);
 })();

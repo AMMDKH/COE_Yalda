@@ -186,6 +186,31 @@
         /* Heroes Splide */
         .heroes-stage{position:relative;background:var(--dark-bg);background-image:radial-gradient(ellipse at 20% 20%,rgba(201,162,39,.05) 0%,transparent 60%),radial-gradient(ellipse at 80% 30%,rgba(232,93,4,.04) 0%,transparent 55%);overflow:hidden}
         .stage-floor{position:absolute;bottom:0;left:5%;right:5%;height:1px;background:linear-gradient(90deg,transparent,rgba(201,162,39,.25),transparent)}
+        .role_con{position:relative;display:flex;gap:3rem;align-items:center;justify-content:center;max-width:1100px;margin:0 auto;padding:2rem 1.5rem 4rem}
+        .role_list{position:relative;width:500px;height:500px;flex:0 0 auto;background:url('Heroes-webp/Altar.png') center/contain no-repeat}
+        .role_title{position:absolute;top:-2.6rem;right:0;display:flex;align-items:center;gap:.55rem;font-family:var(--font-display);font-size:1.2rem;color:var(--gold);z-index:5;text-shadow:0 0 16px rgba(201,162,39,.45)}
+        .role_title_icon{font-size:1.15rem;filter:drop-shadow(0 0 8px rgba(240,192,64,.6))}
+        .role_item_con{position:absolute;width:78px;height:78px;border-radius:14px;padding:3px;background:linear-gradient(180deg,rgba(13,10,7,.78),rgba(26,20,16,.88));border:2px solid rgba(245,230,200,.28);cursor:pointer;transition:transform .4s var(--ease-out-back),box-shadow .4s,border-color .4s;z-index:1}
+        .role_item_con:hover{transform:scale(1.15);z-index:2}
+        .role_item_con.gold{border-color:var(--gold);box-shadow:0 0 16px rgba(201,162,39,.5)}
+        .role_item_con.purple{border-color:#a86ee0;box-shadow:0 0 16px rgba(168,110,224,.5)}
+        .role_item_con.blue{border-color:#5aa7e8;box-shadow:0 0 16px rgba(90,167,232,.5)}
+        .role_item_con.active{transform:scale(1.24);z-index:3;animation:rolePulse 2s ease-in-out infinite}
+        .role_item_con.active:hover{transform:scale(1.24)}
+        @keyframes rolePulse{0%,100%{box-shadow:0 0 18px rgba(240,192,64,.55)}50%{box-shadow:0 0 36px rgba(240,192,64,.95)}}
+        .role_item{width:100%;height:100%;border-radius:11px;overflow:hidden;pointer-events:none}
+        .role_head{width:100%;height:100%;object-fit:cover;display:block}
+        .role_full_pic_con{flex:0 1 380px;text-align:center;position:relative}
+        .role_full_pic{width:100%;max-height:520px;object-fit:contain;filter:drop-shadow(0 24px 50px rgba(0,0,0,.6)) drop-shadow(0 0 30px rgba(201,162,39,.2));transition:opacity .45s ease;animation:floatY 5s ease-in-out infinite}
+        @keyframes floatY{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+        .role_name{font-family:var(--font-display);font-size:2rem;color:var(--gold-light);margin-top:1rem;text-shadow:0 0 20px rgba(201,162,39,.55)}
+        @media(max-width:768px){
+            .role_con{flex-direction:column;gap:1.25rem;padding:1.5rem 1rem 3rem}
+            .role_title{display:none}
+            .role_list{transform:scale(.72);transform-origin:top center;height:360px}
+            .role_full_pic_con{flex:0 1 auto;width:100%;max-width:320px}
+            .role_full_pic{max-height:360px}
+        }
         .heroes-gallery{padding:5rem 0 3rem;transition:all .5s var(--ease-smooth)}
         .heroes-gallery.hidden{display:none}
         .heroes-gallery .splide__arrow{width:44px;height:44px;border-radius:50%;background:rgba(13,10,7,.7)!important;border:1px solid rgba(201,162,39,.2);opacity:1;transition:all .3s;backdrop-filter:blur(4px)}
@@ -499,17 +524,14 @@
 
     <!-- HEROES -->
     <section class="heroes-stage" id="heroes">
-        <div class="heroes-gallery" id="heroesGallery">
-            <div class="section-header reveal"><div class="section-divider"></div><p class="eyebrow">قهرمانان</p><h2 class="section-heading">افسانه‌ها را فرماندهی کنید</h2><p class="section-subtitle" style="margin-inline:auto">روی هر قهرمان کلیک کنید تا داستان و توانایی‌هایش را ببینید</p></div>
-            <div class="hero-mosaic reveal" id="heroMosaic" aria-label="قهرمانان"></div>
-            <div class="splide reveal" id="heroesSplide" style="display:none"><div class="splide__track"><ul class="splide__list" id="heroesList"></ul></div></div>
-        </div>
-        <div class="hero-focus" id="heroFocus">
-            <button class="focus-back" id="focusBack"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 5 12 12 19"/></svg><span>همه قهرمانان</span></button>
-            <div class="focus-body">
-                <button class="focus-arrow" id="focusPrev"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg></button>
-                <div class="focus-content" id="focusContent"></div>
-                <button class="focus-arrow" id="focusNext"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></button>
+        <div class="section-header reveal"><div class="section-divider"></div><p class="eyebrow">قهرمانان</p><h2 class="section-heading">افسانه‌ها را فرماندهی کنید</h2><p class="section-subtitle" style="margin-inline:auto">روی هر قهرمان کلیک کنید تا نگاره کاملش را ببینید</p></div>
+        <div class="role_con reveal" id="roleCon">
+            <div class="role_list" id="roleList">
+                <div class="role_title hidden_m"><span class="role_title_icon">⚔</span><span>قهرمانان نبرد</span></div>
+            </div>
+            <div class="role_full_pic_con" id="roleFullPicCon">
+                <img class="role_full_pic" id="roleFullPic" src="" alt="قهرمان">
+                <p class="role_name" id="roleName"></p>
             </div>
         </div>
         <div class="stage-floor"></div>
@@ -593,7 +615,7 @@
         <p class="footer-bottom">© ۱۴۰۵ نبرد امپراتوری. تمامی حقوق محفوظ است.</p>
     </footer>
 
-<script defer src="app.js?v=45"></script>
+<script defer src="app.js?v=46"></script>
     <a href="https://funnigames.ir/cdn/coe/apk/iranweb_0911_1206.apk" class="float-dl" id="floatDl" data-dl="float">دانلود رایگان</a>
 </body>
 </html>
