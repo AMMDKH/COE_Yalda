@@ -258,6 +258,8 @@ mobileMenu.querySelectorAll('a').forEach(function(l) {
     var isFocus = false;
     var splide = null;
     var focusIdx = 0;
+    window.nbShowHero = function(i) { showFocus(i); };
+    window.NB_HEROES = heroes;
 
     heroes.forEach(function(h, i) {
         var li = document.createElement('li');
@@ -660,12 +662,60 @@ mobileMenu.querySelectorAll('a').forEach(function(l) {
     if (imgs.length < 2) return;
 
     var idx = 0;
-    setInterval(function() {
+    var rotate = function() {
         var next = (idx + 1) % imgs.length;
         imgs[idx].classList.remove('active');
         imgs[next].classList.add('active');
         idx = next;
-    }, 7000);
+    };
+    // Decode every slide first so the crossfade never reveals a black gap
+    // (undecoded images paint nothing while fading in).
+    Promise.all(imgs.map(function(im) {
+        if (im.decode) { return im.decode().catch(function() {}); }
+        return new Promise(function(res) { if (im.complete) res(); else { im.onload = res; im.onerror = res; } });
+    })).then(function() {
+        setInterval(rotate, 7000);
+    });
+})();
+
+
+// === HERO MOSAIC (Whiteout Survival style) ===
+// Staggered tiles of the hero avatars float over the hero art, tier-framed
+// (S=gold, A=purple, B=blue). The active tile cycles automatically and shows
+// its name; clicking any tile opens the existing hero focus view.
+(function() {
+    var stage = document.getElementById('heroMosaic');
+    if (!stage || !window.NB_HEROES || !window.NB_HEROES.length) return;
+    var heroes = window.NB_HEROES;
+    var tiles = [];
+    var active = 0;
+    var cols = 4;
+
+    heroes.forEach(function(h, i) {
+        var t = document.createElement('button');
+        t.type = 'button';
+        t.className = 'mosaic-tile tier-' + (h.tier === 'S' ? 's' : h.tier === 'A' ? 'a' : 'b');
+        var row = Math.floor(i / cols);
+        var col = i % cols;
+        var top = 4 + row * 14 + (col % 2 ? 5 : 0);
+        var left = 4 + col * 21 + (row % 2 ? 7 : 0);
+        t.style.top = top + '%';
+        t.style.left = left + '%';
+        t.innerHTML = '<img src="Heroes-webp/Avatar/' + h.file + '" alt="' + h.name + '" loading="lazy"><span class="mosaic-name">' + h.name + '</span>';
+        t.addEventListener('click', function() {
+            if (window.nbShowHero) window.nbShowHero(i);
+        });
+        stage.appendChild(t);
+        tiles.push(t);
+    });
+
+    function setActive(i) {
+        tiles[active].classList.remove('active');
+        active = i;
+        tiles[active].classList.add('active');
+    }
+    setActive(0);
+    setInterval(function() { setActive((active + 1) % tiles.length); }, 3500);
 })();
 
 // === FLOATING DOWNLOAD BUTTON ===
