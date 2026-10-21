@@ -121,17 +121,17 @@ mobileMenu.querySelectorAll('a').forEach(function(l) {
             var progress = Math.min(elapsed / duration, 1);
             var eased = easeOut(progress);
             var val = finalVal * eased;
-            if (finalSuffix === 'M') el.textContent = val.toFixed(1) + 'M';
-            else if (finalSuffix === 'M+') el.textContent = '1M+';
-            else if (target === 4.7) el.textContent = val.toFixed(1) + 'M';
-            else el.textContent = Math.round(val).toLocaleString();
+            if (finalSuffix === 'M') el.textContent = val.toLocaleString('fa-IR', { maximumFractionDigits: 1 }) + ' میلیون';
+            else if (finalSuffix === 'M+') el.textContent = '۱ میلیون+';
+            else if (target === 4.7) el.textContent = val.toLocaleString('fa-IR', { maximumFractionDigits: 1 }) + ' میلیون';
+            else el.textContent = Math.round(val).toLocaleString('fa-IR');
             // Ring fills to 80% in sync with the number.
             if (fg) fg.style.strokeDashoffset = String(CIRC * (1 - 0.8 * eased));
             if (progress < 1) requestAnimationFrame(animate);
             else {
                 if (finalSuffix === 'M+') el.textContent = '1M+';
-                else if (target === 4.7) el.textContent = '4.7M';
-                else el.textContent = finalVal.toLocaleString();
+                else if (target === 4.7) el.textContent = '۴٫۷ میلیون';
+                else el.textContent = finalVal.toLocaleString('fa-IR');
             }
         }
         // Observe the war-strip plaque when present (all numbers animate

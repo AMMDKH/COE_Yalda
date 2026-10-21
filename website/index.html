@@ -141,11 +141,14 @@
         /* Counters */
         .counters-section{background:var(--surface);border-top:1px solid rgba(201,162,39,.1);border-bottom:1px solid rgba(201,162,39,.1);padding:3rem 1.5rem;position:relative;overflow:hidden}
         .counters-section::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,rgba(232,93,4,.06) 0%,transparent 70%);pointer-events:none}
-        .war-strip{position:relative;display:grid;grid-template-columns:repeat(5,1fr);max-width:var(--max-width);margin:0 auto;background:rgba(26,20,16,.45);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(201,162,39,.22);border-radius:16px;overflow:hidden;box-shadow:0 16px 40px rgba(0,0,0,.4),inset 0 0 30px rgba(201,162,39,.03)}
+        .war-strip{position:relative;display:grid;grid-template-columns:1fr 1fr;max-width:640px;margin:0 auto;background:rgba(26,20,16,.45);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(201,162,39,.22);border-radius:16px;overflow:hidden;box-shadow:0 16px 40px rgba(0,0,0,.4),inset 0 0 30px rgba(201,162,39,.03)}
         .ws-item{position:relative;text-align:center;padding:1.4rem .5rem}
+        .ws-merged{grid-column:1/-1;border-bottom:1px solid rgba(201,162,39,.3);padding:1.6rem .5rem}
+        .ws-merged .counter-number{font-size:clamp(1.9rem,3.2vw,2.6rem)}
+        .ws-merged .counter-label{font-size:.9rem}
         .ws-item + .ws-item::before{content:'';position:absolute;top:20%;bottom:20%;right:0;width:1px;background:linear-gradient(180deg,transparent,rgba(201,162,39,.45),transparent);pointer-events:none}
         .ws-num{display:flex;flex-direction:column;align-items:center;gap:.15rem}
-        .counter-number{font-family:var(--font-display);font-size:clamp(1.4rem,2.2vw,1.9rem);color:var(--gold-light);text-shadow:0 0 20px rgba(201,162,39,.5),0 0 50px rgba(232,93,4,.3);line-height:1.15}
+        .counter-number{font-family:var(--font-display);font-weight:700;font-size:clamp(1.4rem,2.2vw,1.9rem);color:var(--gold-light);text-shadow:0 0 20px rgba(201,162,39,.5),0 0 50px rgba(232,93,4,.3);line-height:1.15}
         .counter-label{font-size:.78rem;color:var(--text-muted);line-height:1.6;margin-top:.4rem}
         .counter-stars{color:var(--gold-light);font-size:.78rem;letter-spacing:.12em}
         .war-strip::after{content:'';position:absolute;bottom:-10px;left:10%;right:10%;height:30px;background:radial-gradient(ellipse at 50% 0%,rgba(232,93,4,.22) 0%,transparent 70%);filter:blur(10px);pointer-events:none;z-index:-1}
@@ -355,8 +358,6 @@
             .hero-logo-container{display:none}.hero-logo-top{height:clamp(60px,10vw,90px)}
             .hero-content{padding:2rem 1.5rem 3rem}.hero-title{font-size:clamp(1.8rem,4vw,2.8rem)}
             .hero-dl-ring{display:none}
-            .war-strip{display:flex;overflow-x:auto;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;border-radius:14px}
-            .ws-item{flex:0 0 42vw;scroll-snap-align:start;padding:1.15rem .4rem}
             .tier-row{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;padding-bottom:.6rem;-webkit-overflow-scrolling:touch}
             .tier-card{flex:0 0 128px;min-width:128px}
             .feature-dramatic{flex-direction:column;align-items:center;text-align:center;gap:.75rem;padding:1.1rem .9rem}
@@ -382,7 +383,6 @@
             .hero-ctas,.cta-buttons{flex-direction:column;align-items:center;width:100%}
             .hero-ctas .btn,.cta-buttons .btn{width:100%;justify-content:center}
             .hero-ctas .btn{width:100%;padding:.8rem 0;font-size:1.18rem;border-radius:12px}
-            .ws-item{flex:0 0 44vw}
             .counter-number{font-size:1.25rem}
             .nav-cta{padding:.4rem 1rem;font-size:.8rem!important}
         }
@@ -443,8 +443,27 @@
     <!-- LIVE COUNTERS -->
     <section class="counters-section reveal" id="stats">
         <div class="war-strip">
+            <div class="ws-item ws-merged">
+                <div class="ws-num"><span class="counter-number" data-random="25000,45000">0</span></div>
+                <div class="counter-label">فرمانده آنلاین هم‌اکنون</div>
+            </div>
             <div class="ws-item">
                 <div class="ws-num"><span class="counter-number" data-target="25000">0</span><span class="counter-stars">★★★★☆</span></div>
+                <div class="counter-label">نظر بازار</div>
+            </div>
+            <div class="ws-item">
+                <div class="ws-num"><span class="counter-number" data-target="13160">0</span><span class="counter-stars">★★★★★</span></div>
+                <div class="counter-label">نظر مایکت</div>
+            </div>
+            <div class="ws-item">
+                <div class="ws-num"><span class="counter-number" data-target="4.7" data-suffix="M">0</span></div>
+                <div class="counter-label">دانلود بازی</div>
+            </div>
+            <div class="ws-item">
+                <div class="ws-num"><span class="counter-number" data-target="1" data-suffix="M+">0</span></div>
+                <div class="counter-label">فرمانده جهان</div>
+            </div>
+        </div>
                 <div class="counter-label">نظر بازار</div>
             </div>
             <div class="ws-item">
@@ -575,7 +594,7 @@
         <p class="footer-bottom">© ۱۴۰۵ نبرد امپراتوری. تمامی حقوق محفوظ است.</p>
     </footer>
 
-<script defer src="app.js?v=39"></script>
+<script defer src="app.js?v=40"></script>
     <a href="https://funnigames.ir/cdn/coe/apk/iranweb_0911_1206.apk" class="float-dl" id="floatDl" data-dl="float">دانلود رایگان</a>
 </body>
 </html>
