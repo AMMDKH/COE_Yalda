@@ -176,7 +176,7 @@
         .role_stage{display:flex;flex-direction:column;align-items:center;width:100%;max-width:430px}
         .role_stage_box{position:relative;width:min(86vw,400px);aspect-ratio:1/1}
         .role_altar{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
-        .role_hero{position:absolute;left:50%;bottom:calc(60% - 10px);transform:translateX(-50%);width:calc(var(--hw,36%) * 1.14);filter:drop-shadow(0 14px 26px rgba(0,0,0,.55));transition:opacity .3s ease;object-fit:contain}
+        .role_hero{position:absolute;left:50%;bottom:calc(45%);transform:translateX(-50%);width:calc(var(--hw,36%) * 1.14);filter:drop-shadow(0 14px 26px rgba(0,0,0,.55));transition:opacity .3s ease;object-fit:contain}
         .role_hero.role_hero_fallback{border-radius:50%;border:3px solid var(--gold);box-shadow:0 0 18px rgba(201,162,39,.4);object-fit:cover;aspect-ratio:1/1;width:26%}
         .role_name{font-family:var(--font-display);font-size:1.7rem;color:var(--gold-light);margin-top:1.1rem;min-height:2.4rem;text-align:center;text-shadow:0 0 18px rgba(201,162,39,.4)}
         .role_panel{width:100%;display:flex;flex-direction:column;align-items:center;gap:1rem}
@@ -188,9 +188,9 @@
         .role_avatar:focus-visible{outline:2px solid var(--gold-light);outline-offset:2px}
         @media(max-width:360px){.role_grid{grid-template-columns:repeat(3,1fr);gap:.6rem}}
         @media(min-width:900px){
-            .role_con{flex-direction:row;align-items:center;gap:4rem}
+            .role_con{flex-direction:row;align-items:flex-start;gap:5rem}
             .role_stage{flex:0 1 440px}
-            .role_panel{flex:0 1 440px}
+            .role_panel{flex:0 1 440px;padding-top:2.5rem}
             .role_grid{max-width:none}
         }
         /* Troops — Category tabs + tier galleries */
@@ -524,7 +524,7 @@
         <p class="footer-bottom">© ۱۴۰۵ نبرد امپراتوری. تمامی حقوق محفوظ است.</p>
     </footer>
 
-<script defer src="app.js?v=52"></script>
+<script defer src="app.js?v=53"></script>
     <a href="https://funnigames.ir/cdn/coe/apk/iranweb_0911_1206.apk" class="float-dl" id="floatDl" data-dl="float">دانلود رایگان</a>
 </body>
 </html>
