@@ -219,9 +219,13 @@ mobileMenu.querySelectorAll('a').forEach(function(l) {
 })();
 
 // === PARALLAX ===
+// Desktop-only: on mobile the hero container's centering uses
+// transform:translateX(-50%), and a scroll-driven translateY would overwrite
+// it and shove the image sideways.
 (function() {
     var lottieEl = document.getElementById('heroLottie');
     if (!lottieEl) return;
+    if (!window.matchMedia('(min-width:769px)').matches) return;
     window.addEventListener('scroll', function() {
         var sy = window.pageYOffset;
         if (sy > window.innerHeight) return;
