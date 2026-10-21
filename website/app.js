@@ -610,25 +610,25 @@ mobileMenu.querySelectorAll('a').forEach(function(l) {
     if (!grid || !stageBox || !heroImg || !nameEl) return;
 
     var roster = [
-        { file: 'S-亚历山大', name: 'اسکندر', w: 36.2 },
-        { file: 'S-凯撒', name: 'سزار', w: 41.7 },
-        { file: 'S-成吉思汗', name: 'چنگیز', w: 41.9 },
-        { file: 'S-贞德', name: 'ژاندارک', w: 39.0 },
-        { file: 'A-克丽奥佩特拉', name: 'کلئوپاترا', w: 28.1 },
-        { file: 'A-希帕蒂娅', name: 'هیپاتیا', w: 27.8 },
-        { file: 'A-狄奥多拉', name: 'تئودورا', w: 32.7 },
-        { file: 'A-巴托利', name: 'بارتولی', w: 35.1 },
-        { file: 'A-克努特', name: 'کانوت', w: 40.0 },
-        { file: 'A-埃莉诺', name: 'النور', w: 30.8 },
-        { file: 'A-埃里克', name: 'اریک', w: 27.6 },
-        { file: 'A-查理', name: 'چارلی', w: 33.4 },
-        { file: 'A-玛丽', name: 'ماری', w: 21.6 },
-        { file: 'A-玛蒂尔达', name: 'ماتیلدا', w: 26.8 },
-        { file: 'A-阿泰尔', name: 'آلتایر', w: 31.8 },
-        { file: 'B-爱丽丝', name: 'آلیس', w: 24.0 },
-        { file: 'B-安东尼', name: 'آنتونی', w: 37.4 },
-        { file: 'B-爱葛妮丝', name: 'اگنس', w: 41.6 },
-        { file: 'B-艾伦', name: 'الن', w: 30.2 }
+        { file: 'S-亚历山大', name: 'اسکندر', w: 36.2, lore: 'فرمانده مقدونی که جهان را فتح کرد.', skills: ['حمله برق آسا: سرعت ۳۰٪', 'فرمانده ذاتی: روحیه ۲۵٪', 'تسخیرناپذیر: دفاع ۴۰٪'] },
+        { file: 'S-凯撒', name: 'سزار', w: 41.7, lore: 'فاتح گل ها و دیکتاتور رم.', skills: ['لژیون آهنین: پیاده نظام ۳۵٪', 'عبور از روبیکن: تصرف ۲۰٪', 'خطابه نبرد: روحیه ۲۰٪'] },
+        { file: 'S-成吉思汗', name: 'چنگیز', w: 41.9, lore: 'بزرگ ترین فاتح تاریخ.', skills: ['سواران استپ: سواره نظام ۴۰٪', 'محاصره مغولی: تخریب ۳۰٪', 'کمان داران نخبه: برد ۲۵٪'] },
+        { file: 'S-贞德', name: 'ژاندارک', w: 39.0, lore: 'دوشیزه اورلئان.', skills: ['الهام مقدس: بهبودی ۵۰٪', 'پرچمدار: روحیه ۳۰٪', 'دفاع مقدس: مقاومت ۴۵٪'] },
+        { file: 'A-克丽奥佩特拉', name: 'کلئوپاترا', w: 28.1, lore: 'آخرین فرعون مصر.', skills: ['دیپلماسی: اتحاد ۳۵٪', 'ثروت نیل: منابع ۲۵٪', 'جاسوسان: اطلاعات ۲۰٪'] },
+        { file: 'A-希帕蒂娅', name: 'هیپاتیا', w: 27.8, lore: 'فیلسوف اسکندریه.', skills: ['محاسبات: دقت ۳۰٪', 'ابداع: تحقیق ۲۵٪', 'استحکامات: مقاومت ۲۰٪'] },
+        { file: 'A-狄奥多拉', name: 'تئودورا', w: 32.7, lore: 'امپراتریس بیزانس.', skills: ['دفاع: دیوارها ۳۵٪', 'اصلاحات: هزینه ۲۰٪', 'گارد: دفاع ۳۰٪'] },
+        { file: 'A-巴托利', name: 'بارتولی', w: 35.1, lore: 'کنتس مجارستان.', skills: ['تاکتیک شب: غافلگیری ۴۰٪', 'قلعه: وحشت', 'استخدام: سرعت ۲۵٪'] },
+        { file: 'A-克努特', name: 'کانوت', w: 40.0, lore: 'پادشاه وایکینگ ها.', skills: ['ناوگان: کشتی ۳۰٪', 'حمله: غارت ۳۵٪', 'اتحاد: متحدان ۲۰٪'] },
+        { file: 'A-埃莉诺', name: 'النور', w: 30.8, lore: 'بانوی نبرد و فرمانده نگهبانان قلعه.', skills: ['شمشیر نور: حمله ۲۵٪', 'فرمان دفاع: دفاع ۲۰٪', 'روحیه سپاه: روحیه ۱۵٪'] },
+        { file: 'A-埃里克', name: 'اریک', w: 27.6, lore: 'جنگجوی شمالی با تبر جنگی.', skills: ['خشم شمال: حمله ۳۰٪', 'سپر سنگی: دفاع ۲۰٪', 'غرش نبرد: روحیه ۱۵٪'] },
+        { file: 'A-查理', name: 'چارلی', w: 33.4, lore: 'شوالیه جوان پادشاهی.', skills: ['سواره سبک: سرعت ۲۵٪', 'نیزه شاهانه: حمله ۲۰٪', 'تاخت و تاز: تعقیب ۱۵٪'] },
+        { file: 'A-玛丽', name: 'ماری', w: 21.6, lore: 'کماندار زبده درباری.', skills: ['تیر دقیق: دقت ۳۰٪', 'باران تیر: سرعت ۲۰٪', 'چشم عقاب: برد ۲۵٪'] },
+        { file: 'A-玛蒂尔达', name: 'ماتیلدا', w: 26.8, lore: 'فرمانده محاصره و ادوات جنگی.', skills: ['محاصره سنگین: تخریب ۳۵٪', 'منجنیق دوربرد: برد ۲۵٪', 'نفوذ دیوارها: تخریب ۲۰٪'] },
+        { file: 'A-阿泰尔', name: 'آلتایر', w: 31.8, lore: 'شکارچی سایه ها و جاسوس اعظم.', skills: ['ضربه پنهان: غافلگیری ۴۰٪', 'نامرئی: استتار ۲۰٪', 'خنجر زهرآگین: زهر ۲۵٪'] },
+        { file: 'B-爱丽丝', name: 'آلیس', w: 24.0, lore: 'کاشفی از دنیای دیگر.', skills: ['اکتشاف: شناسایی ۲۰٪', 'منطق: ضد کمین ۱۵٪', 'معجون: بهبودی ۱۰٪'] },
+        { file: 'B-安东尼', name: 'آنتونی', w: 37.4, lore: 'ژنرال وفادار رم.', skills: ['حمله: قدرت ۲۰٪', 'وفاداری: فرار ۱۵٪', 'دوئل: قدرت ۲۵٪'] },
+        { file: 'B-爱葛妮丝', name: 'اگنس', w: 41.6, lore: 'درمانگر میدان نبرد.', skills: ['شفای مقدس: بهبودی ۴۵٪', 'برکت سپاه: روحیه ۲۰٪', 'سپر نور: دفاع ۱۵٪'] },
+        { file: 'B-艾伦', name: 'الن', w: 30.2, lore: 'کاشف مرزهای ناشناخته.', skills: ['نقشه برداری: شناسایی ۳۰٪', 'مسیر مخفی: سرعت ۲۰٪', 'کوله اکتشاف: منابع ۱۵٪'] }
     ];
     var btnList = [];
     var current = 0;
@@ -690,7 +690,37 @@ mobileMenu.querySelectorAll('a').forEach(function(l) {
         btnList.forEach(function(b, k) {
             b.setAttribute('aria-selected', k === i ? 'true' : 'false');
         });
+        updateStory(i);
     }
+
+    function updateStory(i) {
+        var h = roster[i];
+        var bio = document.getElementById('heroBio');
+        var skill = document.getElementById('heroSkill');
+        var tactic = document.getElementById('heroTactic');
+        if (bio) bio.innerHTML = '<strong>زندگی‌نامه و داستان:</strong> ' + h.lore;
+        if (skill) skill.innerHTML = '<strong>مهارت ویژه:</strong> ' + h.skills[0];
+        if (tactic) tactic.innerHTML = '<strong>تاکتیک نبرد:</strong> ' + (h.skills[1] || h.lore);
+    }
+
+    // Mobile accordion for the story panel
+    var toggleBtn = document.getElementById('roleStoryToggle');
+    var storyContent = document.getElementById('roleStoryContent');
+    if (toggleBtn && storyContent) {
+        toggleBtn.addEventListener('click', function() {
+            storyContent.classList.toggle('open');
+            toggleBtn.classList.toggle('active');
+        });
+    }
+
+    // Auto-play: advance every 4.5s until the user touches an avatar.
+    var autoTimer = setInterval(function() {
+        if (!btnList.length) return;
+        select((current + 1) % btnList.length);
+    }, 4500);
+    btnList.forEach(function(b) {
+        b.addEventListener('click', function() { clearInterval(autoTimer); }, { once: true });
+    });
 
     // Initial hero: eager load, then mark selected.
     heroImg.onload = function() { applySelection(0); nameEl.textContent = roster[0].name; heroImg.onload = null; };

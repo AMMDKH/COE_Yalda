@@ -187,11 +187,39 @@
         .role_avatar[aria-selected="true"]{border-color:var(--gold);box-shadow:0 0 12px rgba(201,162,39,.35)}
         .role_avatar:focus-visible{outline:2px solid var(--gold-light);outline-offset:2px}
         @media(max-width:360px){.role_grid{grid-template-columns:repeat(3,1fr);gap:.6rem}}
-        @media(min-width:900px){
-            .role_con{flex-direction:row;align-items:flex-start;gap:5rem}
-            .role_stage{flex:0 1 440px}
-            .role_panel{flex:0 1 440px;padding-top:2.5rem}
-            .role_grid{max-width:none}
+        /* ===== Story panel shared ===== */
+        #roleMiddleText{box-sizing:border-box;direction:rtl;text-align:right}
+        .story-header{border-bottom:1px solid rgba(240,192,64,.3);padding-bottom:12px;margin-bottom:14px}
+        .story-header h3{margin:0;font-size:22px;color:#f0c040;font-weight:bold}
+        .story-header span{font-size:13px;color:#bbb}
+        .story-body{font-size:14px;line-height:2.1;color:#e5e5e5;text-align:justify}
+        .story-body p{margin:0 0 14px}
+        .story-body p:last-child{margin-bottom:0}
+        #roleMiddleText::-webkit-scrollbar,.story-content::-webkit-scrollbar{width:6px}
+        #roleMiddleText::-webkit-scrollbar-thumb,.story-content::-webkit-scrollbar-thumb{background:rgba(240,192,64,.4);border-radius:3px}
+
+        /* ===== Desktop: text left, hero+altar center, avatars right ===== */
+        @media(min-width:992px){
+            #roleCon{display:flex;flex-direction:row;justify-content:space-between;align-items:center;gap:32px;max-width:1550px;margin:0 auto;padding:20px 30px;width:100%}
+            #roleMiddleText{order:1;flex:1 1 380px;max-width:440px;min-height:560px;max-height:600px;overflow-y:auto;background:linear-gradient(180deg,rgba(20,16,12,.9) 0%,rgba(10,8,5,.92) 100%);border:1px solid rgba(240,192,64,.4);border-radius:16px;box-shadow:inset 0 0 25px rgba(0,0,0,.7),0 12px 35px rgba(0,0,0,.6);padding:28px 24px}
+            .story-toggle-btn{display:none}
+            .story-content{display:block}
+            #roleCon .role_stage{order:2;flex:0 0 420px;max-width:440px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+            #roleCon .role_panel{order:3;flex:0 0 320px;max-width:340px;transform:translateY(-55px)}
+            #roleCon .role_grid,#roleList{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+        }
+
+        /* ===== Mobile/tablet: avatars, stage, then story accordion ===== */
+        @media(max-width:991px){
+            #roleCon{display:flex;flex-direction:column;align-items:center;gap:18px;padding:15px;width:100%}
+            #roleCon .role_panel{order:1;width:100%;max-width:460px;transform:none;margin:0 auto}
+            #roleCon .role_grid,#roleList{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+            #roleCon .role_stage{order:2;width:100%;max-width:330px;transform:scale(.92);margin:-10px auto}
+            #roleMiddleText{order:3;width:100%;max-width:460px;background:transparent;border:none;padding:0}
+            .story-toggle-btn{display:flex;justify-content:space-between;align-items:center;background:linear-gradient(90deg,#2b2013,#1a140d);border:1px solid rgba(240,192,64,.6);color:#f0c040;padding:12px 18px;border-radius:10px;font-weight:bold;font-size:14px;cursor:pointer;box-shadow:0 4px 15px rgba(0,0,0,.4);user-select:none}
+            .story-toggle-btn.active .toggle-icon{transform:rotate(180deg)}
+            .story-content{display:none;background:rgba(18,14,10,.95);border:1px solid rgba(240,192,64,.3);border-top:none;border-radius:0 0 10px 10px;padding:18px;max-height:250px;overflow-y:auto}
+            .story-content.open{display:block}
         }
         /* Troops — Category tabs + tier galleries */
         .troop-tabs{display:flex;justify-content:center;gap:.6rem;flex-wrap:wrap;margin-bottom:2.5rem}
@@ -439,6 +467,23 @@
                 </div>
                 <p class="role_name" id="roleName"></p>
             </div>
+            <div id="roleMiddleText">
+                <div id="roleStoryToggle" class="story-toggle-btn">
+                    <span>مشاهده مشخصات و داستان قهرمان</span>
+                    <span class="toggle-icon">▾</span>
+                </div>
+                <div id="roleStoryContent" class="story-content">
+                    <div class="story-header">
+                        <h3 id="heroTitle">ویژگی‌های قهرمان</h3>
+                        <span id="heroSubtitle">داستان، سرگذشت و قابلیت‌های نبرد</span>
+                    </div>
+                    <div class="story-body">
+                        <p id="heroBio"></p>
+                        <p id="heroSkill"></p>
+                        <p id="heroTactic"></p>
+                    </div>
+                </div>
+            </div>
             <div class="role_panel">
                 <p class="role_hint">قهرمانت را انتخاب کن</p>
                 <div class="role_grid" id="roleList"></div>
@@ -524,7 +569,7 @@
         <p class="footer-bottom">© ۱۴۰۵ نبرد امپراتوری. تمامی حقوق محفوظ است.</p>
     </footer>
 
-<script defer src="app.js?v=53"></script>
+<script defer src="app.js?v=54"></script>
     <a href="https://funnigames.ir/cdn/coe/apk/iranweb_0911_1206.apk" class="float-dl" id="floatDl" data-dl="float">دانلود رایگان</a>
 </body>
 </html>
