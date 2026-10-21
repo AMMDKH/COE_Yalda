@@ -159,16 +159,23 @@
         .features-video-wrap{position:relative;width:100%;max-width:var(--max-width);margin:0 auto;border-radius:20px;overflow:hidden;border:1px solid var(--glass-border);box-shadow:0 20px 60px rgba(0,0,0,.5),0 0 40px rgba(201,162,39,.06)}
         .aparat-frame{min-height:clamp(220px,56vw,400px);background:rgba(0,0,0,.25)}
         .features-video-wrap iframe{display:block;width:100%;min-height:400px;border:0}
-        .features-overlay-row{display:grid;grid-template-columns:1fr 1fr;gap:2rem;max-width:var(--max-width);margin:3rem auto 0;padding:0 1.5rem}
-        .feature-dramatic{display:flex;align-items:flex-start;gap:1.25rem;padding:1.75rem;position:relative;overflow:hidden;cursor:pointer;background:var(--glass-bg);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--glass-border);border-radius:16px;transition:transform .35s var(--ease-out-back),box-shadow .35s,border-color .35s}
-        .feature-dramatic::before{content:'';position:absolute;bottom:0;right:0;width:0;height:3px;background:var(--gradient-gold);box-shadow:var(--glow-gold);transition:width .4s var(--ease-smooth);border-radius:0 0 16px 0}
-        .feature-dramatic:hover::before{width:100%}
-        .feature-dramatic:hover{transform:translateY(-8px);border-color:rgba(201,162,39,.35);box-shadow:0 24px 48px rgba(0,0,0,.45),var(--glow-gold)}
-        .feature-icon{flex-shrink:0;width:52px;height:52px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:rgba(201,162,39,.1);border:1px solid rgba(201,162,39,.2);color:var(--gold);transition:box-shadow .35s,background .35s}
-        .feature-icon svg{width:28px;height:28px}
-        .feature-dramatic:hover .feature-icon{background:rgba(232,93,4,.15);box-shadow:var(--glow-ember)}
-        .feature-dramatic h3{font-family:var(--font-display);font-size:1.3rem;color:var(--gold);margin-bottom:.3rem}
-        .feature-dramatic p{color:var(--text-muted);font-size:.925rem;line-height:1.8}
+        .story-progress{display:flex;gap:6px;max-width:var(--max-width);margin:0 auto 1.4rem;padding:0 1.5rem;direction:rtl}
+        .sp-seg{flex:1;height:4px;border-radius:3px;background:rgba(245,230,200,.15);position:relative;overflow:hidden}
+        .sp-seg::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#c9a227,#f0c040);box-shadow:0 0 10px rgba(240,192,64,.7);transform:scaleX(0);transform-origin:right;border-radius:inherit;transition:transform .4s ease}
+        .sp-seg.active::after{transform:scaleX(1)}
+        .sp-seg.done::after{transform:scaleX(1);opacity:.75}
+        .story-carousel{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding:4px 20px 22px;scrollbar-width:none;max-width:var(--max-width);margin:0 auto;direction:rtl}
+        .story-carousel::-webkit-scrollbar{display:none}
+        .story-card{position:relative;flex:0 0 min(76vw,320px);aspect-ratio:4/5;border-radius:16px;border:1px solid rgba(240,192,64,.4);background-size:cover;background-position:center;scroll-snap-align:center;overflow:hidden;box-shadow:0 16px 40px rgba(0,0,0,.55);display:flex;flex-direction:column;justify-content:flex-end;direction:rtl}
+        .story-badge{position:absolute;top:12px;right:12px;background:linear-gradient(135deg,#c9a227,#f0c040);color:#0d0a07;font-family:var(--font-display);font-size:.85rem;padding:.3rem .9rem;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.4)}
+        .story-info{padding:1.5rem 1.2rem 1.3rem;background:linear-gradient(to top,rgba(0,0,0,.95) 0%,rgba(0,0,0,.5) 55%,transparent 100%)}
+        .story-info h3{font-family:var(--font-display);font-size:1.35rem;color:var(--gold-light);margin-bottom:.5rem;text-shadow:0 2px 8px rgba(0,0,0,.85)}
+        .story-info p{font-size:.88rem;line-height:1.9;color:rgba(245,230,200,.85);margin:0}
+        @media(min-width:769px){
+            .story-progress{display:none}
+            .story-carousel{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;overflow:visible;padding:0 1.5rem}
+            .story-card{flex:none;aspect-ratio:4/5}
+        }
 
         /* Heroes Splide */
         .heroes-stage{position:relative;background:var(--dark-bg);background-image:radial-gradient(ellipse at 20% 20%,rgba(201,162,39,.05) 0%,transparent 60%),radial-gradient(ellipse at 80% 30%,rgba(232,93,4,.04) 0%,transparent 55%);overflow:hidden}
@@ -329,19 +336,13 @@
 
         /* Responsive */
         @media(max-width:1200px){.war-strip{gap:0}}
-        @media(max-width:1024px){.features-overlay-row{grid-template-columns:1fr 1fr;gap:1rem}}
-        @media(max-width:768px){
+                @media(max-width:768px){
             .nav-links{display:none}.nav-hamburger{display:flex}
             .hero-logo-container{display:none}.hero-logo-top{height:clamp(60px,10vw,90px)}
             .hero-content{padding:2rem 1.5rem 3rem}.hero-title{font-size:clamp(1.8rem,4vw,2.8rem)}
             .hero-dl-ring{display:none}
             .tier-row{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;padding-bottom:.6rem;-webkit-overflow-scrolling:touch}
             .tier-card{flex:0 0 128px;min-width:128px}
-            .feature-dramatic{flex-direction:column;align-items:center;text-align:center;gap:.75rem;padding:1.1rem .9rem}
-            .feature-icon{width:42px;height:42px;border-radius:10px}
-            .feature-icon svg{width:22px;height:22px}
-            .feature-dramatic h3{font-size:1.05rem}
-            .feature-dramatic p{font-size:.8rem;line-height:1.6}
             .section{padding:3.5rem 1rem}
             .footer-inner{flex-direction:column;text-align:center}
             .news-detail-card{padding:1.5rem}.news-detail-body{line-height:1.9}
@@ -448,11 +449,29 @@
         <div class="features-video-wrap reveal" id="featuresVideoWrap">
             <div id="73051857191" class="aparat-frame" data-embed="https://www.aparat.com/embed/tzxi8h8?data[rnddiv]=73051857191&data[responsive]=yes&muted=true"></div>
         </div>
-        <div class="features-overlay-row">
-            <div class="feature-dramatic reveal reveal-delay-1"><span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-4"/></svg></span><div><h3>قلعه خود را بسازید</h3><p>منابع جمع‌آوری کنید و قلعه‌ای مستحکم بسازید</p></div></div>
-            <div class="feature-dramatic reveal reveal-delay-2"><span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 4v16M6 8l-2 2 2 2M18 8l2 2-2 2"/></svg></span><div><h3>نبردهای بلادرنگ</h3><p>با ارتشی از قهرمانان افسانه‌ای دشمنان را در هم بشکنید</p></div></div>
-            <div class="feature-dramatic reveal reveal-delay-3"><span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c-2.5 0-4.5 2-4.5 4.5L6 17h12l-2.7-6.4c.7-.8 1.2-1.9 1.2-3.1C16.5 5 14.5 3 12 3z"/></svg></span><div><h3>نیروهای اهریمنی را شکست دهید</h3><p>قلعه خود را از شیاطین آزاد کنید و قدرتشان را تصاحب کنید</p></div></div>
-            <div class="feature-dramatic reveal reveal-delay-4"><span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3 7h7l-5.5 4 2 7-6.5-4.5L5.5 20l2-7L2 9h7z"/></svg></span><div><h3>اتحادها و فتوحات</h3><p>با دیگر بازیکنان متحد شوید و قلمروهای جدید را فتح کنید</p></div></div>
+        <div class="story-progress" id="storyProgress" aria-hidden="true">
+            <div class="sp-seg active" data-step="0"></div>
+            <div class="sp-seg" data-step="1"></div>
+            <div class="sp-seg" data-step="2"></div>
+            <div class="sp-seg" data-step="3"></div>
+        </div>
+        <div class="story-carousel" id="storyCarousel">
+            <article class="story-card" data-step="0" style="background-image:url('feature-pics/feature-1.webp')">
+                <span class="story-badge">فاز ۱</span>
+                <div class="story-info"><h3>قلعه خود را بسازید</h3><p>سنگ به سنگ، قلعه‌ات را از خاک برآور و پایگاهت را در برابر شیاطین مستحکم کن.</p></div>
+            </article>
+            <article class="story-card" data-step="1" style="background-image:url('feature-pics/feature-2.webp')">
+                <span class="story-badge">فاز ۲</span>
+                <div class="story-info"><h3>ارتش خود را تشکیل دهید</h3><p>کمانداران، سواره‌نظام و ادوات محاصره را گرد هم بیاور و سپاهی شکست‌ناپذیر بساز.</p></div>
+            </article>
+            <article class="story-card" data-step="2" style="background-image:url('feature-pics/feature-3.webp')">
+                <span class="story-badge">فاز ۳</span>
+                <div class="story-info"><h3>اتحادها و فتوحات</h3><p>با فرماندهان دیگر متحد شو و قلمروهای تازه را یکی پس از دیگری فتح کن.</p></div>
+            </article>
+            <article class="story-card" data-step="3" style="background-image:url('feature-pics/feature-4.webp')">
+                <span class="story-badge">فاز ۴</span>
+                <div class="story-info"><h3>پادشاه منطقه شوید</h3><p>تاج را بر سر بگذار؛ فرمانروای بی‌چون‌وچرای منطقه شو و نامت را در تاریخ جاودانه کن.</p></div>
+            </article>
         </div>
     </section>
 
@@ -569,7 +588,7 @@
         <p class="footer-bottom">© ۱۴۰۵ نبرد امپراتوری. تمامی حقوق محفوظ است.</p>
     </footer>
 
-<script defer src="app.js?v=55"></script>
+<script defer src="app.js?v=56"></script>
     <a href="https://funnigames.ir/cdn/coe/apk/iranweb_0911_1206.apk" class="float-dl" id="floatDl" data-dl="float">دانلود رایگان</a>
 </body>
 </html>

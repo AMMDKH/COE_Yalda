@@ -728,6 +728,29 @@ mobileMenu.querySelectorAll('a').forEach(function(l) {
     heroImg.style.setProperty('--hw', roster[0].w + '%');
 })();
 
+
+// === STORY CAROUSEL (features) ===
+// Instagram-Story style: scroll-snap cards sync the top progress segments
+// via IntersectionObserver. No libraries.
+(function() {
+    var carousel = document.getElementById('storyCarousel');
+    var cards = document.querySelectorAll('.story-card');
+    var segs = document.querySelectorAll('.sp-seg');
+    if (!carousel || !cards.length || !segs.length) return;
+
+    var io = new IntersectionObserver(function(entries) {
+        entries.forEach(function(e) {
+            if (!e.isIntersecting) return;
+            var idx = parseInt(e.target.getAttribute('data-step'), 10);
+            segs.forEach(function(s, i) {
+                s.classList.toggle('active', i === idx);
+                s.classList.toggle('done', i < idx);
+            });
+        });
+    }, { root: carousel, threshold: 0.6 });
+    cards.forEach(function(c) { io.observe(c); });
+})();
+
 // === FLOATING DOWNLOAD BUTTON ===
 // Appears once the visitor scrolls past the hero and hides while the bottom
 // CTA section (which has its own button) is on screen.
