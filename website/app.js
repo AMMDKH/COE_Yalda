@@ -229,85 +229,6 @@ mobileMenu.querySelectorAll('a').forEach(function(l) {
     }, { passive: true });
 })();
 
-// === HEROES SPLIDE ===
-(function() {
-    var list = document.getElementById('heroesList');
-    var gallery = document.getElementById('heroesGallery');
-    var focus = document.getElementById('heroFocus');
-    var focusContent = document.getElementById('focusContent');
-    var focusBack = document.getElementById('focusBack');
-    var focusPrev = document.getElementById('focusPrev');
-    var focusNext = document.getElementById('focusNext');
-    if (!list || typeof Splide === 'undefined') return;
-
-    var heroes = [
-        { file: 'S-亚历山大.png', name: 'اسکندر', tier: 'S', tierClass: 'tier-s', lore: 'فرمانده مقدونی که جهان را فتح کرد.', abilities: ['حمله برق آسا: سرعت ۳۰٪', 'فرمانده ذاتی: روحیه ۲۵٪', 'تسخیرناپذیر: دفاع ۴۰٪'] },
-        { file: 'S-凯撒.png', name: 'سزار', tier: 'S', tierClass: 'tier-s', lore: 'فاتح گل ها و دیکتاتور رم.', abilities: ['لژیون آهنین: پیاده نظام ۳۵٪', 'عبور از روبیکن: تصرف ۲۰٪', 'خطابه نبرد: روحیه ۲۰٪'] },
-        { file: 'S-成吉思汗.png', name: 'چنگیز', tier: 'S', tierClass: 'tier-s', lore: 'بزرگ ترین فاتح تاریخ.', abilities: ['سواران استپ: سواره نظام ۴۰٪', 'محاصره مغولی: تخریب ۳۰٪', 'کمان داران نخبه: برد ۲۵٪'] },
-        { file: 'S-贞德.png', name: 'ژاندارک', tier: 'S', tierClass: 'tier-s', lore: 'دوشیزه اورلئان.', abilities: ['الهام مقدس: بهبودی ۵۰٪', 'پرچمدار: روحیه ۳۰٪', 'دفاع مقدس: مقاومت ۴۵٪'] },
-        { file: 'A-克丽奥佩特拉.png', name: 'کلئوپاترا', tier: 'A', tierClass: 'tier-a', lore: 'آخرین فرعون مصر.', abilities: ['دیپلماسی: اتحاد ۳۵٪', 'ثروت نیل: منابع ۲۵٪', 'جاسوسان: اطلاعات ۲۰٪'] },
-        { file: 'A-希帕蒂娅.png', name: 'هیپاتیا', tier: 'A', tierClass: 'tier-a', lore: 'فیلسوف اسکندریه.', abilities: ['محاسبات: دقت ۳۰٪', 'ابداع: تحقیق ۲۵٪', 'استحکامات: مقاومت ۲۰٪'] },
-        { file: 'A-狄奥多拉.png', name: 'تئودورا', tier: 'A', tierClass: 'tier-a', lore: 'امپراتریس بیزانس.', abilities: ['دفاع: دیوارها ۳۵٪', 'اصلاحات: هزینه ۲۰٪', 'گارد: دفاع ۳۰٪'] },
-        { file: 'A-爱德华.png', name: 'ادوارد', tier: 'A', tierClass: 'tier-a', lore: 'شاهزاده سیاه انگلستان.', abilities: ['شمشیر سیاه: حمله ۳۵٪', 'سواره سنگین: زره ۲۵٪', 'غارت: غنایم ۳۰٪'] },
-        { file: 'A-克努特.png', name: 'کانوت', tier: 'A', tierClass: 'tier-a', lore: 'پادشاه وایکینگ ها.', abilities: ['ناوگان: کشتی ۳۰٪', 'حمله: غارت ۳۵٪', 'اتحاد: متحدان ۲۰٪'] },
-        { file: 'A-巴托利.png', name: 'بارتولی', tier: 'A', tierClass: 'tier-a', lore: 'کنتس مجارستان.', abilities: ['تاکتیک شب: غافلگیری ۴۰٪', 'قلعه: وحشت', 'استخدام: سرعت ۲۵٪'] },
-        { file: 'B-爱丽丝.png', name: 'آلیس', tier: 'B', tierClass: 'tier-b', lore: 'کاشفی از دنیای دیگر.', abilities: ['اکتشاف: شناسایی ۲۰٪', 'منطق: ضد کمین ۱۵٪', 'معجون: بهبودی ۱۰٪'] },
-        { file: 'B-安东尼.png', name: 'آنتونی', tier: 'B', tierClass: 'tier-b', lore: 'ژنرال وفادار رم.', abilities: ['حمله: قدرت ۲۰٪', 'وفاداری: فرار ۱۵٪', 'دوئل: قدرت ۲۵٪'] }
-    ];
-    var N = heroes.length;
-    var isFocus = false;
-    var splide = null;
-    var focusIdx = 0;
-
-    heroes.forEach(function(h, i) {
-        var li = document.createElement('li');
-        li.className = 'splide__slide hero-slide';
-        // Heroes-webp: resized 600x850 WebP versions (~50KB each vs up to 54MB PNG).
-        // loading="lazy" — only load slides near the viewport.
-        var webpFile = h.file.replace(/\.png$/i, '.webp');
-        li.innerHTML = '<div class="hero-spotlight-big"></div><div class="hero-figure"><img src="Heroes-webp/' + webpFile + '" alt="' + h.name + '" loading="lazy"></div><div class="hero-label"><h4>' + h.name + '</h4><span class="tier-badge ' + h.tierClass + '">رده ' + h.tier + '</span></div>';
-        li.addEventListener('click', (function(idx) { return function() { showFocus(idx); }; })(i));
-        list.appendChild(li);
-    });
-
-    splide = new Splide('#heroesSplide', {
-        type: 'loop', direction: 'rtl', focus: 'center',
-        perPage: 3, perMove: 1, gap: '0.75rem',
-        autoplay: true, interval: 3000, pauseOnHover: false, pauseOnFocus: false,
-        arrows: true, pagination: true, speed: 600, drag: true,
-        breakpoints: { 768: { perPage: 2, gap: '0.5rem' }, 480: { perPage: 1, gap: '0.25rem', arrows: false } }
-    });
-    splide.mount();
-    splide.on('move', function() { gallery.classList.add('animating'); });
-    splide.on('moved', function() { gallery.classList.remove('animating'); });
-
-    function showFocus(idx) {
-        focusIdx = idx;
-        isFocus = true;
-        if (splide) splide.Components.Autoplay.pause();
-        renderFocus();
-        gallery.classList.add('hidden');
-        focus.classList.add('active');
-        document.getElementById('heroes').scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-
-    function renderFocus() {
-        var h = heroes[focusIdx];
-        var webpFile = h.file.replace(/\.png$/i, '.webp');
-        focusContent.innerHTML = '<div class="detail-text"><div><span class="detail-tier ' + h.tierClass + '">رده ' + h.tier + '</span></div><div class="detail-name">' + h.name + '</div><p class="detail-lore">' + h.lore + '</p><div><p class="detail-abilities-title">توانایی های ویژه</p><ul class="ability-list">' + h.abilities.map(function(a) { return '<li>' + a + '</li>'; }).join('') + '</ul></div></div><div class="detail-image-wrap"><div class="detail-backlight"></div><img src="Heroes-webp/' + webpFile + '" alt="' + h.name + '" loading="lazy" onerror="this.style.display=\'none\'"></div>';
-    }
-
-    focusPrev.addEventListener('click', function() { focusIdx = (focusIdx - 1 + N) % N; renderFocus(); });
-    focusNext.addEventListener('click', function() { focusIdx = (focusIdx + 1) % N; renderFocus(); });
-    focusBack.addEventListener('click', function() { isFocus = false; gallery.classList.remove('hidden'); focus.classList.remove('active'); if (splide) splide.Components.Autoplay.play(); });
-    document.addEventListener('keydown', function(e) {
-        if (!isFocus) return;
-        if (e.key === 'ArrowRight') { focusIdx = (focusIdx + 1 + N) % N; renderFocus(); }
-        if (e.key === 'ArrowLeft') { focusIdx = (focusIdx - 1 + N) % N; renderFocus(); }
-        if (e.key === 'Escape') { isFocus = false; gallery.classList.remove('hidden'); focus.classList.remove('active'); if (splide) splide.Components.Autoplay.play(); }
-    });
-})();
-
 // === TESTIMONIALS SPLIDE ===
 (function() {
     var list = document.getElementById('testimonialsList');
@@ -677,80 +598,104 @@ mobileMenu.querySelectorAll('a').forEach(function(l) {
 })();
 
 
-// === HERO ROLE SHOWCASE (Whiteout Survival style) ===
-// Staggered cascade of hero avatars on the Altar, tier-framed (S=gold,
-// A=purple, B=blue), WOS exact diagonal rhythm. Clicking a tile shows that
-// hero's full art on the side (fallback: the avatar itself).
+// === HERO SELECT (mobile-first) ===
+// Big hero standing on the altar above a regular avatar grid. Tap selects;
+// the scene and section height stay stable, the current image is held while
+// the next loads, and a load error swaps in an honest avatar medallion.
 (function() {
-    var list = document.getElementById('roleList');
-    var fullPic = document.getElementById('roleFullPic');
+    var grid = document.getElementById('roleList');
+    var stageBox = document.getElementById('roleStageBox');
+    var heroImg = document.getElementById('roleFullPic');
     var nameEl = document.getElementById('roleName');
-    if (!list || !fullPic) return;
+    if (!grid || !stageBox || !heroImg || !nameEl) return;
 
     var roster = [
-        { file: 'S-亚历山大.png', name: 'اسکندر', full: true },
-        { file: 'S-凯撒.png', name: 'سزار', full: true },
-        { file: 'S-成吉思汗.png', name: 'چنگیز', full: true },
-        { file: 'S-贞德.png', name: 'ژاندارک', full: true },
-        { file: 'A-克丽奥佩特拉.png', name: 'کلئوپاترا', full: true },
-        { file: 'A-希帕蒂娅.png', name: 'هیپاتیا', full: true },
-        { file: 'A-狄奥多拉.png', name: 'تئودورا', full: true },
-        { file: 'A-巴托利.png', name: 'بارتولی', full: true },
-        { file: 'A-克努特.png', name: 'کانوت', full: true },
-        { file: 'A-埃莉诺.png', name: 'النور', full: false },
-        { file: 'A-埃里克.png', name: 'اریک', full: false },
-        { file: 'A-查理.png', name: 'چارلی', full: false },
-        { file: 'A-玛丽.png', name: 'ماری', full: false },
-        { file: 'A-玛蒂尔达.png', name: 'ماتیلدا', full: false },
-        { file: 'A-阿泰尔.png', name: 'آلتایر', full: false },
-        { file: 'B-爱丽丝.png', name: 'آلیس', full: true },
-        { file: 'B-安东尼.png', name: 'آنتونی', full: true },
-        { file: 'B-爱葛妮丝.png', name: 'اگنس', full: false },
-        { file: 'B-艾伦.png', name: 'الن', full: false }
+        { file: 'S-亚历山大', name: 'اسکندر', w: 36.2 },
+        { file: 'S-凯撒', name: 'سزار', w: 41.7 },
+        { file: 'S-成吉思汗', name: 'چنگیز', w: 41.9 },
+        { file: 'S-贞德', name: 'ژاندارک', w: 39.0 },
+        { file: 'A-克丽奥佩特拉', name: 'کلئوپاترا', w: 28.1 },
+        { file: 'A-希帕蒂娅', name: 'هیپاتیا', w: 27.8 },
+        { file: 'A-狄奥多拉', name: 'تئودورا', w: 32.7 },
+        { file: 'A-巴托利', name: 'بارتولی', w: 35.1 },
+        { file: 'A-克努特', name: 'کانوت', w: 40.0 },
+        { file: 'A-埃莉诺', name: 'النور', w: 30.8 },
+        { file: 'A-埃里克', name: 'اریک', w: 27.6 },
+        { file: 'A-查理', name: 'چارلی', w: 33.4 },
+        { file: 'A-玛丽', name: 'ماری', w: 21.6 },
+        { file: 'A-玛蒂尔达', name: 'ماتیلدا', w: 26.8 },
+        { file: 'A-阿泰尔', name: 'آلتایر', w: 31.8 },
+        { file: 'B-爱丽丝', name: 'آلیس', w: 24.0 },
+        { file: 'B-安东尼', name: 'آنتونی', w: 37.4 },
+        { file: 'B-爱葛妮丝', name: 'اگنس', w: 41.6 },
+        { file: 'B-艾伦', name: 'الن', w: 30.2 }
     ];
-    // WOS cascade positions (px): the main diagonal, then the parallel
-    // diagonals in WOS order, shifted +30 so the cascade sits on the altar.
-    var positions = [
-        [30,30],[108,108],[186,186],[264,264],[342,342],[420,420],
-        [54,210],[132,288],[210,366],[288,444],
-        [209,50],[287,128],[365,206],
-        [320,0],[398,78],
-        [443,284],
-        [84,398],[162,476],
-        [6,320]
-    ];
-    var tiles = [];
-    var active = 0;
-    var picBase = 'Heroes-webp/';
+    var btnList = [];
+    var current = 0;
+    var token = 0;
+    var reduceMotion = window.matchMedia('(prefers-reduced-motion:reduce)').matches;
 
-    function tierClass(f) { return f.charAt(0) === 'S' ? 'gold' : f.charAt(0) === 'A' ? 'purple' : 'blue'; }
+    // Build the avatar grid: equal squares, accessible buttons.
+    roster.forEach(function(h, i) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'role_avatar';
+        b.setAttribute('aria-label', 'نمایش ' + h.name);
+        b.setAttribute('aria-selected', 'false');
+        var im = document.createElement('img');
+        im.src = 'Heroes-webp/Avatar/' + h.file + '.png';
+        im.alt = '';
+        im.loading = 'lazy';
+        b.appendChild(im);
+        b.addEventListener('click', function() { select(i); });
+        grid.appendChild(b);
+        btnList.push(b);
+    });
 
-    function setActive(i) {
-        tiles[active].classList.remove('active');
-        active = i;
-        tiles[active].classList.add('active');
-        var h = roster[i];
-        var pic = h.full ? picBase + h.file.replace(/\.png$/i, '.webp') : picBase + 'Avatar/' + h.file;
-        fullPic.style.opacity = '0';
-        setTimeout(function() {
-            fullPic.src = pic;
-            fullPic.onload = function() { fullPic.style.opacity = '1'; };
-            if (fullPic.complete) fullPic.style.opacity = '1';
-        }, 250);
-        nameEl.textContent = h.name;
+    function select(i) {
+        var t = ++token;
+        if (i === current && btnList[i].getAttribute('aria-selected') === 'true') return;
+        // Preload the next art; keep the current hero until it is ready.
+        var next = new Image();
+        next.src = 'Heroes-webp/' + roster[i].file + '.webp';
+        next.onload = function() {
+            if (t !== token) return; // a newer tap won
+            swapTo(i, next.src);
+        };
+        next.onerror = function() {
+            if (t !== token) return;
+            // Honest fallback: the avatar as a medallion, never a broken state.
+            heroImg.classList.add('role_hero_fallback');
+            heroImg.src = 'Heroes-webp/Avatar/' + roster[i].file + '.png';
+            heroImg.onload = null;
+            applySelection(i);
+            nameEl.textContent = roster[i].name;
+        };
     }
 
-    roster.forEach(function(h, i) {
-        var con = document.createElement('div');
-        con.className = 'role_item_con ' + tierClass(h.file) + (i === 0 ? ' active' : '');
-        con.style.top = positions[i][0] + 'px';
-        con.style.left = positions[i][1] + 'px';
-        con.innerHTML = '<div class="role_item"><img class="role_head" src="' + picBase + 'Avatar/' + h.file + '" alt="' + h.name + '" loading="lazy"></div>';
-        con.addEventListener('click', function() { setActive(i); });
-        list.appendChild(con);
-        tiles.push(con);
-    });
-    setActive(0);
+    function swapTo(i, src) {
+        heroImg.classList.remove('role_hero_fallback');
+        if (!reduceMotion) heroImg.style.opacity = '0';
+        setTimeout(function() {
+            heroImg.src = src;
+            applySelection(i);
+            nameEl.textContent = roster[i].name;
+            if (!reduceMotion) heroImg.style.opacity = '1';
+        }, reduceMotion ? 0 : 200);
+    }
+
+    function applySelection(i) {
+        current = i;
+        heroImg.style.setProperty('--hw', roster[i].w + '%');
+        btnList.forEach(function(b, k) {
+            b.setAttribute('aria-selected', k === i ? 'true' : 'false');
+        });
+    }
+
+    // Initial hero: eager load, then mark selected.
+    heroImg.onload = function() { applySelection(0); nameEl.textContent = roster[0].name; };
+    heroImg.src = 'Heroes-webp/' + roster[0].file + '.webp';
+    heroImg.style.setProperty('--hw', roster[0].w + '%');
 })();
 
 // === FLOATING DOWNLOAD BUTTON ===

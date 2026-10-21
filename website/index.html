@@ -101,19 +101,6 @@
         .hero-overlay{position:absolute;inset:0;z-index:1;background:radial-gradient(ellipse 90% 70% at 50% 35%,transparent 0%,rgba(13,10,7,.25) 45%,rgba(13,10,7,.75) 80%,rgba(13,10,7,.97) 100%),radial-gradient(circle at 15% 90%,rgba(232,93,4,.18) 0%,transparent 45%),radial-gradient(circle at 85% 15%,rgba(201,162,39,.12) 0%,transparent 40%)}
         .hero-lottie{position:absolute;top:0;left:0;right:0;aspect-ratio:4/3;z-index:0;pointer-events:none;overflow:hidden}
         .hero-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s ease}
-        .hero-mosaic{position:relative;z-index:2;max-width:var(--max-width);margin:0 auto;display:flex;flex-wrap:wrap;justify-content:center;gap:1rem;padding:.5rem}
-        .mosaic-tile{width:58px;height:58px;border-radius:12px;padding:2px;background:rgba(13,10,7,.6);border:2px solid rgba(245,230,200,.28);cursor:pointer;transition:transform .35s var(--ease-out-back),box-shadow .35s,border-color .35s;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);overflow:hidden}
-        .mosaic-tile img{width:100%;height:100%;object-fit:cover;border-radius:9px;display:block}
-        .mosaic-tile.tier-s{border-color:var(--gold);box-shadow:0 0 12px rgba(201,162,39,.5)}
-        .mosaic-tile.tier-a{border-color:#a86ee0;box-shadow:0 0 12px rgba(168,110,224,.5)}
-        .mosaic-tile.tier-b{border-color:#5aa7e8;box-shadow:0 0 12px rgba(90,167,232,.5)}
-        .mosaic-tile.active{transform:scale(1.3);z-index:3;box-shadow:0 0 24px rgba(240,192,64,.8)}
-        .mosaic-tile.row-0{transform:translateY(.4rem)}
-        .mosaic-tile.row-1{transform:translateY(-.4rem)}
-        .mosaic-tile.active.row-0{transform:translateY(.4rem) scale(1.3)}
-        .mosaic-tile.active.row-1{transform:translateY(-.4rem) scale(1.3)}
-        .mosaic-name{position:absolute;left:0;right:0;bottom:0;padding:.16rem .2rem;font-family:var(--font-body);font-size:.62rem;font-weight:700;text-align:center;color:var(--gold-light);background:linear-gradient(180deg,transparent,rgba(13,10,7,.92));opacity:0;transition:opacity .3s;pointer-events:none}
-        .mosaic-tile.active .mosaic-name{opacity:1}
         .hero-photo.active{opacity:1}
         .hero-logo-container{position:absolute;top:calc(var(--nav-height) + 2rem);right:3rem;z-index:3;overflow:hidden;border-radius:8px}
         .hero-logo-top{display:block;height:clamp(90px,14vw,160px);width:auto;filter:drop-shadow(0 0 30px rgba(201,162,39,.6));position:relative}
@@ -185,103 +172,27 @@
 
         /* Heroes Splide */
         .heroes-stage{position:relative;background:var(--dark-bg);background-image:radial-gradient(ellipse at 20% 20%,rgba(201,162,39,.05) 0%,transparent 60%),radial-gradient(ellipse at 80% 30%,rgba(232,93,4,.04) 0%,transparent 55%);overflow:hidden}
-        .stage-floor{position:absolute;bottom:0;left:5%;right:5%;height:1px;background:linear-gradient(90deg,transparent,rgba(201,162,39,.25),transparent)}
-        .role_con{position:relative;display:flex;flex-direction:row-reverse;gap:3rem;align-items:flex-start;justify-content:center;max-width:1100px;margin:0 auto;padding:2rem 1.5rem 4rem}
-        .role_list{position:relative;width:500px;height:500px;flex:0 0 auto;background:url('Heroes-webp/Altar.png') center/contain no-repeat}
-        .role_title{position:absolute;top:-2.6rem;right:0;display:flex;align-items:center;gap:.55rem;font-family:var(--font-display);font-size:1.2rem;color:var(--gold);z-index:5;text-shadow:0 0 16px rgba(201,162,39,.45)}
-        .role_title_icon{font-size:1.15rem;filter:drop-shadow(0 0 8px rgba(240,192,64,.6))}
-        .role_item_con{position:absolute;width:78px;height:78px;border-radius:14px;padding:3px;background:linear-gradient(180deg,rgba(13,10,7,.78),rgba(26,20,16,.88));border:2px solid rgba(245,230,200,.28);cursor:pointer;transition:transform .4s var(--ease-out-back),box-shadow .4s,border-color .4s;z-index:1}
-        .role_item_con:hover{transform:scale(1.15);z-index:2}
-        .role_item_con.gold{border-color:var(--gold);box-shadow:0 0 16px rgba(201,162,39,.5)}
-        .role_item_con.purple{border-color:#a86ee0;box-shadow:0 0 16px rgba(168,110,224,.5)}
-        .role_item_con.blue{border-color:#5aa7e8;box-shadow:0 0 16px rgba(90,167,232,.5)}
-        .role_item_con.active{transform:scale(1.24);z-index:3;animation:rolePulse 2s ease-in-out infinite}
-        .role_item_con.active:hover{transform:scale(1.24)}
-        @keyframes rolePulse{0%,100%{box-shadow:0 0 18px rgba(240,192,64,.55)}50%{box-shadow:0 0 36px rgba(240,192,64,.95)}}
-        .role_item{width:100%;height:100%;border-radius:11px;overflow:hidden;pointer-events:none}
-        .role_head{width:100%;height:100%;object-fit:cover;display:block}
-        .role_full_pic_con{flex:0 1 380px;text-align:center;position:relative;padding-top:.5rem}
-        .role_full_pic{width:100%;max-height:520px;object-fit:contain;filter:drop-shadow(0 24px 50px rgba(0,0,0,.6)) drop-shadow(0 0 30px rgba(201,162,39,.2));transition:opacity .45s ease;animation:floatY 5s ease-in-out infinite}
-        @keyframes floatY{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
-        .role_name{font-family:var(--font-display);font-size:2rem;color:var(--gold-light);margin-top:1rem;text-shadow:0 0 20px rgba(201,162,39,.55)}
-        @media(max-width:768px){
-            .role_con{flex-direction:column;gap:1.25rem;padding:1.5rem 1rem 3rem;align-items:center}
-            .role_title{display:none}
-            .role_list{transform:scale(.72);transform-origin:top center;height:360px}
-            .role_full_pic_con{flex:0 1 auto;width:100%;max-width:320px}
-            .role_full_pic{max-height:360px}
+        .role_con{position:relative;display:flex;flex-direction:column;align-items:center;gap:2rem;max-width:1100px;margin:0 auto;padding:2rem 1rem 4rem}
+        .role_stage{display:flex;flex-direction:column;align-items:center;width:100%;max-width:430px}
+        .role_stage_box{position:relative;width:min(86vw,400px);aspect-ratio:1/1}
+        .role_altar{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
+        .role_hero{position:absolute;left:50%;bottom:60%;transform:translateX(-50%);width:var(--hw,36%);filter:drop-shadow(0 14px 26px rgba(0,0,0,.55));transition:opacity .3s ease;object-fit:contain}
+        .role_hero.role_hero_fallback{border-radius:50%;border:3px solid var(--gold);box-shadow:0 0 18px rgba(201,162,39,.4);object-fit:cover;aspect-ratio:1/1;width:26%}
+        .role_name{font-family:var(--font-display);font-size:1.7rem;color:var(--gold-light);margin-top:1.1rem;min-height:2.4rem;text-align:center;text-shadow:0 0 18px rgba(201,162,39,.4)}
+        .role_panel{width:100%;display:flex;flex-direction:column;align-items:center;gap:1rem}
+        .role_hint{font-size:.95rem;color:var(--text-muted);margin:0}
+        .role_grid{display:grid;grid-template-columns:repeat(4,1fr);gap:.8rem;width:100%;max-width:420px}
+        .role_avatar{aspect-ratio:1/1;border-radius:14px;padding:0;border:2px solid rgba(245,230,200,.18);background:rgba(26,20,16,.5);cursor:pointer;overflow:hidden;transition:border-color .25s,box-shadow .25s}
+        .role_avatar img{width:100%;height:100%;object-fit:cover;display:block}
+        .role_avatar[aria-selected="true"]{border-color:var(--gold);box-shadow:0 0 12px rgba(201,162,39,.35)}
+        .role_avatar:focus-visible{outline:2px solid var(--gold-light);outline-offset:2px}
+        @media(max-width:360px){.role_grid{grid-template-columns:repeat(3,1fr);gap:.6rem}}
+        @media(min-width:900px){
+            .role_con{flex-direction:row;align-items:center;gap:4rem}
+            .role_stage{flex:0 1 440px}
+            .role_panel{flex:0 1 440px}
+            .role_grid{max-width:none}
         }
-        .heroes-gallery{padding:5rem 0 3rem;transition:all .5s var(--ease-smooth)}
-        .heroes-gallery.hidden{display:none}
-        .heroes-gallery .splide__arrow{width:44px;height:44px;border-radius:50%;background:rgba(13,10,7,.7)!important;border:1px solid rgba(201,162,39,.2);opacity:1;transition:all .3s;backdrop-filter:blur(4px)}
-        .heroes-gallery .splide__arrow svg{fill:var(--gold)}
-        .heroes-gallery .splide__arrow:hover{background:rgba(13,10,7,.95)!important;border-color:var(--gold)}
-        .heroes-gallery .splide__arrow--prev{left:.5rem!important;right:auto!important}
-        .heroes-gallery .splide__arrow--next{right:.5rem!important;left:auto!important}
-        .heroes-gallery .splide__pagination{bottom:-2rem}
-        .heroes-gallery .splide__pagination__page{width:8px;height:8px;background:rgba(245,230,200,.2);transition:all .3s}
-        .heroes-gallery .splide__pagination__page.is-active{background:var(--gold);transform:scale(1);width:24px;border-radius:4px;box-shadow:var(--glow-gold)}
-
-        /* 3D Coverflow — transitions match Splide 600ms speed */
-        .heroes-gallery .splide__track{perspective:1200px}
-        .heroes-gallery .splide__list{transform-style:preserve-3d}
-        .heroes-gallery .splide__slide .hero-figure{transform:rotateY(25deg) scale(.75) translateZ(-60px);opacity:.4;filter:drop-shadow(0 8px 24px rgba(0,0,0,.5)) brightness(.5);transform-style:preserve-3d}
-        .heroes-gallery .splide__slide.is-active .hero-figure{transform:rotateY(0deg) scale(1) translateZ(0);opacity:1;filter:drop-shadow(0 20px 50px rgba(0,0,0,.7)) drop-shadow(0 0 30px rgba(201,162,39,.35)) brightness(1.1)}
-        .heroes-gallery .splide__slide.is-prev .hero-figure{transform:rotateY(20deg) scale(.78) translateZ(-40px)}
-        .heroes-gallery .splide__slide.is-next .hero-figure{transform:rotateY(-20deg) scale(.78) translateZ(-40px)}
-        .hero-slide .hero-spotlight-big{opacity:.15}
-        .heroes-gallery .splide__slide.is-active .hero-spotlight-big{opacity:1;filter:blur(30px);transform:scale(1.3);background:radial-gradient(ellipse at 50% 40%,rgba(201,162,39,.45) 0%,rgba(232,93,4,.2) 45%,transparent 75%)}
-        /* Transitions enabled only during Splide movement */
-        .heroes-gallery.animating .hero-figure,
-        .heroes-gallery.animating .hero-spotlight-big{transition:transform .6s cubic-bezier(.42,0,.58,1),opacity .6s ease,filter .6s ease}
-        .hero-slide{display:flex;flex-direction:column;align-items:center;position:relative;cursor:pointer}
-        .hero-spotlight-big{position:absolute;bottom:40px;width:360px;height:260px;border-radius:50%;background:radial-gradient(ellipse at 50% 40%,rgba(201,162,39,.25) 0%,rgba(201,162,39,.08) 35%,transparent 75%);filter:blur(5px);transition:all .5s ease;z-index:0;pointer-events:none}
-        .hero-figure{position:relative;z-index:1;width:100%;max-width:460px;transition:transform .5s var(--ease-out-back);filter:drop-shadow(0 10px 40px rgba(0,0,0,.6))}
-        .hero-figure img{display:block;width:100%;height:auto;max-height:68vh;object-fit:contain;transition:all .5s ease}
-        .hero-slide:hover .hero-figure{transform:translateY(-16px) scale(1.06);filter:drop-shadow(0 24px 56px rgba(0,0,0,.7)) drop-shadow(0 0 36px rgba(201,162,39,.25))}
-        .hero-label{position:relative;z-index:2;text-align:center;margin-top:-.25rem}
-        .hero-label h4{font-family:var(--font-display);color:var(--gold);font-size:1.4rem;text-shadow:0 2px 12px rgba(0,0,0,.5)}
-        .hero-label .tier-badge{display:inline-block;font-size:.75rem;font-weight:700;padding:.15rem .85rem;border-radius:20px;margin-top:.25rem}
-        .tier-s{background:rgba(232,93,4,.2);color:var(--ember);border:1px solid rgba(232,93,4,.4);box-shadow:0 0 10px rgba(232,93,4,.2)}
-        .tier-a{background:rgba(201,162,39,.2);color:var(--gold-light);border:1px solid rgba(201,162,39,.35);box-shadow:0 0 10px rgba(201,162,39,.15)}
-        .tier-b{background:rgba(160,160,180,.12);color:#999;border:1px solid rgba(160,160,180,.2)}
-
-        /* Focus panel */
-        .hero-focus{display:none;padding:2rem 0 4rem}
-        .hero-focus.active{display:block;animation:focusSlideIn .45s var(--ease-out-back) forwards}
-        @keyframes focusSlideIn{from{opacity:0;transform:translateX(60px) scale(.97)}to{opacity:1;transform:translateX(0) scale(1)}}
-        .focus-back{display:inline-flex;align-items:center;gap:.5rem;margin:0 2rem 1.5rem;padding:.5rem 1rem;background:rgba(201,162,39,.08);border:1px solid rgba(201,162,39,.2);border-radius:8px;color:var(--gold);cursor:pointer;font-family:var(--font-body);font-size:.9rem;transition:all .3s}
-        .focus-back:hover{background:rgba(201,162,39,.15);border-color:var(--gold)}
-        .focus-body{display:flex;align-items:center;max-width:var(--max-width);margin:0 auto;padding:0 1rem;gap:1rem}
-        .focus-arrow{flex-shrink:0;width:48px;height:48px;border-radius:50%;background:rgba(201,162,39,.08);border:1px solid rgba(201,162,39,.2);color:var(--gold);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .3s}
-        .focus-arrow:hover{background:rgba(201,162,39,.2);border-color:var(--gold);box-shadow:var(--glow-gold)}
-        .focus-content{flex:1;display:grid;grid-template-columns:1fr 1.2fr;gap:3rem;align-items:center;background:linear-gradient(160deg,var(--surface-2),var(--surface));border:1px solid rgba(201,162,39,.2);border-radius:24px;padding:2.5rem 3rem;position:relative;overflow:hidden;box-shadow:0 32px 80px rgba(0,0,0,.6),var(--glow-gold)}
-        .focus-content::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 80% 30%,rgba(232,93,4,.08) 0%,transparent 60%),radial-gradient(ellipse at 20% 60%,rgba(201,162,39,.05) 0%,transparent 50%);pointer-events:none}
-        .focus-content .detail-text{position:relative;z-index:1;display:flex;flex-direction:column;gap:1rem}
-        .focus-content .detail-name{font-family:var(--font-display);font-size:clamp(1.8rem,3vw,2.4rem);color:var(--gold);line-height:1.2}
-        .focus-content .detail-tier{display:inline-block;font-size:.8rem;font-weight:700;padding:.2rem 1rem;border-radius:20px;width:fit-content}
-        .focus-content .detail-lore{color:rgba(245,230,200,.78);font-size:1rem;line-height:1.9;border-right:2px solid rgba(201,162,39,.25);padding-right:1rem}
-        .focus-content .detail-abilities-title{font-family:var(--font-display);font-size:1.05rem;color:var(--ember)}
-        .focus-content .ability-list{list-style:none;display:flex;flex-direction:column;gap:.5rem}
-        .focus-content .ability-list li{display:flex;align-items:flex-start;gap:.5rem;color:rgba(245,230,200,.78);font-size:.92rem;line-height:1.6}
-        .focus-content .ability-list li::before{content:'';flex-shrink:0;width:5px;height:5px;margin-top:.5rem;border-radius:50%;background:var(--ember);box-shadow:0 0 6px var(--ember)}
-        .focus-content .detail-image-wrap{position:relative;z-index:1;display:flex;align-items:center;justify-content:center}
-        .focus-content .detail-backlight{position:absolute;width:320px;height:320px;border-radius:50%;background:radial-gradient(ellipse at 50% 50%,rgba(201,162,39,.18) 0%,rgba(232,93,4,.07) 40%,transparent 70%);filter:blur(20px);animation:backlightPulse 3s ease-in-out infinite}
-        @keyframes backlightPulse{0%,100%{transform:scale(1);opacity:.7}50%{transform:scale(1.1);opacity:1}}
-        .focus-content .detail-image-wrap img{position:relative;z-index:1;max-width:100%;max-height:55vh;object-fit:contain;filter:drop-shadow(0 20px 50px rgba(0,0,0,.7));animation:detailImageIn .5s ease-out}
-        @keyframes detailImageIn{from{opacity:0;transform:scale(.88)}to{opacity:1;transform:scale(1)}}
-
-        /* Testimonials */
-        .testimonials-section{background:var(--surface);position:relative}
-        .testimonial-card{background:var(--glass-bg);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--glass-border);border-radius:16px;padding:1.75rem;text-align:center;transition:transform .35s var(--ease-out-back),box-shadow .35s,border-color .35s}
-        .testimonial-card:hover{transform:translateY(-4px);border-color:rgba(201,162,39,.3);box-shadow:0 16px 40px rgba(0,0,0,.4),var(--glow-gold)}
-        .testimonial-stars{color:var(--gold-light);font-size:1.1rem;margin-bottom:.5rem;letter-spacing:2px}
-        .testimonial-text{color:rgba(245,230,200,.8);font-size:.95rem;line-height:1.8;margin-bottom:1rem;font-style:italic}
-        .testimonial-name{font-family:var(--font-display);color:var(--gold);font-size:1.1rem}
-        .testimonials-carousel .splide__pagination{bottom:-2rem}
-        .testimonials-carousel .splide__pagination__page{width:8px;height:8px;background:rgba(245,230,200,.2)}
-        .testimonials-carousel .splide__pagination__page.is-active{background:var(--gold);box-shadow:var(--glow-gold)}
-
         /* Troops — Category tabs + tier galleries */
         .troop-tabs{display:flex;justify-content:center;gap:.6rem;flex-wrap:wrap;margin-bottom:2.5rem}
         .troop-tab{font-family:var(--font-display);font-size:1.05rem;padding:.55rem 1.4rem;border-radius:24px;background:rgba(255,255,255,.04);border:1px solid var(--glass-border);color:var(--text-muted);cursor:pointer;transition:all .3s}
@@ -391,7 +302,6 @@
         /* Responsive */
         @media(max-width:1200px){.war-strip{gap:0}}
         @media(max-width:1024px){.features-overlay-row{grid-template-columns:1fr 1fr;gap:1rem}}
-        @media(max-width:900px){.focus-content{grid-template-columns:1fr;gap:1.5rem;padding:2rem}}
         @media(max-width:768px){
             .nav-links{display:none}.nav-hamburger{display:flex}
             .hero-logo-container{display:none}.hero-logo-top{height:clamp(60px,10vw,90px)}
@@ -406,7 +316,6 @@
             .feature-dramatic p{font-size:.8rem;line-height:1.6}
             .section{padding:3.5rem 1rem}
             .footer-inner{flex-direction:column;text-align:center}
-            .focus-body{gap:.5rem;padding:0 .5rem}.focus-arrow{width:38px;height:38px}.focus-back{margin:0 1rem 1rem}
             .news-detail-card{padding:1.5rem}.news-detail-body{line-height:1.9}
         }
         @media(max-width:480px){
@@ -414,9 +323,6 @@
             .hero-lottie{position:absolute;top:calc(var(--nav-height) + env(safe-area-inset-top,0px) + 1.5rem);left:50%;right:auto;transform:translateX(-50%);width:520px;height:390px;aspect-ratio:auto}
             .hero-overlay{background:linear-gradient(180deg,rgba(13,10,7,.68) 0%,rgba(13,10,7,.22) 32%,transparent 48%,rgba(13,10,7,.5) 82%,rgba(13,10,7,.96) 100%)}
             .hero-content{position:absolute;bottom:0;left:0;right:0;padding:0 10px 1.1rem;gap:.6rem}
-            .mosaic-tile{width:42px;height:42px;border-radius:9px}
-            .mosaic-tile img{border-radius:7px}
-            .mosaic-name{font-size:.5rem;padding:.08rem .1rem}
             .hero-slogan{font-size:2.35rem}
             .hero-installs{font-size:.95rem;padding:.55rem 1rem;border-radius:14px}
             .hero-dl-ring{width:84px;height:84px;bottom:auto;top:.6rem;left:auto;right:.6rem}
@@ -526,15 +432,18 @@
     <section class="heroes-stage" id="heroes">
         <div class="section-header reveal"><div class="section-divider"></div><p class="eyebrow">قهرمانان</p><h2 class="section-heading">افسانه‌ها را فرماندهی کنید</h2><p class="section-subtitle" style="margin-inline:auto">روی هر قهرمان کلیک کنید تا نگاره کاملش را ببینید</p></div>
         <div class="role_con reveal" id="roleCon">
-            <div class="role_list" id="roleList">
-                <div class="role_title hidden_m"><span class="role_title_icon">⚔</span><span>قهرمانان نبرد</span></div>
-            </div>
-            <div class="role_full_pic_con" id="roleFullPicCon">
-                <img class="role_full_pic" id="roleFullPic" src="" alt="قهرمان">
+            <div class="role_stage">
+                <div class="role_stage_box" id="roleStageBox">
+                    <img class="role_altar" src="Heroes-webp/Altar.png" alt="" aria-hidden="true">
+                    <img class="role_hero" id="roleFullPic" alt="">
+                </div>
                 <p class="role_name" id="roleName"></p>
             </div>
+            <div class="role_panel">
+                <p class="role_hint">قهرمانت را انتخاب کن</p>
+                <div class="role_grid" id="roleList"></div>
+            </div>
         </div>
-        <div class="stage-floor"></div>
     </section>
 
     <!-- TROOPS -->
@@ -615,7 +524,7 @@
         <p class="footer-bottom">© ۱۴۰۵ نبرد امپراتوری. تمامی حقوق محفوظ است.</p>
     </footer>
 
-<script defer src="app.js?v=48"></script>
+<script defer src="app.js?v=49"></script>
     <a href="https://funnigames.ir/cdn/coe/apk/iranweb_0911_1206.apk" class="float-dl" id="floatDl" data-dl="float">دانلود رایگان</a>
 </body>
 </html>
