@@ -1,6 +1,6 @@
 # syntax=reg.production.tpsl.ir/docker.io/docker/dockerfile:1
 
-FROM reg.production.tpsl.ir/docker.io/nginx:1.27-alpine
+FROM reg.production.tpsl.ir/docker.io/nginx:1.30.6-alpine
 
 RUN set -eux; \
     ALPINE_VER="$(cut -d. -f1,2 /etc/alpine-release)"; \
