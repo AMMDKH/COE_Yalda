@@ -1,7 +1,7 @@
 stages:
+  - test
   - build
   - deploy
-
 variables:
   DOCKER_TLS_CERTDIR: ""
   DOCKER_IMAGE_WEBSITE: "venedik-website"
@@ -11,6 +11,10 @@ variables:
   ARTIFACT_IMAGE_TAR: "venedik-images.tar"
   GOPROXY: "https://reg.production.tpsl.ir/artifactory/api/go/golang,direct"
 
+include:
+  - template: Security/SAST.gitlab-ci.yml
+  - template: Security/Secret-Detection.gitlab-ci.yml
+  - template: Security/Dependency-Scanning.gitlab-ci.yml
 .branch_rules:
   rules:
     - if: '$CI_COMMIT_BRANCH == "main"'
