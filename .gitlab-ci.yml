@@ -28,6 +28,15 @@ include:
         exit 1
       fi
 
+.load_weblate_dotenv:
+  before_script:
+    - echo "${WEBLATE_DOTENV}" | tr -d '\r' > .env.weblate
+    - |
+      if [ ! -s .env.weblate ]; then
+        echo "ERROR: .env.weblate is empty. Set WEBLATE_DOTENV in GitLab CI/CD variables."
+        exit 1
+      fi
+
 .set_names_by_ref:
   before_script:
     - |
@@ -116,6 +125,7 @@ build:
     paths:
       - venedik-images.tar
       - docker-compose.yml
+      - docker-compose.weblate.yml
       - .env
     expire_in: 1 hour
 
@@ -128,6 +138,7 @@ deploy:
 
   before_script:
     - !reference [ .set_names_by_ref, before_script ]
+    - !reference [ .load_weblate_dotenv, before_script ]
     - eval $(ssh-agent -s)
     - echo "$FUNNI_PRIVATE_KEY" | tr -d '\r' | ssh-add -
     - mkdir -p ~/.ssh
@@ -138,9 +149,11 @@ deploy:
   script:
     - echo "Creating directory on server..."
     - ssh -p "$BARE_METAL_SSH_PORT" "$BARE_METAL_USER@$BARE_METAL_HOST" "mkdir -p ${SERVER_PATH}"
-    - echo "Transferring images, docker-compose.yml and .env..."
+    - echo "Transferring images, compose files and .env..."
     - scp -P "$BARE_METAL_SSH_PORT" "${ARTIFACT_IMAGE_TAR}" "$BARE_METAL_USER@$BARE_METAL_HOST:${SERVER_PATH}/"
-    - scp -P "$BARE_METAL_SSH_PORT" docker-compose.yml .env "$BARE_METAL_USER@$BARE_METAL_HOST:${SERVER_PATH}/"
+    - scp -P "$BARE_METAL_SSH_PORT" docker-compose.yml docker-compose.weblate.yml .env.weblate "$BARE_METAL_USER@$BARE_METAL_HOST:${SERVER_PATH}/"
+    - scp -P "$BARE_METAL_SSH_PORT" .env "$BARE_METAL_USER@$BARE_METAL_HOST:${SERVER_PATH}/"
+    - ssh -p "$BARE_METAL_SSH_PORT" "$BARE_METAL_USER@$BARE_METAL_HOST" "mkdir -p ${SERVER_PATH}/weblate-backups"
     - echo "==> Loading Docker images from tar file..."
     - ssh -p "$BARE_METAL_SSH_PORT" "$BARE_METAL_USER@$BARE_METAL_HOST" "docker load -i ${SERVER_PATH}/${ARTIFACT_IMAGE_TAR}"
     - echo "==> Deploying with Docker Compose..."

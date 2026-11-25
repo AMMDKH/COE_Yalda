@@ -1,3 +1,5 @@
 .env*
 !.env.sample
 !.env.example
+
+weblate-backups/

@@ -1,0 +1,85 @@
+# Temporary ROC Weblate (~1 month). Separate compose project: does not stop with site deploy.
+# Start:  docker compose -f docker-compose.weblate.yml up -d
+# Remove: docker compose -f docker-compose.weblate.yml down -v
+# Env: .env.weblate (GitLab CI writes this from WEBLATE_DOTENV on deploy).
+
+name: weblate
+
+services:
+  cache:
+    image: valkey/valkey:9.2.0
+    volumes:
+      - weblate-redis-data:/data
+    command: [valkey-server, --save, "60", "1", --loglevel, warning]
+    restart: unless-stopped
+    read_only: true
+
+  database:
+    image: postgres:18-alpine
+    volumes:
+      - weblate-postgres-data:/var/lib/postgresql
+    env_file:
+      - .env.weblate
+    restart: unless-stopped
+
+  weblate:
+    image: weblate/weblate
+    depends_on:
+      - cache
+      - database
+    volumes:
+      - weblate-data:/app/data
+      - weblate-cache:/app/cache
+    env_file:
+      - .env.weblate
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /run
+      - /tmp
+    ports:
+      - "127.0.0.1:8080:8080"
+    networks:
+      - default
+      - traefik-net
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=traefik-net"
+      - "traefik.http.routers.weblate.rule=Host(`venedikgames.com`) && PathPrefix(`/localize`)"
+      - "traefik.http.routers.weblate.priority=100"
+      - "traefik.http.routers.weblate.entrypoints=websecure"
+      - "traefik.http.routers.weblate.tls=true"
+      - "traefik.http.routers.weblate.tls.certresolver=letsencrypt-http"
+      - "traefik.http.services.weblate.loadbalancer.server.port=8080"
+      - "traefik.http.middlewares.weblate-auth.basicauth.users=roc:$$apr1$$PY5HpvTY$$0flEnicMMdLgfQl/kzjBS/"
+      - "traefik.http.routers.weblate.middlewares=weblate-auth"
+
+  backup:
+    image: postgres:18-alpine
+    depends_on:
+      - database
+    env_file:
+      - .env.weblate
+    volumes:
+      - ./weblate-backups:/backups
+    restart: unless-stopped
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        set -eu
+        mkdir -p /backups
+        printf '%s\n' \
+          "17 2 * * * PGPASSWORD=$${POSTGRES_PASSWORD} pg_dump -h database -U weblate weblate | gzip > /backups/weblate-$$(date +\\%F).sql.gz && find /backups -name 'weblate-*.sql.gz' -mtime +14 -delete" \
+          > /etc/crontabs/root
+        chmod 600 /etc/crontabs/root
+        exec crond -f -l 2
+
+volumes:
+  weblate-cache: {}
+  weblate-data: {}
+  weblate-postgres-data: {}
+  weblate-redis-data: {}
+
+networks:
+  traefik-net:
+    external: true
