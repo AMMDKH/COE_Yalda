@@ -10,6 +10,7 @@ import (
 	"log"
 	"net/http"
 	"strings"
+	"time"
 
 	"github.com/jackc/pgx/v5/pgxpool"
 
@@ -19,10 +20,12 @@ import (
 
 // server carries the shared dependencies of the API handlers.
 type server struct {
-	pool       *pgxpool.Pool
-	leme       *leme.Client
-	otpLimiter *ipLimiter
-	prices     pricing.PriceList
+	pool        *pgxpool.Pool
+	leme        *leme.Client
+	otpLimiter  *ipLimiter
+	prices      pricing.PriceList
+	windowStart time.Time
+	windowEnd   time.Time
 }
 
 // newServer builds the handler dependencies. lemeBaseURL names the leme
@@ -35,11 +38,14 @@ func newServer(pool *pgxpool.Pool, lemeBaseURL string) *server {
 		// webhook event answer 400 until the file is fixed.
 		log.Printf("api: load price list: %v", err)
 	}
+	windowStart, windowEnd := yaldaWindow()
 	return &server{
-		pool:       pool,
-		leme:       leme.NewClient(lemeBaseURL),
-		otpLimiter: newIPLimiter(),
-		prices:     prices,
+		pool:        pool,
+		leme:        leme.NewClient(lemeBaseURL),
+		otpLimiter:  newIPLimiter(),
+		prices:      prices,
+		windowStart: windowStart,
+		windowEnd:   windowEnd,
 	}
 }
 
@@ -63,6 +69,7 @@ func (s *server) routes() http.Handler {
 	mux.HandleFunc("POST /api/forum/threads/{id}/comments", s.requireUser(s.handleCreateForumComment))
 	mux.HandleFunc("POST /api/webhooks/payment", s.handlePaymentWebhook)
 	mux.HandleFunc("POST /api/webhooks/payment/batch", s.handlePaymentBatch)
+	mux.HandleFunc("GET /api/yalda/purchases", s.requireUser(s.handleYaldaPurchases))
 	s.registerAuthRoutes(mux)
 	s.registerAdminRoutes(mux)
 	return mux
