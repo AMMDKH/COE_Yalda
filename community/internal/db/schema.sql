@@ -63,3 +63,20 @@ CREATE TABLE IF NOT EXISTS otp_codes (
     created_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 CREATE INDEX IF NOT EXISTS idx_otp_codes_email ON otp_codes(email);
+
+CREATE TABLE IF NOT EXISTS payment_events (
+    id BIGSERIAL PRIMARY KEY,
+    purchase_token TEXT NOT NULL UNIQUE,
+    game_uid TEXT NOT NULL,
+    email TEXT NOT NULL DEFAULT '',
+    amount BIGINT NOT NULL,
+    item_id TEXT NOT NULL,
+    server_id INT NOT NULL DEFAULT 0,
+    paid_at TIMESTAMPTZ NOT NULL,
+    test BOOLEAN NOT NULL DEFAULT false,
+    flagged BOOLEAN NOT NULL DEFAULT false,
+    raw JSONB NOT NULL,
+    received_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS idx_payment_events_uid_paid ON payment_events(game_uid, paid_at);
+CREATE INDEX IF NOT EXISTS idx_payment_events_paid ON payment_events(paid_at);
