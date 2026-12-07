@@ -26,6 +26,10 @@ import (
 const (
 	// webhookBodyLimit caps a single webhook request body at 1 MB.
 	webhookBodyLimit = 1 << 20
+	// batchBodyLimit caps a batch webhook request body at 2 MB.
+	batchBodyLimit = 2 << 20
+	// batchEventsLimit caps the number of events per batch request.
+	batchEventsLimit = 1000
 	// sentAtSkew is how far the sender's clock may drift from ours.
 	sentAtSkew = 5 * time.Minute
 )
@@ -89,7 +93,7 @@ func (s *server) handlePaymentWebhook(w http.ResponseWriter, r *http.Request) {
 		writeJSON(w, http.StatusServiceUnavailable, map[string]string{"error": "database unavailable"})
 		return
 	}
-	body, err := readWebhookBody(w, r)
+	body, err := readWebhookBody(w, r, webhookBodyLimit)
 	if err != nil {
 		writeJSON(w, http.StatusRequestEntityTooLarge, map[string]string{"error": "body too large"})
 		return
@@ -121,19 +125,83 @@ func (s *server) handlePaymentWebhook(w http.ResponseWriter, r *http.Request) {
 	writeJSON(w, http.StatusOK, map[string]string{"status": status})
 }
 
-// readWebhookBody reads the raw request body, enforcing the 1 MB cap.
-func readWebhookBody(w http.ResponseWriter, r *http.Request) ([]byte, error) {
-	body, err := io.ReadAll(http.MaxBytesReader(w, r.Body, webhookBodyLimit+1))
+// readWebhookBody reads the raw request body, enforcing the given byte cap.
+func readWebhookBody(w http.ResponseWriter, r *http.Request, limit int64) ([]byte, error) {
+	body, err := io.ReadAll(http.MaxBytesReader(w, r.Body, limit+1))
 	if err != nil {
 		return nil, err
 	}
-	if len(body) > webhookBodyLimit {
+	if int64(len(body)) > limit {
 		return nil, errBodyTooLarge
 	}
 	return body, nil
 }
 
 var errBodyTooLarge = errors.New("webhook: body too large")
+
+// handlePaymentBatch serves POST /api/webhooks/payment/batch: one signed
+// request carrying up to 1000 events. Auth failures short-circuit the whole
+// batch; per-event problems are collected and reported without blocking the
+// rest. The response is always 200 with the outcome counts.
+func (s *server) handlePaymentBatch(w http.ResponseWriter, r *http.Request) {
+	if s.pool == nil {
+		writeJSON(w, http.StatusServiceUnavailable, map[string]string{"error": "database unavailable"})
+		return
+	}
+	body, err := readWebhookBody(w, r, batchBodyLimit)
+	if err != nil {
+		writeJSON(w, http.StatusBadRequest, map[string]string{"error": "body too large"})
+		return
+	}
+	if authErr := checkWebhookAuth(r, body); authErr != nil {
+		writeJSON(w, authErr.status, map[string]string{"error": authErr.msg})
+		return
+	}
+	var req struct {
+		Events []json.RawMessage `json:"events"`
+	}
+	if err := json.Unmarshal(body, &req); err != nil {
+		writeJSON(w, http.StatusBadRequest, map[string]string{"error": "invalid JSON"})
+		return
+	}
+	if len(req.Events) > batchEventsLimit {
+		writeJSON(w, http.StatusBadRequest, map[string]string{"error": "too many events (max 1000)"})
+		return
+	}
+
+	type batchErr struct {
+		PurchaseToken string `json:"purchaseToken"`
+		Error         string `json:"error"`
+	}
+	resp := struct {
+		Stored     int        `json:"stored"`
+		Duplicates int        `json:"duplicates"`
+		Errors     []batchErr `json:"errors"`
+	}{Errors: []batchErr{}}
+
+	for _, rawEvent := range req.Events {
+		var we webhookEvent
+		if err := json.Unmarshal(rawEvent, &we); err != nil {
+			resp.Errors = append(resp.Errors, batchErr{"", "invalid JSON"})
+			continue
+		}
+		if msg := we.validate(); msg != "" {
+			resp.Errors = append(resp.Errors, batchErr{we.PurchaseToken, msg})
+			continue
+		}
+		status, ingestErr := s.ingestEvent(r.Context(), &we, rawEvent)
+		if ingestErr != nil {
+			resp.Errors = append(resp.Errors, batchErr{we.PurchaseToken, ingestErr.Error()})
+			continue
+		}
+		if status == "stored" {
+			resp.Stored++
+		} else {
+			resp.Duplicates++
+		}
+	}
+	writeJSON(w, http.StatusOK, resp)
+}
 
 // checkWebhookAuth verifies the signature and timestamp headers against the
 // raw body. Failures carry their own status: 503 when the secret is not

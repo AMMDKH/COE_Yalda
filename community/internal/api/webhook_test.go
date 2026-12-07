@@ -6,6 +6,7 @@ import (
 	"crypto/hmac"
 	"crypto/sha256"
 	"encoding/hex"
+	"encoding/json"
 	"fmt"
 	"net/http"
 	"net/http/httptest"
@@ -33,7 +34,12 @@ func signBody(secret string, body []byte) string {
 // signedReq builds a validly signed webhook POST with a fresh timestamp.
 func signedReq(t *testing.T, secret string, body []byte) *http.Request {
 	t.Helper()
-	req := httptest.NewRequest(http.MethodPost, "/api/webhooks/payment", bytes.NewReader(body))
+	return signedReqTo(t, secret, "/api/webhooks/payment", body)
+}
+
+func signedReqTo(t *testing.T, secret, path string, body []byte) *http.Request {
+	t.Helper()
+	req := httptest.NewRequest(http.MethodPost, path, bytes.NewReader(body))
 	req.Header.Set("X-Signature", signBody(secret, body))
 	req.Header.Set("X-Sent-At", time.Now().UTC().Format(time.RFC3339))
 	return req
@@ -236,5 +242,90 @@ func TestPaymentWebhookDuplicateWithDifferentData(t *testing.T) {
 	}
 	if got.GameUID != "uid-A" || got.Amount != 35000 {
 		t.Errorf("stored row changed by duplicate: uid=%s amount=%d, want uid-A/35000", got.GameUID, got.Amount)
+	}
+}
+
+func TestPaymentBatchMixed(t *testing.T) {
+	s := newTestServer(t)
+	token := uniqueToken(t)
+	cleanupToken(t, s, token)
+	paidAt := time.Now().UTC().Format(time.RFC3339)
+
+	payload, err := json.Marshal(map[string]any{"events": []map[string]any{
+		{"purchaseToken": token, "uid": "38818255", "itemId": "com.leme.coe.rechargegold.01", "paidAt": paidAt},
+		{"purchaseToken": token, "uid": "38818255", "itemId": "com.leme.coe.rechargegold.01", "paidAt": paidAt},
+		{"purchaseToken": "batch-unknown", "uid": "38818255", "itemId": "com.leme.coe.unknown.item", "paidAt": paidAt},
+		{"purchaseToken": "batch-no-uid", "itemId": "com.leme.coe.rechargegold.01", "paidAt": paidAt},
+	}})
+	if err != nil {
+		t.Fatalf("marshal batch: %v", err)
+	}
+
+	rec := httptest.NewRecorder()
+	s.routes().ServeHTTP(rec, signedReqTo(t, "test-secret", "/api/webhooks/payment/batch", payload))
+	if rec.Code != http.StatusOK {
+		t.Fatalf("status=%d body=%s, want 200", rec.Code, rec.Body.String())
+	}
+
+	var resp struct {
+		Stored     int `json:"stored"`
+		Duplicates int `json:"duplicates"`
+		Errors     []struct {
+			PurchaseToken string `json:"purchaseToken"`
+			Error         string `json:"error"`
+		} `json:"errors"`
+	}
+	if err := json.Unmarshal(rec.Body.Bytes(), &resp); err != nil {
+		t.Fatalf("decode batch body %q: %v", rec.Body.String(), err)
+	}
+	if resp.Stored != 1 || resp.Duplicates != 1 {
+		t.Errorf("stored=%d duplicates=%d, want 1/1", resp.Stored, resp.Duplicates)
+	}
+	if len(resp.Errors) != 2 {
+		t.Fatalf("errors=%+v, want 2 entries", resp.Errors)
+	}
+	byToken := map[string]string{}
+	for _, e := range resp.Errors {
+		byToken[e.PurchaseToken] = e.Error
+	}
+	if !strings.Contains(byToken["batch-unknown"], "unknown itemId") {
+		t.Errorf("unknown-item error = %q, want the unknown-itemId message", byToken["batch-unknown"])
+	}
+	if byToken["batch-no-uid"] != "invalid uid" {
+		t.Errorf("missing-uid error = %q, want \"invalid uid\"", byToken["batch-no-uid"])
+	}
+
+	// The one stored event must actually be in the db.
+	got, err := db.GetPaymentEventByToken(context.Background(), s.pool, token)
+	if err != nil {
+		t.Fatalf("GetPaymentEventByToken: %v", err)
+	}
+	if got.Amount != 35000 {
+		t.Errorf("stored amount = %d, want 35000", got.Amount)
+	}
+}
+
+func TestPaymentBatchTooLarge(t *testing.T) {
+	s := newTestServer(t)
+	paidAt := time.Now().UTC().Format(time.RFC3339)
+
+	events := make([]map[string]any, 1001)
+	for i := range events {
+		events[i] = map[string]any{
+			"purchaseToken": fmt.Sprintf("too-many-%d", i),
+			"uid":           "38818255",
+			"itemId":        "com.leme.coe.rechargegold.01",
+			"paidAt":        paidAt,
+		}
+	}
+	payload, err := json.Marshal(map[string]any{"events": events})
+	if err != nil {
+		t.Fatalf("marshal batch: %v", err)
+	}
+
+	rec := httptest.NewRecorder()
+	s.routes().ServeHTTP(rec, signedReqTo(t, "test-secret", "/api/webhooks/payment/batch", payload))
+	if rec.Code != http.StatusBadRequest {
+		t.Errorf("1001 events: status=%d body=%s, want 400", rec.Code, rec.Body.String())
 	}
 }

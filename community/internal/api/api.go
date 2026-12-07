@@ -62,6 +62,7 @@ func (s *server) routes() http.Handler {
 	mux.HandleFunc("POST /api/forum/threads", s.requireUser(s.handleCreateForumThread))
 	mux.HandleFunc("POST /api/forum/threads/{id}/comments", s.requireUser(s.handleCreateForumComment))
 	mux.HandleFunc("POST /api/webhooks/payment", s.handlePaymentWebhook)
+	mux.HandleFunc("POST /api/webhooks/payment/batch", s.handlePaymentBatch)
 	s.registerAuthRoutes(mux)
 	s.registerAdminRoutes(mux)
 	return mux
