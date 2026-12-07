@@ -14,6 +14,7 @@ import (
 	"github.com/jackc/pgx/v5/pgxpool"
 
 	"nabard-community/internal/leme"
+	"nabard-community/internal/pricing"
 )
 
 // server carries the shared dependencies of the API handlers.
@@ -21,15 +22,24 @@ type server struct {
 	pool       *pgxpool.Pool
 	leme       *leme.Client
 	otpLimiter *ipLimiter
+	prices     pricing.PriceList
 }
 
 // newServer builds the handler dependencies. lemeBaseURL names the leme
 // login-service gateway (empty = production); tests pass a mock server URL.
 func newServer(pool *pgxpool.Pool, lemeBaseURL string) *server {
+	prices, err := pricing.NewPriceList()
+	if err != nil {
+		// A malformed embedded price list is a build bug, not a reason to
+		// refuse startup: keep the empty list, which makes every itemId-only
+		// webhook event answer 400 until the file is fixed.
+		log.Printf("api: load price list: %v", err)
+	}
 	return &server{
 		pool:       pool,
 		leme:       leme.NewClient(lemeBaseURL),
 		otpLimiter: newIPLimiter(),
+		prices:     prices,
 	}
 }
 
@@ -51,6 +61,7 @@ func (s *server) routes() http.Handler {
 	mux.HandleFunc("GET /api/forum/threads/{id}", s.handleGetForumThread)
 	mux.HandleFunc("POST /api/forum/threads", s.requireUser(s.handleCreateForumThread))
 	mux.HandleFunc("POST /api/forum/threads/{id}/comments", s.requireUser(s.handleCreateForumComment))
+	mux.HandleFunc("POST /api/webhooks/payment", s.handlePaymentWebhook)
 	s.registerAuthRoutes(mux)
 	s.registerAdminRoutes(mux)
 	return mux
