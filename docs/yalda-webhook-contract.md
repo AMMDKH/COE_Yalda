@@ -127,7 +127,7 @@ Same `X-Signature` and `X-Sent-At` headers, same event objects.
 - Cap: **1,000 events per call**, body **2 MB** max.
 - Each event is validated and stored independently; one bad event never
   blocks the rest.
-- Response is always `200`:
+- Success is always `200`:
 
 ```json
 {
@@ -142,6 +142,9 @@ Same `X-Signature` and `X-Sent-At` headers, same event objects.
 - `stored` = newly inserted, `duplicates` = already known (stop retrying
   those), `errors` = per-event failures with the reason — keep those in the
   queue and retry later.
+- Whole-request failures answer **400** (fix and retry): more than 1,000
+  events in one call (chunk the batch), body over 2 MB, a body without the
+  `events` key, or malformed JSON.
 - `401`/`403` still short-circuit the whole batch (that is a config problem
   on your side, not a per-event problem).
 

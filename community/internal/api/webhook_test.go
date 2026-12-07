@@ -8,6 +8,7 @@ import (
 	"encoding/hex"
 	"encoding/json"
 	"fmt"
+	"log"
 	"net/http"
 	"net/http/httptest"
 	"strings"
@@ -230,10 +231,25 @@ func TestPaymentWebhookDuplicateWithDifferentData(t *testing.T) {
 
 	second := []byte(fmt.Sprintf(`{"purchaseToken":%q,"uid":"uid-B","amount":99999,"itemId":"com.leme.coe.rechargegold.01","paidAt":%q}`,
 		token, paidAt))
+
+	// Capture the log from here on: the conflicting payloads must be loudly
+	// recorded (reconciliation evidence), not silently dropped.
+	var logBuf bytes.Buffer
+	prevOut := log.Writer()
+	log.SetOutput(&logBuf)
+	defer log.SetOutput(prevOut)
+
 	rec = httptest.NewRecorder()
 	s.routes().ServeHTTP(rec, signedReq(t, "test-secret", second))
 	if rec.Code != http.StatusOK || !strings.Contains(rec.Body.String(), `"duplicate"`) {
 		t.Fatalf("resend: status=%d body=%s, want 200 duplicate", rec.Code, rec.Body.String())
+	}
+
+	logLine := logBuf.String()
+	for _, want := range []string{"uid=uid-A", "amount=35000", "uid=uid-B", "amount=99999"} {
+		if !strings.Contains(logLine, want) {
+			t.Errorf("mismatch log %q missing %q", logLine, want)
+		}
 	}
 
 	got, err := db.GetPaymentEventByToken(context.Background(), s.pool, token)
@@ -327,5 +343,25 @@ func TestPaymentBatchTooLarge(t *testing.T) {
 	s.routes().ServeHTTP(rec, signedReqTo(t, "test-secret", "/api/webhooks/payment/batch", payload))
 	if rec.Code != http.StatusBadRequest {
 		t.Errorf("1001 events: status=%d body=%s, want 400", rec.Code, rec.Body.String())
+	}
+}
+
+func TestPaymentBatchMissingEvents(t *testing.T) {
+	s := newTestServer(t)
+
+	// A signed body without the events key must be rejected, never answered
+	// with a silent 200 the sender could misread as "acknowledged".
+	payload := []byte(`{}`)
+	rec := httptest.NewRecorder()
+	s.routes().ServeHTTP(rec, signedReqTo(t, "test-secret", "/api/webhooks/payment/batch", payload))
+	if rec.Code != http.StatusBadRequest {
+		t.Errorf("empty body: status=%d body=%s, want 400", rec.Code, rec.Body.String())
+	}
+
+	payload = []byte(`{"event": []}`)
+	rec = httptest.NewRecorder()
+	s.routes().ServeHTTP(rec, signedReqTo(t, "test-secret", "/api/webhooks/payment/batch", payload))
+	if rec.Code != http.StatusBadRequest {
+		t.Errorf("misspelled key: status=%d body=%s, want 400", rec.Code, rec.Body.String())
 	}
 }

@@ -38,8 +38,8 @@ const (
 type webhookEvent struct {
 	PurchaseToken string   `json:"purchaseToken"`
 	UID           string   `json:"uid"`
-	Email         string   `json:"email"`   // optional, <= 254
-	Amount        *int64   `json:"amount"`  // Toman, optional
+	Email         string   `json:"email"`     // optional, <= 254
+	Amount        *int64   `json:"amount"`    // Toman, optional
 	AmountUSD     *float64 `json:"amountUsd"` // optional
 	ItemID        string   `json:"itemId"`
 	ServerID      *int     `json:"serverId"` // optional
@@ -158,13 +158,20 @@ func (s *server) handlePaymentBatch(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	var req struct {
-		Events []json.RawMessage `json:"events"`
+		Events *[]json.RawMessage `json:"events"`
 	}
 	if err := json.Unmarshal(body, &req); err != nil {
 		writeJSON(w, http.StatusBadRequest, map[string]string{"error": "invalid JSON"})
 		return
 	}
-	if len(req.Events) > batchEventsLimit {
+	if req.Events == nil {
+		// A body without the events key (missing or misspelled) is a client
+		// bug: a silent 200 here would let the sender mark its delivery log
+		// as acknowledged and drop the events it meant to send.
+		writeJSON(w, http.StatusBadRequest, map[string]string{"error": "missing events"})
+		return
+	}
+	if len(*req.Events) > batchEventsLimit {
 		writeJSON(w, http.StatusBadRequest, map[string]string{"error": "too many events (max 1000)"})
 		return
 	}
@@ -179,7 +186,7 @@ func (s *server) handlePaymentBatch(w http.ResponseWriter, r *http.Request) {
 		Errors     []batchErr `json:"errors"`
 	}{Errors: []batchErr{}}
 
-	for _, rawEvent := range req.Events {
+	for _, rawEvent := range *req.Events {
 		var we webhookEvent
 		if err := json.Unmarshal(rawEvent, &we); err != nil {
 			resp.Errors = append(resp.Errors, batchErr{"", "invalid JSON"})

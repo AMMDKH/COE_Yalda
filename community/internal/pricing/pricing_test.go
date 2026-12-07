@@ -45,12 +45,12 @@ func TestResolveRules(t *testing.T) {
 	}
 
 	cases := []struct {
-		name       string
-		item       string
-		amount     *int64
-		wantToman  int64
-		wantFlag   bool
-		wantErr    error
+		name      string
+		item      string
+		amount    *int64
+		wantToman int64
+		wantFlag  bool
+		wantErr   error
 	}{
 		{
 			name:      "amount matches known item",
