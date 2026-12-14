@@ -19,6 +19,8 @@ import (
 	"strconv"
 	"time"
 
+	"github.com/jackc/pgx/v5"
+
 	"nabard-community/internal/db"
 	"nabard-community/internal/pricing"
 )
@@ -309,6 +311,7 @@ func (s *server) ingestEvent(ctx context.Context, we *webhookEvent, raw json.Raw
 		return "", ingestErrorf(http.StatusInternalServerError, "failed to store event")
 	}
 	if stored {
+		s.creditFire(ctx, ev)
 		return "stored", nil
 	}
 
@@ -321,4 +324,46 @@ func (s *server) ingestEvent(ctx context.Context, we *webhookEvent, raw json.Raw
 			we.PurchaseToken, prev.GameUID, prev.Amount, prev.ItemID, we.UID, toman, we.ItemID)
 	}
 	return "duplicate", nil
+}
+
+// creditFire adds a freshly stored event to the user's Yalda fire. The
+// event's own transaction already contains it, so when the fire row does
+// not exist yet the replay backfill inside WithFireTx includes it — the
+// created flag skips the double add. Eligibility is by the event timestamp
+// alone (yalda_fire_logic.md §4.3): a payment made Dec 21 23:50 and
+// delivered Dec 22 02:00 still counts. An event that arrives one or more
+// midnights after its purchase time is recomputed exactly — the midnight
+// drops it missed are applied, never skipped. A fire-credit failure is
+// logged, never surfaced: the event is stored either way and is recoverable
+// from the purchase log.
+func (s *server) creditFire(ctx context.Context, ev *db.PaymentEvent) {
+	if ev.Test || ev.PaidAt.Before(s.windowStart) || !ev.PaidAt.Before(s.windowEnd) {
+		return
+	}
+	now := s.now()
+	_, err := db.WithFireTx(ctx, s.pool, ev.GameUID, s.windowStart, s.windowEnd, now,
+		func(tx pgx.Tx, f *db.FireRow, created bool) (bool, error) {
+			if created {
+				return false, nil // replay already counted this event
+			}
+			if db.IranDate(ev.PaidAt).Before(db.IranDate(now)) {
+				// Late across one or more midnights: rebuild exactly.
+				fire, err := db.ReplayFire(ctx, tx, ev.GameUID, s.windowStart, s.windowEnd, now)
+				if err != nil {
+					return false, err
+				}
+				f.Fire = fire
+				return true, nil
+			}
+			f.Fire += ev.Amount
+			return true, nil
+		})
+	if err != nil {
+		log.Printf("webhook: fire credit failed for uid=%s token=%s: %v", ev.GameUID, ev.PurchaseToken, err)
+	}
+
+	// Referral: if this buyer was invited, reward the inviter. Same
+	// eligibility guards as the fire credit; failures are logged only and
+	// the binding stays pending for the lazy retry.
+	s.creditReferrer(ctx, ev.GameUID)
 }

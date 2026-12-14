@@ -11,6 +11,7 @@ import (
 	"errors"
 	"fmt"
 	"math"
+	"slices"
 )
 
 //go:embed product_prices.json
@@ -40,6 +41,23 @@ func NewPriceList() (PriceList, error) {
 func (p PriceList) Price(itemID string) (int64, bool) {
 	v, ok := p.prices[itemID]
 	return v, ok
+}
+
+// SortedPrices returns the unique Toman prices in the list, ascending. The
+// Yalda page uses it for the near-miss trap: it must suggest the smallest
+// purchasable pack whose price reaches the remaining amount.
+func (p PriceList) SortedPrices() []int64 {
+	seen := make(map[int64]bool, len(p.prices))
+	out := make([]int64, 0, len(p.prices))
+	for _, v := range p.prices {
+		if v <= 0 || seen[v] {
+			continue
+		}
+		seen[v] = true
+		out = append(out, v)
+	}
+	slices.Sort(out)
+	return out
 }
 
 // Resolve turns an incoming event's itemId and optional developer amount into

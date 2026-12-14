@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مقایسه ۳ گزینه — Reward Track</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+<style>
+/* ── Tokens (same as index.html) ── */
+:root{
+  --bg-0:hsl(22,22%,4%); --bg-1:hsl(22,20%,7%); --bg-2:hsl(22,18%,11%); --bg-3:hsl(22,16%,15%);
+  --border:hsl(25,22%,18%); --border-fire:hsl(28,55%,28%);
+  --fire-1:hsl(28,92%,54%); --fire-2:hsl(13,95%,49%); --fire-3:hsl(44,96%,65%);
+  --fire-glow:hsla(28,90%,54%,.18);
+  --txt-0:hsl(35,55%,91%); --txt-1:hsl(35,35%,68%); --txt-2:hsl(35,20%,45%);
+  --green:hsl(148,55%,40%); --green-bg:hsla(148,55%,40%,.12);
+  --gold:hsl(44,96%,58%); --gold-bg:hsla(44,96%,58%,.10);
+  --r-s:6px; --r-m:10px; --r-l:16px; --r-xl:22px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Vazirmatn',system-ui,sans-serif;background:var(--bg-0);color:var(--txt-0);min-height:100vh;line-height:1.6;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+button{font-family:inherit}
+
+.wrap{max-width:920px;margin:0 auto;padding:28px 16px 90px}
+.page-title{font-size:1.5rem;font-weight:900;margin-bottom:2px}
+.page-sub{font-size:.82rem;color:var(--txt-1);margin-bottom:30px}
+
+.option{margin-bottom:52px}
+.option__head{display:flex;align-items:baseline;gap:12px;margin-bottom:4px}
+.option__num{font-size:.72rem;font-weight:900;color:var(--fire-3);background:var(--fire-glow);border:1px solid var(--border-fire);padding:2px 10px;border-radius:999px}
+.option__name{font-size:1.05rem;font-weight:700}
+.option__why{font-size:.76rem;color:var(--txt-1);margin-bottom:18px;max-width:560px}
+
+.option__stage{
+  width:min(400px,100%);margin:0 auto;
+  background:radial-gradient(ellipse at 50% 20%,hsl(22,22%,9%),hsl(22,22%,4%));
+  border:1px solid var(--border);border-radius:var(--r-xl);
+  overflow:hidden;
+}
+
+/* shared rarity accents */
+.bronze{--rc:#cd8b4e; --rc-glow:rgba(205,139,78,.45); --rc-dim:rgba(205,139,78,.16)}
+.silver{--rc:#c7ced6; --rc-glow:rgba(199,206,214,.4); --rc-dim:rgba(199,206,214,.15)}
+.gold{--rc:#ffd76a; --rc-glow:rgba(255,215,106,.5); --rc-dim:rgba(255,215,106,.18)}
+.diamond{--rc:#bcd9ff; --rc-glow:rgba(180,210,255,.55); --rc-dim:rgba(180,210,255,.2)}
+
+/* ── microcopy demo ── */
+.micro{margin:14px 18px 16px;text-align:center}
+.micro .remaining{font-size:.84rem;color:var(--fire-3);font-weight:700;font-variant-numeric:tabular-nums}
+.micro .to{font-size:.72rem;color:var(--txt-2);margin-top:2px}
+
+/* ═══════════════════════════════════════════
+   OPTION A — Spiral / diagonal S reward track
+   ═══════════════════════════════════════════ */
+.optA-stage{position:relative;height:560px}
+.optA-stage svg{position:absolute;inset:0;width:100%;height:100%}
+.optA-track{fill:none;stroke:var(--bg-3);stroke-width:14;stroke-linecap:round}
+.optA-fill{
+  fill:none;stroke:url(#fireGradA);stroke-width:14;stroke-linecap:round;
+  stroke-dasharray:250 2000;filter:drop-shadow(0 0 6px var(--fire-glow));
+}
+.optA-ember{fill:var(--fire-3);filter:drop-shadow(0 0 5px var(--fire-1));animation:ember 2s ease-in-out infinite}
+@keyframes ember{0%,100%{opacity:.9;transform:scale(1)}50%{opacity:.35;transform:scale(.7)}}
+
+.optA-node{
+  position:absolute;transform:translate(-50%,-50%);
+  width:84px;display:flex;flex-direction:column;align-items:center;gap:2px;
+  padding:8px 6px;border-radius:var(--r-m);
+  background:linear-gradient(160deg,hsl(22,20%,12%),hsl(22,22%,7%));
+  border:1px solid var(--border);
+  box-shadow:0 10px 24px -10px rgba(0,0,0,.9);
+}
+.optA-node img{width:38px;height:38px;object-fit:contain}
+.optA-node .pct{font-size:.82rem;font-weight:900;color:var(--rc)}
+.optA-node .thr{font-size:.6rem;color:var(--txt-2);font-variant-numeric:tabular-nums}
+.optA-node.is-locked{filter:grayscale(.85);opacity:.5}
+.optA-node.is-locked img{opacity:.55}
+.optA-node.is-current{
+  width:98px;padding:10px 6px;
+  border-color:var(--rc);box-shadow:0 0 0 4px var(--rc-dim),0 14px 30px -10px rgba(0,0,0,.9),0 0 22px -4px var(--rc-glow);
+  animation:breathe 2.5s ease-in-out infinite;
+}
+.optA-node.is-current img{width:46px;height:46px}
+@keyframes breathe{0%,100%{box-shadow:0 0 0 4px var(--rc-dim),0 0 22px -4px var(--rc-glow)}50%{box-shadow:0 0 0 8px var(--rc-dim),0 0 34px -2px var(--rc-glow)}}
+.optA-node.is-claimed{border-color:var(--green);opacity:.62}
+.optA-node .tick{position:absolute;top:-7px;left:-7px;width:20px;height:20px;border-radius:999px;background:var(--green);color:#04221a;font-size:.72rem;font-weight:900;display:flex;align-items:center;justify-content:center}
+
+.optA-goblet{position:absolute;transform:translate(-50%,-50%);text-align:center}
+.optA-goblet img{width:56px;height:56px;object-fit:contain;filter:drop-shadow(0 0 14px rgba(255,180,80,.25))}
+.optA-goblet .lbl{font-size:.6rem;color:var(--txt-2);margin-top:2px}
+
+/* ═══════════════════════════════════════════
+   OPTION B — Vertical ladder
+   ═══════════════════════════════════════════ */
+.optB-stage{padding:22px 16px 24px;display:flex;flex-direction:column;align-items:center}
+.optB-goblet{text-align:center;margin-bottom:2px}
+.optB-goblet img{width:58px;height:58px;object-fit:contain;filter:drop-shadow(0 0 16px rgba(255,180,80,.3))}
+.optB-goblet .lbl{font-size:.62rem;color:var(--txt-1);margin-top:2px}
+
+.optB-list{width:100%;display:flex;flex-direction:column;align-items:center}
+.optB-card{
+  width:100%;display:flex;align-items:center;gap:14px;
+  padding:12px 16px;border-radius:var(--r-l);
+  background:linear-gradient(160deg,hsl(22,20%,12%),hsl(22,22%,7%));
+  border:1px solid var(--border);
+  box-shadow:0 10px 24px -12px rgba(0,0,0,.9);
+}
+.optB-card img{object-fit:contain;flex-shrink:0}
+.optB-card .body{flex:1;min-width:0}
+.optB-card .lvl{font-size:.66rem;color:var(--txt-2)}
+.optB-card .pct{font-size:1.15rem;font-weight:900;color:var(--rc)}
+.optB-card .thr{font-size:.72rem;color:var(--txt-1);font-variant-numeric:tabular-nums}
+.optB-card .state{flex-shrink:0;font-size:.66rem;font-weight:700;padding:3px 10px;border-radius:999px}
+
+.optB-card.is-locked{filter:grayscale(.85);opacity:.5}
+.optB-card.is-locked .state{background:rgba(255,255,255,.06);color:var(--txt-2);border:1px solid rgba(255,255,255,.1)}
+.optB-card.is-current{
+  border-color:var(--rc);box-shadow:0 0 0 4px var(--rc-dim),0 14px 30px -10px rgba(0,0,0,.9),0 0 24px -4px var(--rc-glow);
+  animation:breathe 2.5s ease-in-out infinite;
+}
+.optB-card.is-current .state{background:var(--rc-dim);color:var(--rc);border:1px solid var(--rc)}
+.optB-card.is-claimed{opacity:.62}
+.optB-card.is-claimed .state{background:var(--green-bg);color:var(--green);border:1px solid hsla(148,55%,40%,.4)}
+
+.optB-rail{width:4px;height:22px;border-radius:999px;background:var(--bg-3);position:relative}
+.optB-rail.fill{background:linear-gradient(to top,var(--fire-2),var(--fire-3));box-shadow:0 0 8px var(--fire-glow)}
+
+/* sword sizes grow per level */
+.optB-card.l1 img{width:40px;height:40px}
+.optB-card.l2 img{width:48px;height:48px;filter:drop-shadow(0 0 6px var(--rc-glow))}
+.optB-card.l3 img{width:56px;height:56px}
+.optB-card.l4 img{width:64px;height:64px}
+
+/* ═══════════════════════════════════════════
+   OPTION C — Horizontal with prize cards
+   ═══════════════════════════════════════════ */
+.optC-stage{padding:26px 14px 20px}
+.optC-bar{position:relative;height:12px;border-radius:999px;background:var(--bg-3);border:1px solid var(--border);overflow:hidden;margin:0 40px}
+.optC-fill{position:absolute;inset-block:0;right:0;width:19%;border-radius:999px;background:linear-gradient(to left,var(--fire-3),var(--fire-1),var(--fire-2));box-shadow:0 0 12px var(--fire-glow)}
+.optC-nodes{position:relative;display:flex;justify-content:space-between;margin:-50px 24px 0}
+.optC-node{width:72px;display:flex;flex-direction:column;align-items:center;gap:6px}
+.optC-node .card{
+  width:100%;padding:8px 6px;border-radius:var(--r-m);text-align:center;
+  background:linear-gradient(160deg,hsl(22,20%,12%),hsl(22,22%,7%));
+  border:1px solid var(--border);box-shadow:0 8px 20px -10px rgba(0,0,0,.9);
+}
+.optC-node img{width:32px;height:32px;object-fit:contain;margin:0 auto}
+.optC-node .pct{font-size:.78rem;font-weight:900;color:var(--rc)}
+.optC-node .thr{font-size:.58rem;color:var(--txt-2);font-variant-numeric:tabular-nums}
+.optC-node.is-locked{filter:grayscale(.85);opacity:.5}
+.optC-node.is-current .card{border-color:var(--rc);box-shadow:0 0 0 4px var(--rc-dim),0 0 22px -4px var(--rc-glow);animation:breathe 2.5s ease-in-out infinite}
+.optC-node.is-current img{filter:drop-shadow(0 0 8px var(--rc-glow))}
+.optC-node.is-claimed{opacity:.6}
+.optC-node.is-claimed .card{border-color:var(--green)}
+
+@media(prefers-reduced-motion:reduce){.optA-node.is-current,.optB-card.is-current,.optC-node.is-current{animation:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="page-title">مقایسهٔ ۳ گزینه — Reward Track</div>
+  <div class="page-sub">همه با همان دارایی‌ها (Sword_1..4 + آتشدان) و همان توکن‌های رنگی. حالت نمایش: سطح ۱ دریافت‌شده، سطح ۲ در دسترس، سطح ۳ و ۴ قفل.</div>
+
+  <!-- ══════════ OPTION A ══════════ -->
+  <div class="option">
+    <div class="option__head"><span class="option__num">گزینه ۱</span><span class="option__name">مسیر مارپیچ / اریب (S)</span></div>
+    <div class="option__why">از پایین‌راست به بالا‌چپ (RTL)؛ هر گره یک کادر جایزه است نه دایره؛ مسیر طلایی با ایمبرهای متحرک پر می‌شود؛ آتشدان بالای مسیر مقصد نهایی.</div>
+
+    <div class="option__stage optA-stage">
+      <svg viewBox="0 0 400 560" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="fireGradA" x1="1" y1="1" x2="0" y2="0">
+            <stop offset="0" stop-color="#ffd76a"/>
+            <stop offset=".5" stop-color="#f2703a"/>
+            <stop offset="1" stop-color="#e0402f"/>
+          </linearGradient>
+        </defs>
+        <path class="optA-track" d="M 356 486 C 356 412, 150 452, 150 362 C 150 282, 316 292, 300 202 C 288 130, 150 120, 96 70"/>
+        <path class="optA-fill" d="M 356 486 C 356 412, 150 452, 150 362 C 150 282, 316 292, 300 202 C 288 130, 150 120, 96 70"/>
+        <circle class="optA-ember" cx="296" cy="428" r="4"/>
+        <circle class="optA-ember" cx="252" cy="396" r="3" style="animation-delay:.6s"/>
+        <circle class="optA-ember" cx="206" cy="372" r="5" style="animation-delay:1.1s"/>
+      </svg>
+
+      <!-- nodes along the S (RTL: bronze bottom-right → diamond top-left) -->
+      <div class="optA-node bronze is-claimed" style="left:87%;top:84%">
+        <span class="tick">✓</span>
+        <img src="Assets/Sword_1.png" alt="">
+        <div class="pct">۱۵٪</div>
+        <div class="thr">۲۵۰ هزار</div>
+      </div>
+      <div class="optA-node silver is-current" style="left:39%;top:62%">
+        <img src="Assets/Sword_2.png" alt="">
+        <div class="pct">۲۰٪</div>
+        <div class="thr">۷۵۰ هزار</div>
+      </div>
+      <div class="optA-node gold is-locked" style="left:76%;top:34%">
+        <img src="Assets/Sword_3.png" alt="">
+        <div class="pct">۳۰٪</div>
+        <div class="thr">۱٫۷۵ میلیون</div>
+      </div>
+      <div class="optA-node diamond is-locked" style="left:25%;top:11%">
+        <img src="Assets/Sword_4.png" alt="">
+        <div class="pct">۴۰٪</div>
+        <div class="thr">۴ میلیون</div>
+      </div>
+      <div class="optA-goblet" style="left:9%;top:2%">
+        <img src="Assets/fire%20goblet.png" alt="">
+        <div class="lbl">مقصد نهایی</div>
+      </div>
+    </div>
+
+    <div class="micro"><div class="remaining">۱٬۰۰۰٬۰۰۰ تومان تا سطح ۳</div><div class="to">مجموع خرید فعلی: ۷۵۰٬۰۰۰ تومان</div></div>
+  </div>
+
+  <!-- ══════════ OPTION B ══════════ -->
+  <div class="option">
+    <div class="option__head"><span class="option__num">گزینه ۲</span><span class="option__name">نردبان عمودی (هم‌نام «نردبان آتش»)</span></div>
+    <div class="option__why">از پایین به بالا؛ شمشیرها از Sword_1 تا Sword_4 بزرگ‌تر و پرزرق‌وبرق‌تر؛ آتشدان در قله؛ اسکرول طبیعی موبایل و فضای تنفس زیاد.</div>
+
+    <div class="option__stage optB-stage">
+      <div class="optB-goblet">
+        <img src="Assets/fire%20goblet.png" alt="">
+        <div class="lbl">مقصد نهایی</div>
+      </div>
+
+      <div class="optB-list">
+        <div class="optB-rail"></div>
+
+        <div class="optB-card diamond is-locked l4">
+          <img src="Assets/Sword_4.png" alt="">
+          <div class="body">
+            <div class="lvl">سطح ۴ · الماس</div>
+            <div class="pct">۴۰٪ تخفیف</div>
+            <div class="thr">مجموع ۴٬۰۰۰٬۰۰۰ تومان</div>
+          </div>
+          <span class="state">قفل</span>
+        </div>
+        <div class="optB-rail"></div>
+
+        <div class="optB-card gold is-locked l3">
+          <img src="Assets/Sword_3.png" alt="">
+          <div class="body">
+            <div class="lvl">سطح ۳ · طلا</div>
+            <div class="pct">۳۰٪ تخفیف</div>
+            <div class="thr">مجموع ۱٬۷۵۰٬۰۰۰ تومان</div>
+          </div>
+          <span class="state">قفل</span>
+        </div>
+        <div class="optB-rail"></div>
+
+        <div class="optB-card silver is-current l2">
+          <img src="Assets/Sword_2.png" alt="">
+          <div class="body">
+            <div class="lvl">سطح ۲ · نقره</div>
+            <div class="pct">۲۰٪ تخفیف</div>
+            <div class="thr">مجموع ۷۵۰٬۰۰۰ تومان</div>
+          </div>
+          <span class="state">در دسترس</span>
+        </div>
+        <div class="optB-rail fill"></div>
+
+        <div class="optB-card bronze is-claimed l1">
+          <img src="Assets/Sword_1.png" alt="">
+          <div class="body">
+            <div class="lvl">سطح ۱ · برنز</div>
+            <div class="pct">۱۵٪ تخفیف</div>
+            <div class="thr">مجموع ۲۵۰٬۰۰۰ تومان</div>
+          </div>
+          <span class="state">✓ دریافت شد</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="micro"><div class="remaining">۱٬۰۰۰٬۰۰۰ تومان تا سطح ۳</div><div class="to">مجموع خرید فعلی: ۷۵۰٬۰۰۰ تومان</div></div>
+  </div>
+
+  <!-- ══════════ OPTION C ══════════ -->
+  <div class="option">
+    <div class="option__head"><span class="option__num">گزینه ۳</span><span class="option__name">افقی با کارت جایزه</span></div>
+    <div class="option__why">همان خط افقی، ولی هر گره یک کارت کوچک (آیکون + ٪ تخفیف)؛ مسیر پر شده شعله می‌گیرد؛ گرهٔ فعال با حلقهٔ پالس نفس می‌کشد.</div>
+
+    <div class="option__stage optC-stage">
+      <div class="optC-bar"><div class="optC-fill"></div></div>
+      <div class="optC-nodes">
+        <div class="optC-node bronze is-claimed">
+          <div class="card"><img src="Assets/Sword_1.png" alt=""><div class="pct">۱۵٪</div><div class="thr">۲۵۰ هزار</div></div>
+        </div>
+        <div class="optC-node silver is-current">
+          <div class="card"><img src="Assets/Sword_2.png" alt=""><div class="pct">۲۰٪</div><div class="thr">۷۵۰ هزار</div></div>
+        </div>
+        <div class="optC-node gold is-locked">
+          <div class="card"><img src="Assets/Sword_3.png" alt=""><div class="pct">۳۰٪</div><div class="thr">۱٫۷۵ میلیون</div></div>
+        </div>
+        <div class="optC-node diamond is-locked">
+          <div class="card"><img src="Assets/Sword_4.png" alt=""><div class="pct">۴۰٪</div><div class="thr">۴ میلیون</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="micro"><div class="remaining">۱٬۰۰۰٬۰۰۰ تومان تا سطح ۳</div><div class="to">مجموع خرید فعلی: ۷۵۰٬۰۰۰ تومان</div></div>
+  </div>
+
+</div>
+</body>
+</html>

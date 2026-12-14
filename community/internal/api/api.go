@@ -26,6 +26,7 @@ type server struct {
 	prices      pricing.PriceList
 	windowStart time.Time
 	windowEnd   time.Time
+	now         func() time.Time // injectable clock (tests)
 }
 
 // newServer builds the handler dependencies. lemeBaseURL names the leme
@@ -46,6 +47,7 @@ func newServer(pool *pgxpool.Pool, lemeBaseURL string) *server {
 		prices:      prices,
 		windowStart: windowStart,
 		windowEnd:   windowEnd,
+		now:         time.Now,
 	}
 }
 
@@ -70,6 +72,8 @@ func (s *server) routes() http.Handler {
 	mux.HandleFunc("POST /api/webhooks/payment", s.handlePaymentWebhook)
 	mux.HandleFunc("POST /api/webhooks/payment/batch", s.handlePaymentBatch)
 	mux.HandleFunc("GET /api/yalda/purchases", s.requireUser(s.handleYaldaPurchases))
+	mux.HandleFunc("POST /api/yalda/claim", s.requireUser(s.handleYaldaClaim))
+	mux.HandleFunc("POST /api/yalda/ref", s.requireUser(s.handleYaldaRefBind))
 	s.registerAuthRoutes(mux)
 	s.registerAdminRoutes(mux)
 	return mux

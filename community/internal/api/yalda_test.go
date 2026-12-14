@@ -119,6 +119,10 @@ func TestYaldaPurchasesNoGameUID(t *testing.T) {
 }
 
 func TestYaldaPurchasesTotalsAndEvents(t *testing.T) {
+	// The default window is the live event (Dec 14+); widen it so the fixed
+	// Dec 5 fixtures land inside.
+	t.Setenv("YALDA_WINDOW_START", "2026-12-01T00:00:00+03:30")
+	t.Setenv("YALDA_WINDOW_END", "2026-12-10T00:00:00+03:30")
 	s := newYaldaServer(t)
 	email := fmt.Sprintf("yalda-totals-%d@example.com", time.Now().UnixNano())
 	const uid = "38818255"
